@@ -603,73 +603,73 @@ const STAGES=[
  big:"When the cord is clamped, umbilical flow stops. The umbilical vein and the ductus venosus are no longer needed, and both close into fibrous cords.",
  analogy:"The express lane is closed once the through-traffic stops. All traffic now goes through the town, and the old road stays on the map as a footpath.",
  pts:["The umbilical vein becomes the <b>ligamentum teres</b> (round ligament), in the free edge of the falciform ligament.","The ductus venosus closes over the first days to weeks after birth, later in preterm babies, and becomes the <b>ligamentum venosum</b>.","The <b>portal vein</b> is now the liver's only venous inflow. All gut blood passes through the liver sinusoids before it reaches the hepatic veins and IVC."],
- scan:"<b>After birth:</b> an intrahepatic portosystemic shunt can still close by itself, at a mean of about 9 months in the Achiron series. Check ammonia and liver tests in the newborn.",
+ scan:"<b>After birth:</b> an intrahepatic portosystemic shunt can still close by itself, at a mean of about 9 months in the Achiron series. Neonatal ammonia and liver function tests are advised.",
  wrong:null},
 ];
 
 /* ---- what can go wrong at each step, and what the fetus or baby goes through ----
    t: name · s: one line for the caption · f: what forms instead · c: consequences · a: shunt view · src */
 const WR={
- septum:{t:"Diaphragmatic defect",s:"The septum transversum also builds the central tendon of the diaphragm.",
-  f:"A defect lets abdominal organs, often the liver, rise into the chest. Most congenital diaphragmatic hernias are posterolateral (Bochdalek) defects of the pleuroperitoneal folds; central and anterior defects involving the septum transversum are the minority.",
-  c:"The herniated organs crowd the growing lungs. The baby is born with small lungs (pulmonary hypoplasia) and high lung blood pressure, which is the main cause of death. Liver in the chest predicts a worse outcome.",src:"Standard embryology and fetal medicine texts"},
- ihpss:{k:"Growth restriction before birth; high ammonia and low sugar after it; most close by about 9 months.",t:"Intrahepatic portosystemic shunt",s:"A portal-to-hepatic-vein channel can stay wide instead of narrowing into sinusoids.",a:"IIIa",
-  f:"Portal blood slips straight into a hepatic vein inside the liver, skipping the liver cells.",
-  c:"Growth restriction is the commonest reason these are found (58% in the Achiron series). After birth: transient high ammonia, high galactose, low blood sugar and cholestasis. Most close by themselves, at a mean of about 9 months. If one stays open, the child risks raised ammonia with encephalopathy and developmental delay, liver tumours (adenoma, hepatocellular carcinoma), and hepatopulmonary syndrome or pulmonary hypertension, which made up 35%, 26% and 18% of complications in 316 published shunt cases.",src:"Achiron 2016; Sokollik 2013"},
- ihpssHV:{t:"Intrahepatic portosystemic shunt",s:"The abnormal channel of a type IIIa shunt ends in one of these hepatic veins.",a:"IIIa",
-  f:"A portal branch drains into a hepatic vein instead of into sinusoids.",
-  c:"Growth restriction in the fetus; high ammonia, galactose and low sugar in the newborn. Usually closes by itself; if not, encephalopathy, liver tumours and lung-vessel disease can follow in childhood.",src:"Achiron 2016; Sokollik 2013"},
- ussCranial:{k:"All placental return lands on the heart: cardiomegaly, heart failure, hydrops; only a third are born alive.",t:"Umbilical–systemic shunt (type I)",s:"If the upper umbilical segment does not atrophy, the umbilical vein can stay wired straight to the heart.",a:"I",
-  f:"The umbilical vein keeps its direct path to the right atrium, or later finds another systemic vein, and never joins the liver. There is no ductus venosus, and the intrahepatic portal veins are often missing.",
-  c:"All placental return lands on the heart. The fetus can develop cardiomegaly, heart failure and hydrops. These are found earliest (mean 16 weeks), carry the most associated anomalies (56%) and the lowest live-birth rate (33%) of all shunt types.",src:"Achiron 2016"},
- ussEngulf:{t:"Umbilical vein misses the liver",s:"If the liver does not take in the umbilical vein, it drains outside the liver.",a:"I",
-  f:"The umbilical vein runs past the liver into the IVC, an iliac vein or the right atrium. The ductus venosus is absent and the portal system is often abnormal.",
-  c:"The heart is volume-loaded: cardiomegaly, effusions, heart failure, hydrops and intrauterine death. In a 2022 cohort, every fetus with extrahepatic umbilical drainage had major anomalies and none had a good outcome.",src:"Nagy 2022; Achiron 2016"},
- plsvc:{k:"In the fetus it points to heart disease, especially coarctation and heterotaxy.",t:"Persistent left SVC",s:"If the left cardinal vein does not regress, it keeps draining through the left horn.",
-  f:"A left superior vena cava drains into the coronary sinus (the remnant of the left horn), which becomes dilated. Seen beside the normal SVC on the three-vessel view.",
-  c:"Found in 0.3–0.5% of people and harmless on its own. In the fetus it is a pointer to heart disease: it was eight times more likely in fetuses with heart defects, and present in half of fetuses with coarctation, which can need arch surgery after birth. In one large series, 45% of fetal cases had heterotaxy; outcome depended entirely on the associated defects. If it drains into the left atrium instead, the child is mildly cyanosed and at risk of clots crossing to the brain.",src:"Heart 2005;91:539; Berg 2006"},
- dvAgenesis:{k:"If umbilical blood bypasses the liver, the heart is flooded: cardiomegaly, hydrops, intrauterine death.",t:"Absent or misplaced ductus venosus",s:"If no ductus forms, umbilical blood must find another route.",a:"II",
-  f:"Without a ductus, umbilical blood either crosses the liver (intrahepatic drainage) or bypasses it into the IVC, an iliac vein or the right atrium (extrahepatic drainage). A ductus that forms but drains too low is a type II shunt.",
-  c:"Intrahepatic drainage is usually tolerated: all the good outcomes in a 2022 cohort were isolated cases with intrahepatic drainage. Extrahepatic drainage floods the heart, causing cardiomegaly, heart failure, hydrops and intrauterine death. About a quarter carry a chromosomal abnormality (trisomy 21, Turner syndrome). A low-draining ductus (type II) had 21% trisomy 21, but 93% of survivors were well.",src:"Nagy 2022; Achiron 2016"},
- pruv:{k:"Isolated and inside the liver it is benign; a quarter have other anomalies, and the extrahepatic form does badly.",t:"Persistent right umbilical vein",s:"If the right umbilical vein stays and the left one goes.",a:"PRUV",
-  f:"The right umbilical vein carries placental blood, usually into the right portal vein. The portal sinus curves toward the stomach, and the gallbladder lies medial to the vein.",
-  c:"Found in about 0.1–0.5% of scans; about three-quarters are isolated, and the isolated intrahepatic form has a normal outcome. About a quarter have other anomalies, mainly cardiovascular, genitourinary and gastrointestinal, so a detailed scan and fetal echo are needed. The rare extrahepatic form, draining into the IVC or heart, came with additional anomalies in every case.",src:"Weichert 2011; systematic review of 166,548 scans"},
- ivcVariants:{t:"Left-sided or double IVC",s:"If the wrong cardinal-derived segments persist below the liver.",
-  f:"A left-sided IVC, a duplicated IVC, or a left renal vein that passes behind or around the aorta.",
-  c:"Usually no effect on the fetus or child. They matter later: they surprise surgeons and complicate kidney donation and IVC filter placement. Textbooks blame a retrocaval ureter on the same remodelling: the right ureter loops behind the IVC and can obstruct, causing hydronephrosis.",src:"Standard embryology texts"},
- lrvVariant:{t:"Retroaortic or circumaortic left renal vein",s:"If the wrong limb of the venous collar around the aorta survives.",k:"No fetal effect; later it can be compressed behind the aorta, causing flank pain and blood in the urine.",
-  f:"The left renal vein passes behind the aorta, or splits to pass both in front of and behind it.",
-  c:"No effect on the fetus. Usually silent later, but a retroaortic vein can be squeezed between the aorta and spine (posterior nutcracker), giving flank pain, blood in the urine or a left varicocele. It matters for kidney donation and aortic surgery.",src:"Standard embryology and radiology texts"},
- doubleSvc:{t:"Double SVC",s:"If the left brachiocephalic vein fails to form, both anterior cardinals stay as SVCs.",k:"Usually silent; it matters for central lines, pacemaker leads and heart surgery.",
-  f:"A right and a left SVC, with no bridging vein or only a tiny one. The left SVC drains into the coronary sinus.",
-  c:"Usually silent in the fetus and child. It matters for central lines, pacemaker leads and heart surgery, where the left SVC has to be dealt with on bypass. Like any left SVC on the three-vessel view, it is a reason for a careful fetal heart scan.",src:"Standard embryology texts"},
- svAsd:{k:"Untreated, the child develops a dilated right heart, arrhythmias and pulmonary hypertension.",t:"Sinus venosus atrial septal defect",s:"If the sinus venosus is not fully absorbed into the right atrium.",
-  f:"A hole where the SVC or IVC enters the right atrium, often with the right pulmonary veins draining into the right side.",
-  c:"Rarely seen before birth. In childhood blood shunts left to right, so the right heart dilates. Without repair it leads to breathlessness, arrhythmias and pulmonary hypertension. It does not close by itself and needs surgery.",src:"Standard paediatric cardiology texts"},
- preduodenal:{k:"It travels with malrotation, duodenal atresia and biliary atresia; surgeons can cut it unawares.",t:"Preduodenal portal vein",s:"If the wrong part of the vitelline ladder survives, the portal vein runs in front of the duodenum.",
-  f:"The caudal, ventral anastomosis survives instead of the dorsal one, so the portal vein crosses in front of the duodenum.",
-  c:"The vein itself rarely blocks the bowel, but it travels with other malformations: malrotation in about 80% of reported cases, situs anomalies and polysplenia, duodenal atresia or stenosis and biliary atresia. The newborn may present with bilious vomiting from those. At surgery an unrecognised preduodenal vein can be cut, with catastrophic bleeding.",src:"Review of 41 cases (Iranian J Pediatr); case series"},
- abernethy:{t:"Extrahepatic portosystemic shunt (Abernethy)",s:"If a vitelline-to-systemic connection survives, gut blood bypasses the liver.",a:"IIIb",
-  f:"The portal vein drains into the IVC, a renal or an iliac vein. The intrahepatic portal veins are absent (Abernethy type I) or small (type II).",
-  c:"Newborns show high ammonia (60%), cholestasis, low blood sugar, low platelets and clotting problems. Later the child risks encephalopathy and developmental delay, liver tumours, hepatopulmonary syndrome and pulmonary hypertension. Most need the shunt closed; in type I without intrahepatic veins, transplantation may be the only option. In the Achiron series both survivors needed surgery.",src:"Achiron 2016; Sokollik 2013; Front Pediatr 2021"},
- interruptedIvc:{k:"In the fetus it usually signals left isomerism, with complex heart disease and heart block.",t:"Interrupted IVC with azygos continuation",s:"If the hepatic and infrahepatic IVC segments fail to join.",
-  f:"Blood from the lower body returns through a large azygos vein behind the heart. The hepatic veins drain straight into the right atrium.",
-  c:"Isolated, it causes no symptoms. In the fetus it is the hallmark of left atrial isomerism (polysplenia), with complex heart defects and complete heart block. In a series of 34 prenatally diagnosed cases, heart block and hydrops predicted death: 2 died in utero, 5 as newborns and 4 in infancy, and 9 pregnancies were terminated.",src:"Berg 2005"},
- dvDoppler:{k:"Early on it points to trisomy 21 and heart defects; in growth restriction it warns of impending stillbirth.",t:"Abnormal ductus venosus flow",s:"The ductus venosus waveform shows when the fetal heart is struggling.",
-  f:"The a-wave (atrial contraction) falls to zero or reverses.",
-  c:"At 11–13 weeks a reversed a-wave is seen in 3.2% of normal fetuses but 66% with trisomy 21, and also points to heart defects. In early growth restriction an absent or reversed a-wave means severe hypoxia and acidaemia, the last step before stillbirth. ISUOG advises delivery from 26 weeks when the a-wave is at or below baseline.",src:"Maiz 2009; Lees 2020 (ISUOG)"},
- varix:{t:"Umbilical vein varix",s:"The intra-abdominal umbilical vein can balloon out.",
+ septum:{t:"Diaphragmatic defect (septum transversum)",s:"The septum transversum also forms the central tendon of the diaphragm.",
+  f:"A diaphragmatic defect allows herniation of abdominal viscera, often the liver, into the thorax. Most congenital diaphragmatic hernias are posterolateral (Bochdalek) defects of the pleuroperitoneal folds; central and anterior defects involving the septum transversum are the minority.",
+  c:"Herniated viscera compress the developing lungs, causing pulmonary hypoplasia and pulmonary hypertension, the main cause of death. Intrathoracic liver herniation predicts a worse outcome.",src:"Standard embryology and fetal medicine texts"},
+ ihpss:{k:"Growth restriction before birth; high ammonia and low sugar after it; most close by about 9 months.",t:"Intrahepatic portosystemic shunt",s:"A portal–hepatic venous channel may persist instead of remodelling into sinusoids.",a:"IIIa",
+  f:"Portal venous blood drains directly into a hepatic vein within the liver, bypassing the hepatocytes.",
+  c:"FGR is the commonest indication at detection (58% in the Achiron series). Neonatal course: transient hyperammonaemia, hypergalactosaemia, hypoglycaemia and cholestasis. Most close spontaneously, at a mean of about 9 months. A persistent shunt carries a risk of hyperammonaemic encephalopathy and developmental delay, hepatic tumours (adenoma, hepatocellular carcinoma), and hepatopulmonary syndrome or pulmonary hypertension, which made up 35%, 26% and 18% of complications in 316 published shunt cases.",src:"Achiron 2016; Sokollik 2013"},
+ ihpssHV:{t:"Intrahepatic portosystemic shunt",s:"The portosystemic channel of a type IIIa shunt drains into one of these hepatic veins.",a:"IIIa",
+  f:"A portal branch drains into a hepatic vein instead of remodelling into sinusoids.",
+  c:"FGR prenatally; neonatal hyperammonaemia, hypergalactosaemia and hypoglycaemia. Usually closes spontaneously; if persistent, hyperammonaemic encephalopathy, hepatic tumours and pulmonary vascular disease may follow in childhood.",src:"Achiron 2016; Sokollik 2013"},
+ ussCranial:{k:"All placental return lands on the heart: cardiomegaly, heart failure, hydrops; only a third are born alive.",t:"Umbilical–systemic shunt (type I)",s:"If the cranial umbilical segment fails to involute, the umbilical vein may retain a direct connection to the heart.",a:"I",
+  f:"The umbilical vein retains its direct drainage to the right atrium, or later connects to another systemic vein, and never joins the hepatic circulation. The ductus venosus is absent and the intrahepatic portal veins are often absent.",
+  c:"The entire placental return reaches the heart: cardiomegaly, cardiac failure and hydrops may develop. Of all shunt types these present earliest (mean 16 weeks), with the highest rate of associated anomalies (56%) and the lowest live-birth rate (33%).",src:"Achiron 2016"},
+ ussEngulf:{t:"Extrahepatic umbilical venous drainage",s:"If the liver fails to incorporate the umbilical vein, it drains extrahepatically.",a:"I",
+  f:"The umbilical vein bypasses the liver to drain into the IVC, an iliac vein or the right atrium. The ductus venosus is absent and the portal system is often abnormal.",
+  c:"Cardiac volume overload: cardiomegaly, effusions, cardiac failure, hydrops and intrauterine death. In a 2022 cohort, every fetus with extrahepatic umbilical drainage had major anomalies and none had a favourable outcome.",src:"Nagy 2022; Achiron 2016"},
+ plsvc:{k:"In the fetus it points to heart disease, especially coarctation and heterotaxy.",t:"Persistent left SVC",s:"If the left anterior cardinal vein fails to regress, it continues to drain via the left sinus horn.",
+  f:"A left SVC drains into a dilated coronary sinus (the left sinus horn remnant). Seen alongside the normal SVC on the three-vessel view.",
+  c:"Prevalence 0.3–0.5% in the general population; of no haemodynamic consequence when isolated. Prenatally it is a marker of CHD: eight times more likely in fetuses with cardiac defects, and present in half of fetuses with coarctation, which may need arch repair after birth. In one large series 45% of fetal cases had heterotaxy; outcome depended entirely on the associated defects. When it drains into the left atrium, there is mild cyanosis and a risk of paradoxical cerebral embolism.",src:"Heart 2005;91:539; Berg 2006"},
+ dvAgenesis:{k:"If umbilical blood bypasses the liver, the heart is flooded: cardiomegaly, hydrops, intrauterine death.",t:"Ductus venosus agenesis or abnormal insertion",s:"If no ductus forms, umbilical venous return must take another route.",a:"II",
+  f:"In DV agenesis, umbilical venous blood either traverses the liver (intrahepatic drainage) or bypasses it to the IVC, an iliac vein or the right atrium (extrahepatic drainage). A ductus that forms but inserts too low is a type II shunt.",
+  c:"Intrahepatic drainage is usually well tolerated: all favourable outcomes in a 2022 cohort were isolated cases with intrahepatic drainage. Extrahepatic drainage causes cardiac volume overload, with cardiomegaly, cardiac failure, hydrops and intrauterine death. About a quarter have a chromosomal abnormality (trisomy 21, Turner syndrome). Low DV insertion (type II): trisomy 21 in 21%, but 93% of survivors were well.",src:"Nagy 2022; Achiron 2016"},
+ pruv:{k:"Isolated and inside the liver it is benign; a quarter have other anomalies, and the extrahepatic form does badly.",t:"Persistent right umbilical vein",s:"Persistence of the right umbilical vein with involution of the left.",a:"PRUV",
+  f:"The right umbilical vein carries the placental return, usually into the right portal vein. The portal sinus curves toward the stomach, and the gallbladder lies medial to the umbilical vein.",
+  c:"Prevalence about 0.1–0.5% of scans. About three-quarters are isolated, and the isolated intrahepatic type has a normal outcome. About a quarter have associated anomalies, mainly cardiovascular, genitourinary and gastrointestinal, so a detailed anomaly scan and fetal echocardiography are indicated. The rare extrahepatic type, draining into the IVC or heart, was associated with additional anomalies in every case.",src:"Weichert 2011; systematic review of 166,548 scans"},
+ ivcVariants:{t:"Left-sided or double IVC",s:"Anomalous persistence of cardinal-derived segments below the liver.",
+  f:"Left-sided IVC, duplicated IVC, or a retroaortic or circumaortic left renal vein.",
+  c:"Usually of no fetal or paediatric consequence. Relevant later as incidental findings at surgery, and for renal donation and IVC filter placement. Textbooks attribute retrocaval ureter to the same remodelling: the right ureter passes behind the IVC and may obstruct, causing hydronephrosis.",src:"Standard embryology texts"},
+ lrvVariant:{t:"Retroaortic or circumaortic left renal vein",s:"Persistence of the wrong limb of the periaortic venous ring.",k:"No fetal effect; later it can be compressed behind the aorta, causing flank pain and blood in the urine.",
+  f:"The left renal vein passes posterior to the aorta (retroaortic), or divides to pass both anterior and posterior to it (circumaortic).",
+  c:"No fetal consequence. Usually asymptomatic, but a retroaortic vein can be compressed between the aorta and spine (posterior nutcracker), causing flank pain, haematuria or a left varicocele. Relevant for renal donation and aortic surgery.",src:"Standard embryology and radiology texts"},
+ doubleSvc:{t:"Double SVC",s:"If the left brachiocephalic vein fails to form, both anterior cardinal veins persist as SVCs.",k:"Usually silent; it matters for central lines, pacemaker leads and heart surgery.",
+  f:"Bilateral SVCs, with an absent or hypoplastic bridging vein. The left SVC drains into the coronary sinus.",
+  c:"Usually asymptomatic in fetal life and childhood. Relevant for central venous access, pacing leads and cardiac surgery, where the left SVC must be managed on bypass. As with any left SVC on the three-vessel view, it warrants detailed fetal echocardiography.",src:"Standard embryology texts"},
+ svAsd:{k:"Untreated, the child develops a dilated right heart, arrhythmias and pulmonary hypertension.",t:"Sinus venosus atrial septal defect",s:"Incomplete incorporation of the sinus venosus into the right atrium.",
+  f:"A defect at the SVC or IVC entry into the right atrium, often with anomalous drainage of the right pulmonary veins to the right side.",
+  c:"Rarely detected prenatally. In childhood the left-to-right shunt causes right heart dilatation. Without repair it leads to dyspnoea, arrhythmias and pulmonary hypertension. It does not close spontaneously and requires surgical repair.",src:"Standard paediatric cardiology texts"},
+ preduodenal:{k:"It travels with malrotation, duodenal atresia and biliary atresia; surgeons can cut it unawares.",t:"Preduodenal portal vein",s:"If the wrong segment of the vitelline anastomoses persists, the portal vein runs anterior to the duodenum.",
+  f:"The caudal ventral anastomosis persists instead of the dorsal one, so the portal vein passes anterior to the duodenum.",
+  c:"The vein itself rarely causes duodenal obstruction, but it is associated with other malformations: malrotation in about 80% of reported cases, situs anomalies and polysplenia, duodenal atresia or stenosis and biliary atresia. Neonates may present with bilious vomiting from these. An unrecognised preduodenal portal vein can be divided at surgery, with catastrophic haemorrhage.",src:"Review of 41 cases (Iranian J Pediatr); case series"},
+ abernethy:{t:"Extrahepatic portosystemic shunt (Abernethy)",s:"Persistence of a vitelline-to-systemic connection diverts mesenteric venous return away from the liver.",a:"IIIb",
+  f:"The portal vein drains into the IVC, a renal or an iliac vein. Intrahepatic portal veins are absent (Abernethy type I) or hypoplastic (type II).",
+  c:"Neonatal hyperammonaemia (60%), cholestasis, hypoglycaemia, thrombocytopenia and coagulopathy. Later risks: hepatic encephalopathy and developmental delay, hepatic tumours, hepatopulmonary syndrome and pulmonary hypertension. Most require shunt closure; in type I without intrahepatic portal veins, liver transplantation may be the only option. In the Achiron series both survivors required surgery.",src:"Achiron 2016; Sokollik 2013; Front Pediatr 2021"},
+ interruptedIvc:{k:"In the fetus it usually signals left isomerism, with complex heart disease and heart block.",t:"Interrupted IVC with azygos continuation",s:"Failure of union of the hepatic and infrahepatic IVC segments.",
+  f:"Infrahepatic venous return reaches the heart via a dilated azygos vein. The hepatic veins drain directly into the right atrium.",
+  c:"Asymptomatic when isolated. In the fetus it is the hallmark of left atrial isomerism (polysplenia), with complex CHD and complete heart block. In a series of 34 prenatally diagnosed cases, heart block and hydrops predicted death: 2 intrauterine deaths, 5 neonatal deaths and 4 infant deaths, and 9 terminations of pregnancy.",src:"Berg 2005"},
+ dvDoppler:{k:"Early on it points to trisomy 21 and heart defects; in growth restriction it warns of impending stillbirth.",t:"Abnormal ductus venosus Doppler",s:"The DV waveform reflects fetal cardiac compromise.",
+  f:"Absent or reversed a-wave (atrial contraction).",
+  c:"At 11–13 weeks a reversed a-wave occurs in 3.2% of normal fetuses and 66% with trisomy 21, and also flags cardiac defects. In early-onset FGR an absent or reversed a-wave indicates severe hypoxaemia and acidaemia, the final stage before stillbirth. ISUOG advises delivery from 26 weeks when the a-wave is at or below baseline.",src:"Maiz 2009; Lees 2020 (ISUOG)"},
+ varix:{t:"Intra-abdominal umbilical vein varix",s:"Focal dilatation of the intra-abdominal umbilical vein.",
   f:"A focal dilatation of the umbilical vein inside the abdomen, with turbulent flow.",
-  c:"Turbulent flow can clot, and intrauterine death has been reported. Other anomalies were found in 19% of cases; aneuploidy (mainly trisomies 21 and 18) occurs mostly when other findings are present. Isolated varices usually do well with growth and Doppler surveillance.",src:"di Pasquo 2018"},
- uvc:{k:"About 3% go on to portal hypertension and bleeding varices in childhood.",t:"Catheter-related portal vein thrombosis",s:"Newborn umbilical lines pass through this vein and the open ductus.",
-  f:"An umbilical venous catheter left long, infected or lodged in the portal vein can clot the portal vein.",
-  c:"Reported in 1–43% of catheterised newborns. Most clots dissolve, but about 3% progress to a portal cavernoma and portal hypertension: an apparently healthy child can present years later with bleeding oesophageal varices.",src:"Reviews of neonatal portal vein thrombosis"},
- pdv:{t:"Patent ductus venosus",s:"If the ductus does not close after birth.",
-  f:"The ductus stays open, so gut blood keeps bypassing the liver. It normally closes between days 2 and 18 in term babies, later in preterm babies or with heart disease.",
-  c:"The infant can develop high ammonia with encephalopathy, galactosaemia (a false-positive newborn screen), low oxygen levels and liver dysfunction with clotting problems. Early closure, by catheter or surgery, gives a good prognosis.",src:"Case series and reviews of patent ductus venosus"},
- recanal:{t:"Reopened umbilical vein",s:"The ligamentum teres can reopen later in life.",
-  f:"With raised portal pressure, the paraumbilical channel in the ligament reopens as a collateral.",
-  c:"Not a fetal problem: it shows as dilated veins round the umbilicus (caput medusae) in portal hypertension.",src:"Standard texts"},
+  c:"Turbulent flow predisposes to thrombosis, and intrauterine death has been reported. Associated anomalies in 19%; aneuploidy (mainly trisomies 21 and 18) occurs mostly when other findings are present. Isolated varices usually have a good outcome with serial growth and Doppler surveillance.",src:"di Pasquo 2018"},
+ uvc:{k:"About 3% go on to portal hypertension and bleeding varices in childhood.",t:"Catheter-related portal vein thrombosis",s:"Neonatal umbilical venous catheters pass through this vein and the patent ductus.",
+  f:"A malpositioned, infected or long-dwelling umbilical venous catheter, or one lodged in the portal vein, can cause portal vein thrombosis.",
+  c:"Reported in 1–43% of catheterised neonates. Most thrombi resolve, but about 3% progress to cavernous transformation and portal hypertension, which can present years later with variceal haemorrhage in an otherwise well child.",src:"Reviews of neonatal portal vein thrombosis"},
+ pdv:{t:"Patent ductus venosus",s:"Failure of ductal closure after birth.",
+  f:"Persistent patency allows mesenteric venous return to bypass the liver. Closure normally occurs between days 2 and 18 in term neonates, later in preterm infants or with cardiac disease.",
+  c:"The infant may develop hyperammonaemia with encephalopathy, galactosaemia (a false-positive newborn screen), hypoxaemia and hepatic dysfunction with coagulopathy. Early closure, transcatheter or surgical, carries a good prognosis.",src:"Case series and reviews of patent ductus venosus"},
+ recanal:{t:"Recanalised paraumbilical vein",s:"The ligamentum teres can recanalise in later life.",
+  f:"In portal hypertension, the paraumbilical channel within the ligament recanalises as a portosystemic collateral.",
+  c:"Not a fetal condition. It presents as periumbilical varices (caput medusae) in portal hypertension.",src:"Standard texts"},
 };
 
 /* ---- the steps, in the order they happen in the embryo ----
@@ -678,8 +678,8 @@ const F_=k=>"flow:"+k;
 const STEPS=[
  [
   ["CS10 · day 22","The venous end of the heart tube, the sinus venosus, with its right and left horns",{heart:"on",svBody:"on",svLeft:"on"},22],
-  ["CS10 · day 22","Vitelline veins from the yolk sac are the first to arrive, running up beside the gut",{gut:"on",vitRlo:"on",vitLlo:"on",vitRup:"on",vitLup:"on"},22],
-  ["CS11 · day 24","Umbilical veins from the placenta follow, in the lateral body walls",{cord:"on",umbRlo:"on",umbLlo:"on",umbRup:"on",umbLup:"on"},24],
+  ["CS10 · day 22","The vitelline veins from the yolk sac form first, ascending alongside the gut",{gut:"on",vitRlo:"on",vitLlo:"on",vitRup:"on",vitLup:"on"},22],
+  ["CS11 · day 24","The umbilical veins from the placenta follow, in the lateral body wall",{cord:"on",umbRlo:"on",umbLlo:"on",umbRup:"on",umbLup:"on"},24],
   ["CS11 · day 24","Cardinal veins drain the body of the embryo into each horn",{cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on"},24],
   ["CS11 · day 24","Vitelline and umbilical veins both cross the septum transversum, where the liver will grow",{septum:"on"},24,"septum"],
  ],
@@ -689,20 +689,20 @@ const STEPS=[
   ["CS13 · day 28","Below the liver the vitelline veins join across the duodenum: the cranial anastomosis, in front",{anCran:"new"},28],
   ["CS13–14 · day 30","The dorsal anastomosis, behind the duodenum",{dorsalAn:"new"},30],
   ["CS13–14 · day 30","The caudal anastomosis, in front again lower down",{anCaud:"new"},30],
-  ["CS13–14 · day 31","The parts of both umbilical veins between liver and heart atrophy",{umbRup:"fade",umbLup:"fade"},31,"ussCranial"],
+  ["CS13–14 · day 31","The cranial segments of both umbilical veins, between liver and sinus venosus, involute",{umbRup:"fade",umbLup:"fade"},31,"ussCranial"],
   ["CS14 · day 32","The ventromedial lobe engulfs both umbilical veins: placental blood now drains through the sinusoids",{umbRliv:"new",umbLliv:"new"},32,"ussEngulf"],
  ],
  [
-  ["CS14–15 · day 33","Venous return swings to the right: the left sinus horn shrinks",{svLeft:"fade",anCran:"on",dorsalAn:"on",anCaud:"on",umbLliv:"on",umbRup:"off",umbLup:"off"},33],
+  ["CS14–15 · day 33","Venous return shifts to the right: the left sinus horn regresses",{svLeft:"fade",anCran:"on",dorsalAn:"on",anCaud:"on",umbLliv:"on",umbRup:"off",umbLup:"off"},33],
   ["CS15 · day 35","The left vitelline outflow from the liver regresses",{vitLup:"fade"},35],
   ["CS15 · day 35","The right one enlarges into the right hepatocardiac channel",{vitRup:"new"},35],
-  ["CS15–16 · day 37","The dominant left umbilical vein opens a shortcut across the liver to that channel: the ductus venosus",{dv:"new"},37,"dvAgenesis"],
+  ["CS15–16 · day 37","The dominant left umbilical vein forms a direct intrahepatic channel to the right hepatocardiac channel: the ductus venosus",{dv:"new"},37,"dvAgenesis"],
   ["≈ CS15–17 · day 38","The posterior cardinal veins sprout subcardinal veins to drain the growing mesonephric kidneys",{rSub:"new",lSub:"new"},38],
   ["≈ CS16–17 · day 39","The two subcardinal veins join in front of the aorta",{subAn:"new"},39],
   ["CS16–17 · day 40","The right umbilical vein regresses; the left now carries all placental blood",{umbRlo:"fade",umbRliv:"fade"},40,"pruv"],
  ],
  [
-  ["CS17 · day 41","The regressed vessels are gone",{svLeft:"off",umbRlo:"off",umbRliv:"off",vitLup:"off",rSub:"on",lSub:"on",subAn:"on"},41],
+  ["CS17 · day 41","The regressing vessels have involuted",{svLeft:"off",umbRlo:"off",umbRliv:"off",vitLup:"off",rSub:"on",lSub:"on",subAn:"on"},41],
   ["CS17 · day 42","The right hepatocardiac channel straightens into the hepatic IVC; the right sinus horn is absorbed into the right atrium",{vitRup:"x",ivcHep:"new",svBody:"fade"},42,"svAsd"],
   ["≈ CS17–18 · day 43","The right subcardinal vein joins it and becomes the IVC above and at the kidneys",{rSub:"x",ivcSup:"new"},43,"interruptedIvc"],
   ["CS16–18 · day 44","Below the liver, most of the vitelline ladder regresses…",{vitRlo:"fade",vitLlo:"fade",anCran:"fade",dorsalAn:"fade",anCaud:"fade"},44,"preduodenal"],
@@ -720,15 +720,15 @@ const STEPS=[
   ["CS23 · day 58","End of the embryonic period: the portal and systemic veins are in their final pattern",{ivcHep:"on",ivcSup:"on",lrv:"on",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",portal:"on",pvR:"on",pvL:"on",dv:"on"},58],
  ],
  [
-  ["GA 10 wk","Embryonic remnants clear away; the fetal layout is set",{svBody:"off",vitRlo:"off",vitLlo:"off",anCran:"off",dorsalAn:"off",anCaud:"off"},60],
+  ["GA 10 wk","Residual embryonic channels involute; the fetal venous pattern is established",{svBody:"off",vitRlo:"off",vitLlo:"off",anCran:"off",dorsalAn:"off",anCaud:"off"},60],
   ["GA 20 wk","Placental blood: umbilical vein → portal sinus → ductus venosus → IVC → right atrium (about 30% at 20 weeks)",{[F_("fetal")]:"on"},126,"dvDoppler"],
   ["GA 20–40 wk","The rest perfuses the liver; the shunted share falls to about 20% at 30–40 weeks",{[F_("fetalLiver")]:"on"},196,"varix"],
  ],
  [
-  ["Birth","The cord is clamped and umbilical flow stops",{[F_("fetal")]:"off",[F_("fetalLiver")]:"off",cord:"off"},266,"uvc"],
-  ["First days","The umbilical vein collapses into the ligamentum teres",{umbLlo:"lig",umbLliv:"lig"},268,"recanal"],
+  ["Birth","Cord clamping: umbilical venous flow ceases",{[F_("fetal")]:"off",[F_("fetalLiver")]:"off",cord:"off"},266,"uvc"],
+  ["First days","The umbilical vein obliterates to form the ligamentum teres",{umbLlo:"lig",umbLliv:"lig"},268,"recanal"],
   ["Days to weeks","The ductus venosus closes into the ligamentum venosum",{dv:"lig",portalSinus:"off"},280,"pdv"],
-  ["Neonate","All gut blood now passes through the liver: portal vein → sinusoids → hepatic veins → IVC",{[F_("post")]:"on",[F_("postHV")]:"on"},284],
+  ["Neonate","All mesenteric venous return now passes through the liver: portal vein → sinusoids → hepatic veins → IVC",{[F_("post")]:"on",[F_("postHV")]:"on"},284],
  ],
 ];
 
@@ -738,28 +738,28 @@ const ANOMS=[
 {id:"PRUV",ty:"Umbilical",name:"Persistent right umbilical vein",step:3,
  steps:[["CS16–17","The left umbilical vein regresses instead of the right",{umbLlo:"gone",umbLliv:"gone"},40],["CS16–17","The right umbilical vein persists and joins the right portal vein",{xPRUV:"new"},41]],
  labels:[[300,48,"Right atrium"],[122,470,"Persistent R umbilical vein",'hl',"start"],[122,486,"joins right portal vein",'sm',"start"],[478,470,"L umbilical absent",'sm',"end"],[290,214,"Ductus venosus",'',"start"]],
- what:"The wrong umbilical vein survives. Around CS16–17 the right umbilical vein should regress and the left should stay. Here the right one stays and the left one disappears.",
+ what:"The right umbilical vein persists instead of the left. Normally the right umbilical vein regresses at CS16–17 and the left persists; here the right persists and the left involutes.",
  pts:["Most often the persistent right vein runs <b>inside the liver</b> and joins the right portal vein. The portal sinus then curves toward the stomach, and the gallbladder lies medial to the umbilical vein instead of to its right.","The intrahepatic form is the common one and is usually an isolated, benign finding when the rest of the scan is normal.","An <b>extrahepatic</b> course that bypasses the liver and drains into the IVC or right atrium behaves like an umbilical–systemic shunt and carries a much poorer outlook.","Not part of the Achiron I–III scheme, which classifies shunts, but the same three-part survey applies."]},
 {id:"I",ty:"Type I",name:"Umbilical–systemic shunt",step:3,
  steps:[["CS14","The umbilical vein never joins the liver: no portal sinus, no ductus venosus",{umbLliv:"off",dv:"off",portalSinus:"off"},32],["CS16–18","The intrahepatic portal veins are absent or hypoplastic",{pvR:"gone",pvL:"gone"},46],["—","The umbilical vein keeps a direct route to the heart",{xUSS:"new"},46]],
  labels:[[300,48,"Right atrium"],[492,200,"UV → right atrium",'hl',"end"],[492,216,"bypasses the liver",'sm',"end"],[300,262,"no DV · IHPVS often absent",'sm']],
  what:"The umbilical vein never makes its connection to the liver sinusoids. Instead it keeps, or finds, a direct route into the systemic veins: the right atrium, the IVC, an iliac vein, or rarely the left atrium.",
- pts:["The left portal vein–ductus venosus complex is missing. In the series, <b>no fetus had a ductus venosus or an intrahepatic portal system</b>.","Diagnosed earliest (mean 16 weeks), with the most associated anomalies (<b>56%</b>) and the lowest live-birth rate (<b>33%</b>).","Whole-placenta return lands directly on the heart, which is a volume load."]},
+ pts:["The left portal vein–ductus venosus complex is missing. In the series, <b>no fetus had a ductus venosus or an intrahepatic portal system</b>.","Diagnosed earliest (mean 16 weeks), with the most associated anomalies (<b>56%</b>) and the lowest live-birth rate (<b>33%</b>).","The entire placental return drains directly to the heart, causing volume overload."]},
 {id:"II",ty:"Type II",name:"Ductus venosus–systemic shunt",step:3,
  steps:[["CS15–16","The ductus venosus does not reach its normal outlet",{dv:"gone"},37],["CS15–16","A short ductus venosus drains low, into the infrahepatic IVC",{xDVSS:"new"},37]],
  labels:[[300,48,"Right atrium"],[300,418,"short DV → infrahepatic IVC",'hl'],[290,214,"normal DV course absent",'sm',"start"]],
- what:"The ductus venosus forms, but it lands in the wrong place. The whole umbilical–portal–DV complex sits too low, and a short DV drains into the IVC below the hepatic veins, or into a hepatic vein.",
+ what:"The ductus venosus forms but inserts abnormally. The umbilical–portal–DV complex is low-lying, and a short DV drains into the IVC below the hepatic veins, or into a hepatic vein.",
  pts:["The intrahepatic portal system is <b>normal in every case</b>, which is why the outlook is good: 93% of survivors were well.","This is the group that carried the aneuploidy: <b>21%, all trisomy 21</b>. Offer karyotyping.","A DV that drains into a hepatic vein is easily reported as an 'absent ductus venosus'. It is a misplaced one."]},
 {id:"IIIa",ty:"Type IIIa",name:"Intrahepatic portosystemic shunt",step:2,
  steps:[["CS13 onward","A portal branch keeps a wide channel straight into a hepatic vein",{xIHPSS:"new"},46]],
  labels:[[300,48,"Right atrium"],[430,262,"portal branch → hepatic vein",'hl',"start"],[290,214,"Ductus venosus",'',"start"]],
- what:"Inside the liver, a channel between a portal branch and a hepatic vein stays wide instead of narrowing into ordinary sinusoids. Portal blood skips the liver cells.",
+ what:"Within the liver, a portal–hepatic venous channel persists instead of remodelling into sinusoids. Portal blood bypasses the hepatocytes.",
  pts:["Usually end-to-end; occasionally cavernous. The portal system is otherwise intact.","Most growth restriction of any group (<b>58%</b>) and the usual reason for referral, yet <b>100% live birth</b>.","Many close spontaneously, at a mean of about <b>9 months</b>. Transient neonatal hyperammonaemia occurred and resolved."]},
 {id:"IIIb",ty:"Type IIIb",name:"Extrahepatic portosystemic shunt (Abernethy)",step:4,
  steps:[["CS16–18","The intrahepatic portal veins are absent or hypoplastic",{pvR:"gone",pvL:"gone"},46],["CS16–18","A vitelline-to-systemic connection persists: the portal vein drains straight into the IVC",{xEHPSS:"new"},46]],
  labels:[[300,48,"Right atrium"],[198,580,"portal → IVC",'hl',"end"],[300,262,"intrahepatic portal veins absent or hypoplastic",'sm']],
- what:"Below the liver, a vitelline-derived vein keeps a connection to a systemic vein that should have regressed. Portal blood from the gut drains into the IVC, an iliac or a renal vein without passing through the liver.",
- pts:["No intrahepatic portal flow is <b>Abernethy type I</b>; some intrahepatic flow is <b>type II</b>. The more proximal the shunt, the more hypoplastic the intrahepatic portal system.","Half had no intrahepatic portal system. Survivors had high ammonia and needed surgery.","After closure, even a very hypoplastic intrahepatic portal system can regrow."]},
+ what:"Below the liver, a vitelline-derived vein retains a connection to a systemic vein that should have regressed. Mesenteric venous return drains into the IVC, an iliac or a renal vein, bypassing the liver.",
+ pts:["No intrahepatic portal flow is <b>Abernethy type I</b>; some intrahepatic flow is <b>type II</b>. The more proximal the shunt, the more hypoplastic the intrahepatic portal system.","Half had no intrahepatic portal system. Survivors had hyperammonaemia and required surgery.","After closure, even a very hypoplastic intrahepatic portal system can develop after closure."]},
 ];
 
 /* ---- state bookkeeping ---- */
@@ -989,7 +989,7 @@ function swapNotes(html){
   notes.innerHTML=html;
   notes.querySelectorAll("details.acc").forEach(d=>d.addEventListener("toggle",()=>{ACC[d.dataset.k]=d.open}));
 }
-function wrongBox(w){return `<details class="gw"><summary><span class="gwl">If this goes wrong</span> ${w.t}</summary><p>${w.f}</p><p><b>What the fetus or baby goes through:</b> ${w.c}</p>${w.clin?`<p class="clin">${w.clin}</p>`:""}<p class="src">${w.src}${w.a?` · <a data-a="${w.a}">Draw it on the diagram</a>`:""}</p></details>`}
+function wrongBox(w){return `<details class="gw"><summary><span class="gwl">Developmental anomaly</span> ${w.t}</summary><p>${w.f}</p><p><b>Prenatal and postnatal course:</b> ${w.c}</p>${w.clin?`<p class="clin">${w.clin}</p>`:""}<p class="src">${w.src}${w.a?` · <a data-a="${w.a}">Show on diagram</a>`:""}</p></details>`}
 function stepsList(plan,done,stage){return `<ol class="steps">${plan.map((s,j)=>`<li class="${j<done?"done":""}"${stage!=null?` data-s="${stage}" data-j="${j}"`:""}><span class="at">${s.at}</span>${s.cap}${s.wrong?wrongBox(s.wrong):""}</li>`).join("")}</ol>`}
 const viewerEl=document.querySelector(".viewer");
 const sideEl=document.querySelector(".side");
@@ -1027,7 +1027,7 @@ function noteStage(i,done){
    <div class="when">Stage ${i+1} of 6 · ${s.wk} · ${s.ga}</div>
    <h2 class="stg">${s.name}</h2>
    ${acc("steps",`All steps in this stage <span class="cnt">${PLAN[i].length}</span>`,stepsList(PLAN[i],done,i))}
-   ${acc("clinical","Congenital venous shunts",`<p class="wrong">Tap a shunt to draw it on the diagram. Types I–III follow Achiron and Kivilevitch (2016). Each one is also flagged under "If this goes wrong" at the step where it starts.</p>${shuntBtns()}`)}
+   ${acc("clinical","Congenital venous shunts",`<p class="wrong">Tap a shunt to draw it on the diagram. Types I–III follow Achiron and Kivilevitch (2016). Each one is also flagged under "Developmental anomaly" at the step where it starts.</p>${shuntBtns()}`)}
    ${acc("fates","Where each vessel ends up",FATES)}
    ${acc("refs","About &amp; references",ABOUT+REFS)}`);
     bindLinks();syncDots();return;
@@ -1091,7 +1091,7 @@ function setCap(at,text,n,total,w){
   lastCap=[at,text,n,total,w];
   if(isPhone()){
     const html=(n?`<div class="nowh"><span class="chipn">Step ${n} of ${total}</span><span class="at">${at}</span></div>`:"")+`<div class="nowt">${text}</div>`
-      +(w?`<details class="gw gwc"><summary><span class="gwi" aria-hidden="true">⚠</span><span><span class="gwl">If this goes wrong</span><br>${w.t}</span></summary><p>${w.f}</p><p><b>What the fetus or baby goes through:</b> ${w.c}</p>${w.clin?`<p class="clin">${w.clin}</p>`:""}<p class="src">${w.src}${w.a?` · <a data-a="${w.a}" tabindex="0">Draw it on the diagram</a>`:""}</p></details>`:"");
+      +(w?`<details class="gw gwc"><summary><span class="gwi" aria-hidden="true">⚠</span><span><span class="gwl">Developmental anomaly</span><br>${w.t}</span></summary><p>${w.f}</p><p><b>Prenatal and postnatal course:</b> ${w.c}</p>${w.clin?`<p class="clin">${w.clin}</p>`:""}<p class="src">${w.src}${w.a?` · <a data-a="${w.a}" tabindex="0">Show on diagram</a>`:""}</p></details>`:"");
     // same words as already shown (e.g. the step just finished playing): leave it alone, so an opened warning box stays open
     if(capEl.dataset.html===html){keepHeld();return}
     const wasOpen=!!capEl.querySelector("details.gwc[open]"),sameW=capEl.dataset.w===(w?w.t:"");
@@ -1101,7 +1101,7 @@ function setCap(at,text,n,total,w){
     keepHeld();return;
   }
   capEl.innerHTML=(n?`<span class="n">${n} / ${total}</span><span class="at">${at}</span><span>${text}</span>`:`<span>${text}</span>`)
-    +(w?`<span class="capw"><b>If this goes wrong:</b> ${w.t}. <span>${w.k||w.c.split(". ")[0].replace(/\.$/,"")+"."}</span></span>`:"");
+    +(w?`<span class="capw"><b>Developmental anomaly:</b> ${w.t}. <span>${w.k||w.c.split(". ")[0].replace(/\.$/,"")+"."}</span></span>`:"");
 }
 
 /* ---- navigation: build a queue of single steps, then play them one at a time ----
