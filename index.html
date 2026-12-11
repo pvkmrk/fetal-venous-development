@@ -231,6 +231,11 @@ html,body{height:100%;overflow:hidden;margin:0}
 .rail,#expBtn,#textBtn,.vinfo{display:none}
 .topbar{display:flex;align-items:center;gap:8px;flex:none;min-height:44px}
 .topbar .ptitle{flex:1;min-width:0;padding:0}
+.ptitle .trib i{font-style:normal}
+/* narrow screens: the tribute gets its own line under the title, never cut off */
+@media (max-width:899px){.topbar .ptitle{white-space:normal;overflow:visible;line-height:1.2}
+  .topbar .ptitle .trib{display:block;margin-top:2px;font-size:12.5px;white-space:normal}
+  .topbar .ptitle .sep{display:none}}
 #menuBtn{flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;padding:0;border-radius:10px;
   border:1px solid var(--rule);background:var(--panel);cursor:pointer}
 #menuBtn i{display:block;width:20px;height:2px;border-radius:1px;background:var(--ink)}
@@ -332,7 +337,7 @@ body.capin #now{display:none}
 <div class="app">
 <div class="viewer">
   <figure class="plate">
-    <div class="topbar"><button id="menuBtn" type="button" aria-label="Stages and steps" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button><div class="ptitle">Fetal Venous Development <span>· A tribute to Dr Adi Narayan</span></div></div>
+    <div class="topbar"><button id="menuBtn" type="button" aria-label="Stages and steps" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button><div class="ptitle">Fetal Venous Development <span class="trib"><i class="sep">· </i>A tribute to Dr Adi Narayan</span></div></div>
     <nav class="rail" id="rail" aria-label="Developmental stages"></nav>
     <div class="vbody">
       <button id="expBtn" type="button" aria-pressed="false" aria-label="Enlarge diagram">⤢</button>
