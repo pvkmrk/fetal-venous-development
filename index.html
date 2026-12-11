@@ -1,0 +1,1334 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Fetal Venous Development · A tribute to Dr Adi Narayan</title><link rel="canonical" href="https://pvkmrk.github.io/fetal-venous-development/"><meta property="og:url" content="https://pvkmrk.github.io/fetal-venous-development/"><meta property="og:image" content="https://pvkmrk.github.io/fetal-venous-development/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Diagram of the developing fetal veins"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Fetal Venous Development · A tribute to Dr Adi Narayan"><meta name="twitter:description" content="Interactive, animated teaching diagram of fetal venous development: umbilical, vitelline and cardinal veins through six stages, and the congenital venous shunts (PRUV, Achiron types I, II, IIIa, IIIb)."><meta name="twitter:image" content="https://pvkmrk.github.io/fetal-venous-development/preview.png"><meta name="author" content="Dr Pavan Kumar"><meta name="description" content="Interactive, animated teaching diagram of fetal venous development: umbilical, vitelline and cardinal veins through six stages, and the congenital venous shunts (PRUV, Achiron types I, II, IIIa, IIIb)."><meta property="og:title" content="Fetal Venous Development · A tribute to Dr Adi Narayan"><meta property="og:description" content="Interactive, animated teaching diagram of fetal venous development: umbilical, vitelline and cardinal veins through six stages, and the congenital venous shunts (PRUV, Achiron types I, II, IIIa, IIIb)."><meta property="og:type" content="website"><meta name="theme-color" content="#0a1120"></head><body>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* Layout: anatomical plate. Stage rail on top, one fixed diagram that remodels in place, stage notes beside it; anomalies reuse the same diagram. */
+:root{
+  --bg:#f4f6f8; --panel:#ffffff; --ink:#18212e; --muted:#5b6676; --rule:#d9dee5;
+  --umb:#c42f4b; --vit:#6d48c0; --card:#7c8696; --dv:#d47a00; --liver:#ecd9c6; --liver-edge:#c9a98b;
+  --gut:#e7ebef; --gut-edge:#b9c1cb; --heart:#f2d4d9; --heart-edge:#c98d98; --hl:#00a37a; --flow:#ffffff;
+  --display:"Spectral",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#11151c; --panel:#191f29; --ink:#e7ebf1; --muted:#9aa5b5; --rule:#2c3442;
+  --umb:#ff6b83; --vit:#a98bff; --card:#8e98a8; --dv:#ffad3b; --liver:#4a3a2e; --liver-edge:#7c6350;
+  --gut:#262d38; --gut-edge:#465163; --heart:#4a2a31; --heart-edge:#8b4d5a; --hl:#2fd6a4; --flow:#ffffff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151c; --panel:#191f29; --ink:#e7ebf1; --muted:#9aa5b5; --rule:#2c3442;
+  --umb:#ff6b83; --vit:#a98bff; --card:#8e98a8; --dv:#ffad3b; --liver:#4a3a2e; --liver-edge:#7c6350;
+  --gut:#262d38; --gut-edge:#465163; --heart:#4a2a31; --heart-edge:#8b4d5a; --hl:#2fd6a4; --flow:#ffffff; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+/* the diagram is pinned to the screen on the left; the whole right column scrolls with the page */
+.app{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:24px;align-items:start;max-width:1680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.viewer{position:sticky;top:0;height:100vh;height:100dvh;padding-block:14px;display:flex;min-width:0}
+.side{padding-block:22px 60px;display:flex;flex-direction:column;gap:26px;min-width:0}
+@media all{
+  .app{grid-template-columns:minmax(0,1fr);gap:10px}
+  .viewer{top:env(safe-area-inset-top,0px);height:62vh;height:62dvh;padding-block:6px;z-index:20;background:var(--bg)}
+  .side{padding-top:4px}
+}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;font-weight:700}
+h1{font-size:clamp(28px,2.8vw,38px);line-height:1.1}
+h2{font-size:26px}
+h3{font-size:20px}
+p{margin:0}
+.lede{max-width:68ch;color:var(--muted);font-size:17px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:10px}
+
+/* diagram panel: stage chips on top, drawing + info column, one row of controls underneath */
+.plate{flex:1;margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0;overflow:hidden;container-type:inline-size}
+.rail{flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.rail button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:6px 7px 4px;border-top:3px solid var(--rule);color:var(--muted);min-width:0}
+.rail button:hover{color:var(--ink)}
+.rail button:focus-visible,.anoms button:focus-visible,.nav button:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.rail button[aria-current="true"]{border-top-color:var(--ink);color:var(--ink)}
+.rail .wk{font:500 11px/1 var(--mono)}
+.rail .nm{font-weight:600;font-size:12.5px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vbody{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px}
+@container (min-width:640px){.vbody{grid-template-columns:minmax(0,1fr) 210px;grid-template-rows:minmax(0,1fr)}}
+.vbody svg{display:block;width:100%;height:100%;min-height:0;min-width:0}
+.vinfo{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0;overflow-y:auto}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted)}
+@container (min-width:640px){.legend{flex-direction:column;flex-wrap:nowrap}}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .orient{font:500 10.5px/1.3 var(--mono);letter-spacing:.03em;text-transform:uppercase}
+.legend i{display:inline-block;width:20px;height:0;border-top:4px solid;flex:none}
+.legend i.fade{border-top:3px dashed var(--muted)}
+.legend i.lig{border-top:2px dotted var(--muted)}
+@media all{.vinfo .legend{display:none}}
+
+.notes{display:flex;flex-direction:column;gap:18px;min-width:0}
+.notes .when{font:500 13px/1.3 var(--mono);color:var(--muted)}
+.notes .big{font-size:18px;font-weight:600;line-height:1.45}
+.notes .analogy{border-left:3px solid var(--rule);padding-left:12px;color:var(--muted);font-style:italic}
+.notes ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.notes .scan{background:color-mix(in srgb,var(--hl) 10%,transparent);border-radius:6px;padding:12px 14px;font-size:15px}
+.notes .scan b{color:var(--hl)}
+.notes .wrong{font-size:15px;color:var(--muted)}
+.notes .wrong a{color:var(--ink);text-decoration-color:var(--hl);text-underline-offset:3px;cursor:pointer}
+.nav{display:flex;gap:10px}
+.nav button,.anoms button{font:600 14px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:8px 14px;cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+
+section.anomaly{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--rule);padding-top:26px}
+.anoms{display:flex;flex-wrap:wrap;gap:8px}
+.anoms button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.anoms .ty{font:500 11px var(--mono);opacity:.75;margin-right:6px}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl{overflow-x:auto}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 12px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+td:first-child{font-weight:600}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+footer{font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--rule);padding-top:18px}
+footer ol{margin:0;padding-left:20px}
+
+/* SVG: all state changes are tweened in JS */
+.v{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.notes{transition:opacity .35s ease}
+.controls{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-top:8px;border-top:1px solid var(--rule)}
+.controls button{font:600 14px var(--body);color:var(--bg);background:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
+.controls button#playBtn{min-width:104px}
+.controls button.ghost{background:var(--panel);color:var(--ink);border-color:var(--rule);padding:6px 10px}
+.controls button:focus-visible,.controls input:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.controls label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex:1 1 150px;min-width:0}
+.controls input[type=range]{flex:1;accent-color:var(--hl);min-width:0}
+.controls output{font:500 12px var(--mono);color:var(--ink);min-width:44px}
+.prog{height:3px;background:var(--rule);border-radius:2px;overflow:hidden;flex-basis:100%}
+.prog i{display:block;height:100%;width:0;background:var(--hl)}
+.caption{display:flex;flex-direction:column;gap:6px;min-height:4.4em}
+.clock{font:500 13px var(--mono);color:var(--muted)}
+.clock b{color:var(--ink);font-weight:500}
+.captext{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:15.5px;font-weight:600;line-height:1.4}
+.captext .n{font:500 12px var(--mono);color:var(--hl);white-space:nowrap}
+.captext .at,.steps .at{font:500 11.5px var(--mono);color:var(--muted);white-space:nowrap}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--rule)}
+.steps li{counter-increment:s;position:relative;padding:5px 0 5px 34px;color:var(--muted);font-size:15px;line-height:1.4;transition:color .3s}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:7px;font:500 11px var(--mono)}
+.steps li .at{display:block}
+.steps li.done{color:var(--ink)}
+.steps li[data-j]{cursor:pointer;border-radius:4px}
+.steps li[data-j]:hover{background:color-mix(in srgb,var(--hl) 7%,transparent)}
+.steps li[data-j]:focus-visible{outline:2px solid var(--hl);outline-offset:1px}
+.steps li.now{color:var(--hl);font-weight:600}
+.steps li.now::after{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--hl)}
+.gw{margin-top:6px;border:1px solid color-mix(in srgb,var(--umb) 35%,var(--rule));border-radius:6px;background:color-mix(in srgb,var(--umb) 6%,var(--panel));font-weight:400;color:var(--ink)}
+.gw summary{cursor:pointer;padding:7px 10px;font-weight:600;font-size:14px;list-style-position:inside}
+.gw summary:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.gwl{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--umb);margin-right:6px}
+.gw p{margin:0;padding:0 12px 9px;font-size:14.5px;line-height:1.5}
+.gw .src{font-size:12.5px;color:var(--muted)}
+.gw a{color:var(--ink);text-decoration-color:var(--hl);text-underline-offset:3px;cursor:pointer}
+.capw{flex-basis:100%;font-weight:400;font-size:14px;color:var(--ink);border-left:3px solid var(--umb);padding-left:8px;margin-top:4px}
+.capw b{color:var(--umb)}
+.capw span{color:var(--muted)}
+.lbl{font:600 12.5px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
+.lbl{transition:opacity .45s ease}
+.still .lbl{transition:none}
+#dia.nolbl .lbl{visibility:hidden}
+.controls button.ghost[aria-pressed="false"]{color:var(--muted)}
+.lbl.sm{font-size:11px;font-weight:400;fill:var(--muted)}
+.lbl.hl{fill:var(--hl)}
+.flow{fill:none;stroke:var(--flow);stroke-width:2.2;stroke-dasharray:4 14;stroke-linecap:round;opacity:0;animation:run 1.1s linear infinite}
+@keyframes run{to{stroke-dashoffset:-36}}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}.notes{transition:none}}
+
+/* Full window (2026-12-09): "Show text" folds the text column away so the diagram fills the window. */
+@media not all{ /* retired 2026-12-11: the text now lives in the ☰ panel */
+  body.fold{margin:0}
+  body.fold .app{grid-template-columns:minmax(0,1fr);max-width:none}
+  body.fold .side{display:none}
+  body.fold .viewer{box-sizing:border-box}
+  body.fold .plate{border:0;border-radius:0;background:transparent}
+}
+@media all{#textBtn{display:none}}
+.byline{font:600 15px var(--body);color:var(--ink)}
+.byline span{color:var(--muted);font-weight:400}
+/* Phone layout, phase 1 (2026-12-10): stepper circles, compact controls, step bar, now card, folding sections. Desktop unchanged. */
+.rail{position:relative}
+.ptitle,#now,#dots,#spdChip,#lblSel,#expBtn,.rail .sn{display:none}
+#dia.keylbl .lbl.sm{visibility:hidden}
+@media all and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1120;--panel:#0f1a2d;--rule:#22324d;--gut:#18233a;--gut-edge:#33476a}}
+@media all{
+  :root[data-theme="dark"]{--bg:#0a1120;--panel:#0f1a2d;--rule:#22324d;--gut:#18233a;--gut-edge:#33476a}
+  .ptitle{display:block;font:700 15px/1.25 var(--display);padding:2px 4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ptitle span{font:400 12.5px var(--body);color:var(--muted)}
+  .rail{gap:0}
+  .rail::before{content:"";position:absolute;left:8.3%;right:8.3%;top:17px;height:2px;background:var(--rule)}
+  .rail button{align-items:center;text-align:center;border-top:0;padding:4px 1px 2px;gap:4px}
+  .rail .wk{position:relative;z-index:1;width:26px;height:26px;box-sizing:border-box;border-radius:50%;border:2px solid var(--rule);background:var(--panel);display:grid;place-items:center;font-size:12px}
+  .rail button[aria-current="true"] .wk{border-color:var(--hl);color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--hl) 25%,transparent)}
+  .rail .nm{display:none}
+  .rail .sn{display:block;font-size:11px;line-height:1.2;font-weight:600}
+  .rail button[aria-current="true"] .sn{color:var(--ink)}
+  .viewer{height:64vh;height:64dvh}
+  .plate{padding:6px 6px 8px;gap:6px}
+  .vbody{position:relative;grid-template-rows:minmax(0,1fr)}
+  .vinfo{display:none}
+  #expBtn{display:grid;place-items:center;position:absolute;top:2px;right:2px;width:38px;height:38px;border-radius:8px;border:1px solid var(--rule);background:color-mix(in srgb,var(--panel) 85%,transparent);color:var(--ink);font-size:18px;cursor:pointer;padding:0}
+  .lbl{font-size:16px;stroke-width:5px}
+  .lbl.sm{font-size:13.5px}
+  .controls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px auto;gap:6px 8px;padding-top:6px;align-items:center}
+  .controls>#dots{grid-column:1/4}
+  .controls button{padding:8px 12px}
+  .controls button#playBtn{min-width:0}
+  #vPrev,#vNext{padding:8px 0}
+  #lblBtn,.controls label,.prog{display:none}
+  #lblSel{display:block;font:600 14px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:8px 6px;max-width:140px}
+  #dots{display:flex;flex:1 1 auto;gap:3px;min-width:0}
+  #dots button{all:unset;flex:1;height:24px;position:relative;cursor:pointer}
+  #dots button[disabled]{cursor:default}
+  #dots button::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:var(--rule)}
+  #dots button.done::before{background:color-mix(in srgb,var(--hl) 60%,var(--rule))}
+  #dots button.now::before{background:var(--hl);top:9px;height:6px;box-shadow:0 0 6px var(--hl)}
+  #dots button:focus-visible{outline:2px solid var(--hl)}
+  #spdChip{display:block;flex:none;justify-self:end;min-width:56px;font:500 13px var(--mono);border-radius:999px;padding:5px 12px}
+  .side{gap:12px;padding-top:8px}
+  .side>header,.side>section.anomaly,.side>footer{display:none}
+  #now{display:block;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
+  #now .caption{min-height:0;gap:4px}
+  #now .clock{font-size:12px}
+  #now .captext{display:block;font-weight:400}
+  .nowh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:4px}
+  .chipn{font:600 12px var(--body);background:color-mix(in srgb,var(--hl) 15%,transparent);color:var(--hl);border-radius:999px;padding:3px 10px}
+  .nowt{font-size:16px;line-height:1.45;font-weight:500}
+  .gwc{margin-top:10px}
+  .gwc summary{list-style:none;display:flex;gap:10px;align-items:center;padding:10px 12px}
+  .gwc summary::-webkit-details-marker{display:none}
+  .gwc summary::after{content:"›";margin-left:auto;font-size:24px;line-height:1;color:var(--muted);transition:transform .2s}
+  .gwc[open] summary::after{transform:rotate(90deg)}
+  .gwi{color:var(--umb);font-size:20px}
+  .notes{gap:10px}
+  .notes h2.stg{font-size:20px}
+  .notes .when{font-size:12px}
+  details.acc{border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+  details.acc>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:14px;font-weight:600;font-size:16px;cursor:pointer}
+  details.acc>summary::-webkit-details-marker{display:none}
+  details.acc>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none}
+  details.acc[open]>summary::after{transform:rotate(-135deg)}
+  details.acc>summary:focus-visible{outline:2px solid var(--hl);outline-offset:-2px;border-radius:10px}
+  .accb{padding:0 14px 14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .cnt{font:500 12px var(--mono);color:var(--muted)}
+  .accb table{font-size:14px}
+  .accb ol.refs{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px}
+  .accb .lede{font-size:15px}
+  .notes .big{font-size:16.5px}
+  body.expand .side{display:none}
+  body.expand .viewer{height:100vh;height:100dvh}
+}
+/* Full-screen diagram + ☰ stage panel (2026-12-11, replaces the pull-up text sheet). Every screen size.
+   The diagram fills the window; ☰ slides the stages panel in from the left (about 55-60 % of a phone, 420 px on wide screens).
+   Narrow screens: the panel lies over the diagram with a dimmed backdrop and closes after a step is picked.
+   Wide screens (>= 900 px): the diagram moves over so the panel never covers it, and the panel stays open. */
+:root{--dw:clamp(232px,58vw,420px)}
+html,body{height:100%;overflow:hidden;margin:0}
+.app{display:block;padding:0;max-width:none}
+.viewer{position:fixed;inset:0;height:auto;z-index:1;box-sizing:border-box;background:var(--bg);transition:left .26s ease;
+  padding:calc(4px + env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.plate{border:0;border-radius:0;background:transparent;padding:0;gap:6px}
+.vbody{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.rail,#expBtn,#textBtn,.vinfo{display:none}
+.topbar{display:flex;align-items:center;gap:8px;flex:none;min-height:44px}
+.topbar .ptitle{flex:1;min-width:0;padding:0}
+#menuBtn{flex:none;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;padding:0;border-radius:10px;
+  border:1px solid var(--rule);background:var(--panel);cursor:pointer}
+#menuBtn i{display:block;width:20px;height:2px;border-radius:1px;background:var(--ink)}
+#menuBtn:hover,#menuBtn:focus-visible{border-color:var(--hl);outline:none}
+#menuBtn:hover i,#menuBtn:focus-visible i{background:var(--hl)}
+/* caption card: one fixed height whatever it holds, so the diagram never changes size (2026-12-11 night) */
+#now{flex:none;box-sizing:border-box;height:124px;overflow-y:auto;overscroll-behavior:contain;padding:7px 11px;border-radius:9px}
+#now .clock{font-size:11px;line-height:1.35}
+#now .nowh{margin:2px 0 1px;gap:2px 7px}
+#now .chipn{font-size:11px;padding:1px 8px}
+#now .nowh .at{font-size:11px}
+#now .nowt{font-size:14px;line-height:1.35;font-weight:500}
+#now .gwc{margin-top:5px;border-radius:7px}
+#now .gwc summary{padding:4px 8px;gap:7px;font-size:12.5px;line-height:1.3}
+#now .gwc summary br{display:none}
+#now .gwc summary>span:last-of-type{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#now .gwc[open] summary>span:last-of-type{white-space:normal}
+#now .gwi{font-size:15px}
+#now .gwc summary::after{font-size:18px}
+#now .gwl{font-size:10px;margin-right:4px}
+#now .gwc p{font-size:13px;padding:0 8px 6px}
+/* controls: one row (◀ Play ▶ Labels speed); the step bars are gone */
+.controls{grid-template-columns:44px minmax(0,1fr) 44px auto auto;gap:6px;padding-top:4px}
+.controls>#dots,#dots{display:none}
+.controls button{padding:8px 10px}
+#playBtn{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lblSel{max-width:104px;font-size:13px;padding:8px 4px}
+#spdChip{min-width:48px;padding:8px 8px;border-radius:8px}
+.side{position:fixed;top:0;bottom:0;left:0;width:var(--dw);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  z-index:40;background:var(--bg);border-right:1px solid var(--rule);box-shadow:6px 0 24px rgba(0,0,0,.22);gap:14px;
+  padding:0 10px calc(28px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
+  transform:translateX(-102%);visibility:hidden;transition:transform .26s ease,visibility 0s linear .26s}
+body.menu .side{transform:none;visibility:visible;transition:transform .26s ease}
+#scrim{display:none}
+@media (max-width:899px){body.menu #scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.45)}}
+@media (min-width:900px){body.menu .viewer{left:var(--dw)}}
+@media (min-width:900px){.controls,#now{box-sizing:border-box;width:min(100%,760px);margin-inline:auto}}
+.dhead{position:sticky;top:0;z-index:3;flex:none;display:flex;align-items:center;gap:8px;background:var(--bg);
+  padding:calc(10px + env(safe-area-inset-top,0px)) 2px 10px;border-bottom:1px solid var(--rule)}
+.dhead h2{flex:1;font-size:18px;line-height:1.2}
+#closeBtn{flex:none;width:40px;height:40px;padding:0;border-radius:10px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);font-size:18px;cursor:pointer}
+#closeBtn:hover,#closeBtn:focus-visible{border-color:var(--hl);color:var(--hl);outline:none}
+.snav{display:flex;flex-direction:column;gap:8px}
+.sg{border:1px solid var(--rule);border-radius:12px;background:var(--panel);overflow:hidden}
+.sg.cur{border-color:color-mix(in srgb,var(--hl) 70%,var(--rule))}
+.sgh{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:10px;cursor:pointer}
+.sgh:hover{background:color-mix(in srgb,var(--hl) 7%,transparent)}
+.sgh:focus-visible{outline:2px solid var(--hl);outline-offset:-2px;border-radius:12px}
+.sgh .th{flex:none;position:relative;width:50px;height:58px;box-sizing:border-box;border-radius:8px;border:1px solid var(--rule);background:var(--bg);overflow:hidden}
+.sgh .th svg{display:block;width:100%;height:100%}
+.sgh .num{position:absolute;left:2px;bottom:2px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;border:1.5px solid var(--rule);background:var(--panel);display:grid;place-items:center;font:600 10px var(--mono);color:var(--muted)}
+.sg.cur .th{border-color:var(--hl)}
+.sg.cur .num{border-color:var(--hl);color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--hl) 25%,transparent)}
+.sgh .nm{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.25;color:var(--ink)}
+.sgh .nm small{display:block;font:500 11px/1.4 var(--mono);color:var(--muted);margin-top:2px}
+.sgh::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .2s;margin-right:4px}
+.sg.open .sgh::after{transform:rotate(45deg)}
+.sg ol{display:none;list-style:none;margin:0;padding:0 6px 8px 8px;position:relative}
+.sg.open ol{display:block}
+.sg ol::before{content:"";position:absolute;left:18px;top:4px;bottom:18px;width:2px;background:var(--rule)}
+.sg li{position:relative;padding:7px 8px 7px 32px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.35;color:var(--muted)}
+.sg li:hover{background:color-mix(in srgb,var(--hl) 8%,transparent)}
+.sg li:focus-visible{outline:2px solid var(--hl);outline-offset:-2px}
+.sg li::before{content:"";position:absolute;left:4px;top:9px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:2px solid var(--rule);background:var(--panel);
+  display:grid;place-items:center;font:700 10px/1 var(--body);color:var(--panel)}
+.sg li.done{color:var(--ink)}
+.sg li.done::before{content:"✓";background:var(--hl);border-color:var(--hl)}
+.sg li.now{color:var(--ink);background:color-mix(in srgb,var(--hl) 15%,transparent)}
+.sg li.now::before{content:"";border-color:var(--hl);background:var(--panel);box-shadow:inset 0 0 0 3px var(--hl)}
+.sg li .sn{display:block;font:600 11.5px/1.5 var(--mono);color:var(--ink)}
+.dsub{margin:6px 2px -4px}
+.dedic{margin:0 2px;padding:10px 12px;border-left:3px solid var(--hl);background:color-mix(in srgb,var(--hl) 8%,transparent);border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.45;color:var(--ink);font-style:italic}
+.dedic b{font-style:normal}
+.side p.credit{margin:10px 2px 0;font-size:11.5px;color:var(--muted);text-align:center}
+.accb .byline.credit{font-size:12px;font-weight:400;color:var(--muted)}
+.gw p.clin{border-left:3px solid var(--hl);margin:2px 12px 8px;padding:2px 0 2px 9px}
+.gw p.clin a{color:var(--ink);text-decoration-color:var(--hl);text-underline-offset:3px;cursor:pointer}
+body.capin #now{display:none}
+.sg li .caption{display:flex;flex-direction:column;gap:4px;min-height:0;margin-top:6px;padding:7px 9px;border-radius:7px;background:var(--panel);border:1px solid var(--rule);cursor:default}
+.sg li .caption .clock{font-size:11px;line-height:1.35}
+.sg li .caption .nowh{display:none}
+.sg li .caption .nowt{display:none} /* the step's words are already printed just above, in the step itself */
+.sg li .caption .gwc{margin-top:2px}
+.sg li .caption .gwc summary{padding:4px 8px;gap:7px;font-size:12.5px;line-height:1.3}
+.sg li .caption .gwc summary br{display:none}
+.sg li .caption .gwl{font-size:10px;margin-right:4px}
+.sg li .caption .gwi{font-size:15px}
+.sg li .caption .gwc p{font-size:13px;padding:0 8px 6px}
+#now .hint{margin-left:4px;font-size:12px;font-weight:400;color:var(--muted)}
+.keybox .legend{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
+.keybox{display:flex;flex-direction:column;gap:10px}
+@media (min-width:900px){.vbody{grid-template-columns:minmax(0,1fr) auto}
+  .vbody>.keybox{align-self:center;width:190px;gap:6px}
+  .vbody>.keybox .legend{font-size:12.5px}}
+.notes details.acc[data-k="steps"]{display:none}
+@media (prefers-reduced-motion:reduce){.side,body.menu .side,.viewer{transition:none}}
+</style>
+
+<div class="app">
+<div class="viewer">
+  <figure class="plate">
+    <div class="topbar"><button id="menuBtn" type="button" aria-label="Stages and steps" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button><div class="ptitle">Fetal Venous Development <span>· A tribute to Dr Adi Narayan</span></div></div>
+    <nav class="rail" id="rail" aria-label="Developmental stages"></nav>
+    <div class="vbody">
+      <button id="expBtn" type="button" aria-pressed="false" aria-label="Enlarge diagram">⤢</button>
+      <svg id="dia" viewBox="0 -26 600 716" role="img" aria-labelledby="diaTitle">
+        <title id="diaTitle">Schematic of the developing fetal venous system, ventral view</title>
+        <defs>
+          <clipPath id="liverClip"><path d="M128,200 C120,150 470,140 474,196 C486,268 446,362 330,372 C246,378 146,346 128,280 Z"/></clipPath>
+        </defs>
+        <g id="layer"></g>
+      </svg>
+      <div class="vinfo">
+        <div class="caption" aria-live="polite"><div class="clock" id="clock"></div><div class="captext" id="cap"></div></div>
+        <div class="legend">
+          <span class="orient">Ventral view · embryo's right on your left</span>
+          <span><i style="border-color:var(--umb)"></i>umbilical origin</span>
+          <span><i style="border-color:var(--vit)"></i>vitelline origin</span>
+          <span><i style="border-color:var(--card)"></i>cardinal origin</span>
+          <span><i style="border-color:var(--dv)"></i>ductus venosus</span>
+          <span><i class="fade"></i>regressing</span>
+          <span><i class="lig"></i>fibrous remnant</span>
+          <span><i style="border-color:var(--hl)"></i>new / abnormal</span>
+        </div>
+      </div>
+    </div>
+    <div class="now" id="now"></div>
+    <div class="controls">
+      <button id="vPrev" class="ghost" type="button" aria-label="Previous stage">◀</button>
+      <button id="playBtn" type="button">▶ Play all</button>
+      <button id="vNext" class="ghost" type="button" aria-label="Next stage">▶</button>
+      <button id="lblBtn" class="ghost" type="button" aria-pressed="true">Labels on</button>
+      <select id="lblSel" aria-label="Diagram labels"><option value="all">Labels: all</option><option value="key">Labels: key</option><option value="off">Labels: off</option></select>
+      <button id="textBtn" class="ghost" type="button" aria-pressed="false">Show text ▸</button>
+      <label for="speed">Speed <input id="speed" type="range" min="0" max="7" step="1" value="3"><output id="speedOut">1×</output></label>
+      <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+      <div id="dots" role="group" aria-label="Steps in this stage"></div>
+      <button id="spdChip" class="ghost" type="button" aria-label="Playback speed">1×</button>
+    </div>
+  </figure>
+</div>
+
+<div id="scrim"></div>
+<div class="side" id="drawer" aria-label="Stages and steps">
+<header>
+  <span class="eyebrow">Embryology · fetal venous system</span>
+  <h1>How the fetal veins rebuild themselves</h1>
+  <p class="byline">A tribute to Dr Adi Narayan <span>· Fetal medicine teaching notes</span></p>
+  <p class="lede">The fetal liver sits in the middle of three pairs of veins that start out perfectly symmetrical. Over about five weeks (embryonic days 22–58), most of them are cut, rerouted or absorbed, until one umbilical vein, one portal vein and one shortcut, the ductus venosus, remain. Step through the stages on the diagram. Then see how a misstep at each stage produces a congenital venous shunt.</p>
+</header>
+
+<div class="notes" id="notes" aria-live="polite"></div>
+
+<section class="anomaly" id="anomalies">
+  <span class="eyebrow">When remodelling goes wrong</span>
+  <h2>Congenital venous shunts</h2>
+  <p class="lede">Each shunt below is a remodelling step that went the wrong way: a vessel that should have regressed stayed, one that should have formed did not, or a connection landed in the wrong place. Pick one to draw it on the fetal diagram. Types I–III follow Achiron and Kivilevitch's prenatal classification of 44 fetuses (2016).</p>
+  <div class="anoms" id="anoms"></div>
+</section>
+
+<section class="anomaly">
+  <span class="eyebrow">Where each vessel ends up</span>
+  <h2>Embryonic vessel → definitive structure</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Embryonic vessel</th><th>Fate</th></tr></thead>
+    <tbody>
+      <tr><td><span class="sw" style="background:var(--vit)"></span>Vitelline veins inside the liver</td><td>Open into the hepatic sinusoid network; they stay traceable rather than fragmenting (Hikspoors 2017)</td></tr>
+      <tr><td><span class="sw" style="background:var(--vit)"></span>Right vitelline vein, above the liver</td><td>Right hepatocardiac channel → hepatic segment of the IVC; hepatic veins drain into it</td></tr>
+      <tr><td><span class="sw" style="background:var(--vit)"></span>Left vitelline vein, above the liver</td><td>Regresses as blood return shifts to the right</td></tr>
+      <tr><td><span class="sw" style="background:var(--vit)"></span>Vitelline anastomoses around the duodenum</td><td>Selected segments → portal vein (hence its course behind the duodenum); superior mesenteric vein from the right vitelline vein</td></tr>
+      <tr><td><span class="sw" style="background:var(--umb)"></span>Right umbilical vein</td><td>Regresses completely, around CS16–17 (about day 40)</td></tr>
+      <tr><td><span class="sw" style="background:var(--umb)"></span>Left umbilical vein, cranial part</td><td>Regresses</td></tr>
+      <tr><td><span class="sw" style="background:var(--umb)"></span>Left umbilical vein, caudal part</td><td>The fetal umbilical vein → after birth the ligamentum teres (round ligament)</td></tr>
+      <tr><td><span class="sw" style="background:var(--dv)"></span>Ductus venosus</td><td>Ligamentum venosum</td></tr>
+      <tr><td><span class="sw" style="background:var(--heart-edge)"></span>Right horn of sinus venosus</td><td>Absorbed into the right atrium (smooth sinus venarum)</td></tr>
+      <tr><td><span class="sw" style="background:var(--heart-edge)"></span>Left horn of sinus venosus</td><td>Coronary sinus</td></tr>
+      <tr><td><span class="sw" style="background:var(--card)"></span>Right anterior + common cardinal veins</td><td>SVC (week 8)</td></tr>
+      <tr><td><span class="sw" style="background:var(--card)"></span>Cross-channel between the anterior cardinals</td><td>Left brachiocephalic vein (week 8)</td></tr>
+      <tr><td><span class="sw" style="background:var(--card)"></span>Left anterior cardinal below that channel</td><td>Regresses; stub = oblique vein of the left atrium, draining into the coronary sinus</td></tr>
+      <tr><td><span class="sw" style="background:var(--card)"></span>Right subcardinal vein</td><td>Suprarenal and renal segments of the IVC</td></tr>
+      <tr><td><span class="sw" style="background:var(--card)"></span>Subcardinal cross-link</td><td>Left renal vein; left subcardinal remnants = left gonadal and suprarenal veins</td></tr>
+      <tr><td><span class="sw" style="background:var(--card)"></span>Right posterior (caudal) cardinal vein</td><td>Infrarenal IVC below, azygos above (Hikspoors 2014; textbooks credit sacro- and supracardinal veins)</td></tr>
+      <tr><td><span class="sw" style="background:var(--card)"></span>Left posterior (caudal) cardinal vein</td><td>Hemiazygos, crossing behind the aorta to the azygos</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>
+  <p class="byline">Made with gratitude by Dr Pavan Kumar</p>
+  <p>Schematic, not to scale. Days are post-fertilisation; gestational age by LMP is about 14 days more. Carnegie-stage days follow O'Rahilly and Müller. In the embryo several of these steps overlap; here they are played one at a time, in the order they begin.</p>
+  <ol>
+    <li>Sadler TW. <i>Langman's Medical Embryology</i>, cardiovascular system: vitelline and umbilical veins.</li>
+    <li>Moore KL, Persaud TVN, Torchia MG. <i>The Developing Human</i>, development of veins associated with the embryonic heart.</li>
+    <li>Hikspoors JPJM, Peeters MMJP, Mekonen HK, et al. The fate of the vitelline and umbilical veins during the development of the human liver. <i>J Anat</i> 2017;231:718–735.</li>
+    <li>Hikspoors JPJM, et al. Development of the human infrahepatic inferior caval and azygos venous systems. <i>J Anat</i> 2015;226:113–125 (online December 2014). Cardinal-vein days marked ≈ are approximate.</li>
+    <li>Lhuaire M, et al. Developmental anatomy of the liver from computerized three-dimensional reconstructions of four human embryos (Carnegie stage 14 to 23). <i>Ann Anat</i> 2015;200:105–113.</li>
+    <li>O'Rahilly R, Müller F. <i>Developmental Stages in Human Embryos</i>. Carnegie Institution of Washington, Publication 637, 1987.</li>
+    <li>Nagy RD, et al. Ductus venosus agenesis and portal system anomalies: association and outcome. <i>Biology</i> 2022;11:548.</li>
+    <li>Weichert J, et al. Persistent right umbilical vein: a prenatal condition worth mentioning? <i>Ultrasound Obstet Gynecol</i> 2011;37:543–548.</li>
+    <li>Berg C, et al. The syndrome of left isomerism: sonographic findings and outcome in prenatally diagnosed cases. <i>J Ultrasound Med</i> 2005;24:921–931.</li>
+    <li>Persistent left SVC as a marker of fetal heart disease. <i>Heart</i> 2005;91:539; and Berg C, et al. <i>Ultrasound Obstet Gynecol</i> 2006 (82 prenatal cases).</li>
+    <li>Sokollik C, et al. Congenital portosystemic shunt: characterization of a multisystem disease. <i>J Pediatr Gastroenterol Nutr</i> 2013;56:675–681.</li>
+    <li>di Pasquo E, et al. Fetal intra-abdominal umbilical vein varix: retrospective cohort study and systematic review. <i>Ultrasound Obstet Gynecol</i> 2018;51:580–585.</li>
+    <li>Maiz N, et al. Ductus venosus Doppler in screening for trisomies 21, 18 and 13 and Turner syndrome at 11–13 weeks. <i>Ultrasound Obstet Gynecol</i> 2009;33:512–517.</li>
+    <li>Lees CC, et al. ISUOG Practice Guidelines: diagnosis and management of small-for-gestational-age fetus and fetal growth restriction. <i>Ultrasound Obstet Gynecol</i> 2020.</li>
+    <li>Kiserud T, Rasmussen S, Skulstad S. Blood flow and the degree of shunting through the ductus venosus in the human fetus. <i>Am J Obstet Gynecol</i> 2000;182:147–153.</li>
+    <li>Achiron R, Kivilevitch Z. Fetal umbilical–portal–systemic venous shunt: in-utero classification and clinical significance. <i>Ultrasound Obstet Gynecol</i> 2016;47:739–747.</li>
+  </ol>
+</footer>
+</div>
+</div>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const layer=document.getElementById("layer");
+
+/* ---- geometry: one fixed frame, vessels toggled per step ---- */
+const shapes={
+  septum:{tag:"rect",a:{x:120,y:150,width:360,height:62,rx:10,fill:"var(--liver)",stroke:"var(--liver-edge)","stroke-width":1.5}},
+  liver:{tag:"path",a:{d:"M128,200 C120,150 470,140 474,196 C486,268 446,362 330,372 C246,378 146,346 128,280 Z",fill:"var(--liver)",stroke:"var(--liver-edge)","stroke-width":1.5}},
+  heart:{tag:"rect",a:{x:228,y:16,width:144,height:58,rx:26,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
+  svBody:{tag:"rect",a:{x:156,y:88,width:214,height:26,rx:13,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
+  svLeft:{tag:"rect",a:{x:352,y:88,width:92,height:26,rx:13,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
+  cord:{tag:"rect",a:{x:262,y:660,width:76,height:24,rx:12,fill:"var(--gut)",stroke:"var(--gut-edge)","stroke-width":1.5}},
+};
+const vessels={
+  dorsalAn:{c:"--vit",w:6,d:"M255,500 C280,512 320,512 345,500"},           // drawn behind gut
+  hemiX:{c:"--card",w:4,d:"M512,600 C420,632 180,632 88,600"},             // drawn behind gut
+  cardRant:{c:"--card",w:6,d:"M60,22 L60,122"},
+  cardRcom:{c:"--card",w:6,d:"M60,122 C72,104 120,99 158,101"},
+  cardRpost:{c:"--card",w:6,d:"M60,122 L60,640"},
+  cardLant:{c:"--card",w:6,d:"M540,22 L540,122"},
+  cardLcom:{c:"--card",w:6,d:"M540,122 C528,104 480,99 442,101"},
+  cardLpost:{c:"--card",w:6,d:"M540,122 L540,640"},
+  /* cardinal-derived veins: d0 is the shape each starts from, so it visibly deforms out of its parent vein */
+  rSub:{c:"--card",w:5,d:"M180,560 L180,400",d0:"M60,560 L60,400"},
+  lSub:{c:"--card",w:5,d:"M420,560 L420,400",d0:"M540,560 L540,400"},
+  subAn:{c:"--card",w:5,d:"M180,530 C260,546 340,546 420,530"},
+  ivcSup:{c:"--card",w:9,d:"M205,530 L205,300",d0:"M180,560 L180,400"},
+  lrv:{c:"--card",w:6,d:"M205,530 C270,546 350,546 420,530",d0:"M180,530 C260,546 340,546 420,530"},
+  ivcInf:{c:"--card",w:9,d:"M205,640 L205,530",d0:"M60,640 L60,530"},
+  azy:{c:"--card",w:5,d:"M88,600 L88,140 C88,90 104,48 126,34",d0:"M60,600 L60,140 C60,110 60,80 60,60"},
+  hemi:{c:"--card",w:5,d:"M512,600 L512,250",d0:"M540,600 L540,250"},
+  iliR:{c:"--card",w:6,d:"M205,640 L170,678"},
+  iliL:{c:"--card",w:6,d:"M205,640 L242,678"},
+  brachio:{c:"--card",w:6,d:"M540,30 C470,-16 180,-16 112,18"},
+  svc:{c:"--card",w:8,d:"M112,-14 L112,18 C112,40 170,46 230,44",d0:"M60,22 L60,122 C72,104 120,99 158,101"},
+  vitRlo:{c:"--vit",w:7,d:"M292,672 C292,640 255,622 255,582 L255,362"},
+  vitLlo:{c:"--vit",w:7,d:"M308,672 C308,640 345,622 345,582 L345,362"},
+  vitRup:{c:"--vit",w:7,d:"M255,362 L255,260 C255,206 205,200 205,150 L205,112"},
+  vitLup:{c:"--vit",w:7,d:"M345,362 L345,260 C345,206 395,200 395,150 L395,112"},
+  anCran:{c:"--vit",w:6,d:"M255,440 C280,428 320,428 345,440"},
+  anCaud:{c:"--vit",w:6,d:"M255,560 C280,548 320,548 345,560"},
+  umbRlo:{c:"--umb",w:8,d:"M282,672 C268,624 118,604 115,522 L115,330"},
+  umbRup:{c:"--umb",w:8,d:"M115,330 L115,160 C115,122 138,104 160,101"},
+  umbLlo:{c:"--umb",w:8,d:"M318,672 C332,624 482,604 485,522 L485,330"},
+  umbLup:{c:"--umb",w:8,d:"M485,330 L485,160 C485,122 462,104 440,101"},
+  umbRliv:{c:"--umb",w:6,d:"M115,322 C150,312 168,300 186,292"},
+  umbLliv:{c:"--umb",w:8,d:"M485,330 C442,322 402,306 366,300"},
+  ivcHep:{c:"--vit",w:9,d:"M205,300 L205,240 C205,200 205,160 205,112 L240,64",d0:"M255,362 L255,260 C255,206 205,200 205,150 L205,112"},
+  portal:{c:"--vit",w:8,d:"M318,646 C352,604 352,548 330,512 C306,476 255,482 255,446 L255,384 C255,352 278,336 300,330",
+          d0:"M308,672 C308,640 345,622 345,560 C345,512 300,505 255,500 L255,420 C255,400 255,380 255,362"},
+  pvR:{c:"--vit",w:6,d:"M300,330 C262,326 222,302 180,290"},
+  pvL:{c:"--vit",w:6,d:"M300,330 C330,322 350,310 366,300"},
+  hvR:{c:"--vit",w:5,d:"M150,240 C170,212 190,192 205,178"},
+  hvM:{c:"--vit",w:5,d:"M290,196 C258,184 230,178 207,176"},
+  hvL:{c:"--vit",w:5,d:"M420,196 C340,176 262,170 208,173"},
+  dv:{c:"--dv",w:7,d:"M366,300 C330,250 262,202 210,178"},
+  /* anomaly-only vessels */
+  xPRUV:{c:"--hl",w:8,d:"M282,672 C268,624 118,604 115,522 L115,322 C150,312 168,300 186,292"},
+  xUSS:{c:"--hl",w:8,d:"M485,330 L485,160 C485,110 430,70 372,56"},
+  xDVSS:{c:"--hl",w:7,d:"M366,300 C344,344 276,384 207,398"},
+  xIHPSS:{c:"--hl",w:7,d:"M338,314 C360,280 400,236 418,198"},
+  xEHPSS:{c:"--hl",w:7,d:"M347,556 C306,586 248,584 207,566"},
+};
+const flows={
+  fetal:"M318,672 C332,624 482,604 485,522 L485,330 C442,322 402,306 366,300 C330,250 262,202 210,178 L205,112 Q205,72 240,64",
+  fetalLiver:"M366,300 C350,310 330,322 300,330 C262,326 222,302 180,290",
+  post:"M318,646 C352,604 352,548 330,512 C306,476 255,482 255,446 L255,384 C255,352 278,336 300,330 C262,326 222,302 180,290",
+  postHV:"M150,240 C170,212 190,192 205,178 L205,112 Q205,72 240,64",
+};
+
+/* draw order */
+const els={};
+function mk(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);layer.appendChild(e);return e}
+function mkV(k){const v=vessels[k];const e=document.createElementNS(NS,"path");e.setAttribute("d",v.d);e.setAttribute("class","v");e.setAttribute("stroke",`var(${v.c})`);e.setAttribute("stroke-width",v.w);layer.appendChild(e);return e}
+els.septum=mk(shapes.septum.tag,shapes.septum.a);
+els.liver=mk(shapes.liver.tag,shapes.liver.a);
+const mesh=document.createElementNS(NS,"g");mesh.setAttribute("clip-path","url(#liverClip)");layer.appendChild(mesh);
+for(let y=160;y<380;y+=16){let d="";for(let x=120;x<480;x+=24){const o=(y/16)%2?12:0;d+=`M${x+o},${y} q6,-6 12,0 q6,6 12,0 `}const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke","var(--vit)");p.setAttribute("stroke-width","1");p.setAttribute("opacity",".35");mesh.appendChild(p)}
+els.mesh=mesh;
+els.dorsalAn=mkV("dorsalAn");
+els.hemiX=mkV("hemiX");
+els.gut=mk("rect",{x:276,y:228,width:48,height:420,rx:22,fill:"var(--gut)",stroke:"var(--gut-edge)","stroke-width":1.5});
+els.cord=mk(shapes.cord.tag,shapes.cord.a);
+els.heart=mk(shapes.heart.tag,shapes.heart.a);
+els.svBody=mk(shapes.svBody.tag,shapes.svBody.a);
+els.svLeft=mk(shapes.svLeft.tag,shapes.svLeft.a);
+for(const k in vessels){if(k!=="dorsalAn"&&k!=="hemiX")els[k]=mkV(k)}
+/* morphing: a vessel with d0 is drawn at a blend of its start and end shapes (same commands, numbers interpolated) */
+const NUM=/-?\d+(?:\.\d+)?/g;
+for(const k in vessels){const v=vessels[k];if(!v.d0)continue;
+  v.A=v.d0.match(NUM).map(Number);v.B=v.d.match(NUM).map(Number);v.parts=v.d.split(NUM);
+  if(v.A.length!==v.B.length)console.warn("morph shapes differ:",k)}
+function shapeAt(v,m){let s=v.parts[0];for(let i=0;i<v.B.length;i++)s+=(v.A[i]+(v.B[i]-v.A[i])*m).toFixed(1)+v.parts[i+1];return s}
+const fl={};for(const k in flows){fl[k]=mk("path",{d:flows[k],class:"flow"})}
+els.portalSinus=mk("circle",{cx:366,cy:300,r:6,fill:"var(--panel)",stroke:"var(--umb)","stroke-width":2.5});
+const lblG=document.createElementNS(NS,"g");layer.appendChild(lblG);
+const ALL=Object.keys(els);
+
+/* ---- stages: the resting picture at the end of each ---- */
+const STAGES=[
+{wk:"CS 10–11 · days 22–24",ga:"GA ≈ 5 wk",name:"Three symmetrical pairs",
+ st:{septum:"on",heart:"on",svBody:"on",svLeft:"on",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",vitRlo:"on",vitLlo:"on",vitRup:"on",vitLup:"on",umbRlo:"on",umbLlo:"on",umbRup:"on",umbLup:"on"},
+ flow:[],
+ labels:[[300,48,"Primitive atrium"],[300,138,"Sinus venosus",'sm'],[178,82,"R horn",'sm'],[422,82,"L horn",'sm'],[300,186,"Septum transversum (no liver yet)"],[68,600,"Cardinal",'',"start"],[532,600,"Cardinal",'',"end"],[122,470,"R umbilical",'',"start"],[478,470,"L umbilical",'',"end"],[248,300,"R vitelline",'',"end"],[352,300,"L vitelline",'',"start"],[300,410,"gut",'sm'],[300,688,"yolk stalk + connecting stalk",'sm']],
+ big:"At first the venous system is a mirror image. Three pairs of veins empty into the two horns of the sinus venosus, the collecting chamber at the venous end of the heart tube.",
+ analogy:"Think of a town before any ring road: every road runs straight into the main square, one on each side.",
+ pts:["<b>Vitelline veins</b> drain the yolk sac and the gut tube. They are the first to reach the heart, running up beside the gut.","<b>Umbilical veins</b> bring oxygenated blood from the placenta. They run in the lateral body walls.","<b>Cardinal veins</b> drain the body of the embryo itself.","There is no liver yet, only a bud starting from the gut. The vitelline and umbilical veins pass through the <b>septum transversum</b>, the plate of mesoderm the liver is about to grow into."],
+ scan:null,wrong:null},
+{wk:"CS 12–14 · days 26–32",ga:"GA ≈ 6 wk",name:"Liver engulfs the veins",
+ st:{liver:"on",mesh:"on",heart:"on",svBody:"on",svLeft:"on",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",vitRlo:"on",vitLlo:"on",vitRup:"on",vitLup:"on",anCran:"new",dorsalAn:"new",anCaud:"new",umbRlo:"on",umbLlo:"on",umbRup:"fade",umbLup:"fade",umbRliv:"new",umbLliv:"new"},
+ flow:[],
+ labels:[[300,48,"Primitive atrium"],[300,262,"Hepatic sinusoids",'hl'],[300,158,"Liver",""],[360,440,"cranial (ventral)",'sm',"start"],[360,500,"dorsal",'sm',"start"],[360,560,"caudal (ventral)",'sm',"start"],[300,604,"Vitelline anastomoses",'hl'],[122,470,"R umbilical",'',"start"],[478,470,"L umbilical",'',"end"],[150,346,"umbilical → sinusoids",'hl',"start"],[492,226,"upper umbilical parts atrophy",'sm',"end"]],
+ big:"The liver bud grows into the septum transversum and wraps around the veins running through it: first the vitelline veins, then the umbilical veins. Inside the liver they open into a network of small channels, the hepatic sinusoids.",
+ analogy:"It is like a river running into a marsh. The single channel spreads into many small ones, then gathers again on the far side.",
+ pts:["<b>CS12:</b> the liver bud forms two dorsolateral lobes and one ventromedial lobe.","<b>CS13:</b> each dorsolateral lobe engulfs one vitelline vein. Below the liver, the two vitelline veins join across the duodenum in <b>three anastomoses</b>: two in front (cranial and caudal) and one behind (dorsal). This ladder is the raw material of the portal vein.","<b>CS13–14:</b> the parts of both umbilical veins between the liver and the heart atrophy.","<b>CS14:</b> the ventromedial lobe engulfs both umbilical veins, so placental blood now drains through the liver sinusoids.","Older textbooks describe the vitelline veins as broken into fragments. 3D reconstructions (Hikspoors 2017) show they stay traceable inside the liver while the sinusoids grow around them."],
+ scan:null,
+ wrong:"Abnormally wide sinusoidal channels that persist between portal and hepatic veins become an <a data-a='IIIa'>intrahepatic portosystemic shunt</a>."},
+{wk:"CS 14–17 · days 32–41",ga:"GA ≈ 7 wk",name:"Left umbilical vein takes over",
+ st:{liver:"on",mesh:"on",heart:"on",svBody:"on",svLeft:"fade",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",rSub:"new",lSub:"new",subAn:"new",vitRlo:"on",vitLlo:"on",vitRup:"new",vitLup:"fade",anCran:"on",dorsalAn:"on",anCaud:"on",umbRlo:"fade",umbLlo:"on",umbRliv:"fade",umbLliv:"on",dv:"new"},
+ flow:[],
+ labels:[[300,48,"Primitive atrium"],[420,138,"L horn shrinking",'sm'],[198,134,"R hepatocardiac channel",'hl',"end"],[402,252,"L vitelline outflow regresses",'sm',"start"],[90,470,"R umbilical regresses",'sm',"start"],[478,470,"L umbilical",'',"end"],[290,214,"Ductus venosus",'hl',"start"],[300,592,"subcardinal veins",'hl'],[68,600,"Cardinal",'',"start"],[532,600,"Cardinal",'',"end"]],
+ big:"Venous return swings to the right side of the heart, and the left umbilical vein becomes the dominant inflow. The vessels it does not need fade, and it opens its own shortcut across the liver: the ductus venosus.",
+ analogy:"Two checkout lanes open, but the queue keeps choosing one. The other lane is closed for lack of customers, and the busy one gets an express till.",
+ pts:["The sinuatrial junction moves to the right. The <b>left sinus horn</b> shrinks; it will become the coronary sinus.","The left vitelline outflow from the liver regresses. The right one enlarges into the <b>right hepatocardiac channel</b>, the future hepatic segment of the IVC.","<b>CS15–16:</b> a new left-to-right channel forms from the left umbilical vein to the right hepatocardiac channel. This is the <b>ductus venosus</b>. It forms because the left umbilical vein carries the most blood (Hikspoors 2017).","<b>CS15–18:</b> the posterior cardinal veins send out sprouts, the <b>subcardinal veins</b>, to drain the growing mesonephric kidneys, and the two join in front of the aorta (Hikspoors 2014).","<b>CS16–17:</b> the <b>right umbilical vein</b> regresses. The left umbilical vein now carries all placental blood."],
+ scan:null,
+ wrong:"If the right umbilical vein stays and the left one goes, the result is a <a data-a='PRUV'>persistent right umbilical vein</a>. If the umbilical vein never joins the liver, it keeps a direct systemic route: an <a data-a='I'>umbilical–systemic shunt</a>. A ductus venosus that lands too low gives a <a data-a='II'>ductus venosus–systemic shunt</a>."},
+{wk:"CS 17–23 · days 41–58",ga:"GA ≈ 8–10 wk",name:"Portal vein, IVC and SVC",
+ st:{liver:"on",mesh:"on",heart:"on",svBody:"fade",gut:"on",cord:"on",vitRlo:"fade",vitLlo:"fade",anCran:"fade",dorsalAn:"fade",anCaud:"fade",umbLlo:"on",umbLliv:"on",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"on",portalSinus:"on",
+     ivcHep:"on",ivcSup:"on",lrv:"on",lSub:"gone",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
+ flow:[],
+ labels:[[300,48,"Right atrium"],[300,-4,"L brachiocephalic vein",'sm'],[104,6,"SVC",'',"end"],[80,300,"azygos",'sm',"end"],[520,300,"hemiazygos",'sm',"start"],[290,214,"Ductus venosus",'',"start"],[382,300,"portal sinus",'',"start"],[198,148,"hepatic IVC",'',"end"],[198,420,"suprarenal IVC",'sm',"end"],[428,524,"L renal vein",'sm',"start"],[198,600,"infrarenal IVC",'sm',"end"],[150,232,"hepatic veins",'sm',"end"],[368,600,"Portal vein",'hl',"start"],[478,470,"L umbilical vein",'',"end"],[548,128,"oblique vein of LA",'sm',"end"]],
+ big:"Below the liver, the ladder of vitelline veins is trimmed down to one portal vein. Around it, the cardinal veins are reshaped into the IVC, the azygos system and the SVC. By about day 58, the end of the embryonic period, the venous pattern is final.",
+ analogy:"Like pruning a hedge to one main stem: most branches are cut back, one is kept and thickens.",
+ pts:["<b>CS17:</b> the right hepatocardiac channel is now the hepatic segment of the IVC, and the right sinus horn is absorbed into the right atrium.","<b>CS16–18:</b> some vitelline segments and anastomoses persist and the rest regress. The survivor is the <b>portal vein</b>, which is why it winds behind the duodenum. By CS18 it is about 100 µm across and receives the superior mesenteric vein (Lhuaire 2015).","At the hilum it divides into right and left portal veins. The left one meets the umbilical vein at the <b>portal sinus</b>, where the ductus venosus begins.","Left, middle and right <b>hepatic veins</b> drain the sinusoids into the hepatic IVC.","<b>The cardinal veins become the systemic veins.</b> The right subcardinal becomes the IVC above and at the kidneys, and the subcardinal cross-link becomes the left renal vein. The right posterior cardinal becomes the infrarenal IVC below and the azygos above; the left posterior cardinal becomes the hemiazygos. In week 8 a cross-channel between the anterior cardinals forms the left brachiocephalic vein, and the right anterior plus common cardinal veins become the SVC.","Most textbooks credit separate supracardinal and sacrocardinal veins for the azygos and the lower IVC. 3D reconstructions of human embryos (Hikspoors 2014) trace both directly to the posterior (caudal) cardinal vein, which is how they are drawn here."],
+ scan:null,
+ wrong:"Persistence of a vitelline-to-systemic connection below the liver gives an <a data-a='IIIb'>extrahepatic portosystemic shunt</a> (Abernethy)."},
+{wk:"GA 10 wk → term",ga:"fetal period",name:"Fetal circulation",
+ st:{liver:"on",mesh:"on",heart:"on",gut:"on",cord:"on",umbLlo:"on",umbLliv:"on",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"on",portalSinus:"on",
+     ivcHep:"on",ivcSup:"on",lrv:"on",lSub:"gone",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
+ flow:["fetal","fetalLiver"],
+ labels:[[300,48,"Right atrium"],[290,214,"Ductus venosus",'',"start"],[382,300,"portal sinus",'',"start"],[198,600,"IVC",'',"end"],[104,6,"SVC",'',"end"],[80,300,"azygos",'sm',"end"],[520,300,"hemiazygos",'sm',"start"],[150,232,"hepatic veins",'sm',"end"],[368,600,"Portal vein",'',"start"],[478,470,"Umbilical vein",'',"end"],[184,312,"to liver",'sm',"end"]],
+ big:"Placental blood enters the umbilical vein and reaches the portal sinus. Some of it perfuses the liver. The rest passes through the ductus venosus into the IVC near the hepatic venous confluence, and on into the right atrium.",
+ analogy:"The ductus venosus works like a nozzle on a hose. Its narrow inlet speeds the stream up, so it shoots across the atrium instead of mixing.",
+ pts:["The narrow inlet, the <b>isthmus</b>, accelerates the blood. This fast, well-oxygenated stream is aimed at the foramen ovale, so it reaches the left heart, the coronaries and the brain first.","The fraction shunted is not fixed. Kiserud and colleagues measured about <b>30% at 20 weeks and about 20% at 30–40 weeks</b>; the rest perfuses the liver.","The left lobe is fed mainly by umbilical blood. The right lobe receives umbilical blood mixed with portal blood from the gut.","In hypoxaemia the fetus shunts more blood through the ductus, so the liver gets less."],
+ scan:"<b>At the scan:</b> the ductus venosus is sampled at its isthmus, just above the portal sinus. If you find it absent or ending in the wrong place, survey all three parts: umbilical–portal–DV complex, the intrahepatic portal veins, and the systemic veins.",
+ wrong:"Every shunt type is diagnosed against this picture. See the <a data-a='I'>shunt section</a> below."},
+{wk:"Birth → first weeks",ga:"neonate",name:"Closure",
+ st:{liver:"on",mesh:"on",heart:"on",gut:"on",umbLlo:"lig",umbLliv:"lig",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"lig",
+     ivcHep:"on",ivcSup:"on",lrv:"on",lSub:"gone",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
+ flow:["post","postHV"],
+ labels:[[300,48,"Right atrium"],[290,214,"Ligamentum venosum",'',"start"],[198,600,"IVC",'',"end"],[104,6,"SVC",'',"end"],[80,300,"azygos",'sm',"end"],[520,300,"hemiazygos",'sm',"start"],[368,600,"Portal vein",'',"start"],[478,470,"Ligamentum teres",'',"end"],[150,232,"hepatic veins",'sm',"end"]],
+ big:"When the cord is clamped, umbilical flow stops. The umbilical vein and the ductus venosus are no longer needed, and both close into fibrous cords.",
+ analogy:"The express lane is closed once the through-traffic stops. All traffic now goes through the town, and the old road stays on the map as a footpath.",
+ pts:["The umbilical vein becomes the <b>ligamentum teres</b> (round ligament), in the free edge of the falciform ligament.","The ductus venosus closes over the first days to weeks after birth, later in preterm babies, and becomes the <b>ligamentum venosum</b>.","The <b>portal vein</b> is now the liver's only venous inflow. All gut blood passes through the liver sinusoids before it reaches the hepatic veins and IVC."],
+ scan:"<b>After birth:</b> an intrahepatic portosystemic shunt can still close by itself, at a mean of about 9 months in the Achiron series. Check ammonia and liver tests in the newborn.",
+ wrong:null},
+];
+
+/* ---- what can go wrong at each step, and what the fetus or baby goes through ----
+   t: name · s: one line for the caption · f: what forms instead · c: consequences · a: shunt view · src */
+const WR={
+ septum:{t:"Diaphragmatic defect",s:"The septum transversum also builds the central tendon of the diaphragm.",
+  f:"A defect lets abdominal organs, often the liver, rise into the chest. Most congenital diaphragmatic hernias are posterolateral (Bochdalek) defects of the pleuroperitoneal folds; central and anterior defects involving the septum transversum are the minority.",
+  c:"The herniated organs crowd the growing lungs. The baby is born with small lungs (pulmonary hypoplasia) and high lung blood pressure, which is the main cause of death. Liver in the chest predicts a worse outcome.",src:"Standard embryology and fetal medicine texts"},
+ ihpss:{k:"Growth restriction before birth; high ammonia and low sugar after it; most close by about 9 months.",t:"Intrahepatic portosystemic shunt",s:"A portal-to-hepatic-vein channel can stay wide instead of narrowing into sinusoids.",a:"IIIa",
+  f:"Portal blood slips straight into a hepatic vein inside the liver, skipping the liver cells.",
+  c:"Growth restriction is the commonest reason these are found (58% in the Achiron series). After birth: transient high ammonia, high galactose, low blood sugar and cholestasis. Most close by themselves, at a mean of about 9 months. If one stays open, the child risks raised ammonia with encephalopathy and developmental delay, liver tumours (adenoma, hepatocellular carcinoma), and hepatopulmonary syndrome or pulmonary hypertension, which made up 35%, 26% and 18% of complications in 316 published shunt cases.",src:"Achiron 2016; Sokollik 2013"},
+ ihpssHV:{t:"Intrahepatic portosystemic shunt",s:"The abnormal channel of a type IIIa shunt ends in one of these hepatic veins.",a:"IIIa",
+  f:"A portal branch drains into a hepatic vein instead of into sinusoids.",
+  c:"Growth restriction in the fetus; high ammonia, galactose and low sugar in the newborn. Usually closes by itself; if not, encephalopathy, liver tumours and lung-vessel disease can follow in childhood.",src:"Achiron 2016; Sokollik 2013"},
+ ussCranial:{k:"All placental return lands on the heart: cardiomegaly, heart failure, hydrops; only a third are born alive.",t:"Umbilical–systemic shunt (type I)",s:"If the upper umbilical segment does not atrophy, the umbilical vein can stay wired straight to the heart.",a:"I",
+  f:"The umbilical vein keeps its direct path to the right atrium, or later finds another systemic vein, and never joins the liver. There is no ductus venosus, and the intrahepatic portal veins are often missing.",
+  c:"All placental return lands on the heart. The fetus can develop cardiomegaly, heart failure and hydrops. These are found earliest (mean 16 weeks), carry the most associated anomalies (56%) and the lowest live-birth rate (33%) of all shunt types.",src:"Achiron 2016"},
+ ussEngulf:{t:"Umbilical vein misses the liver",s:"If the liver does not take in the umbilical vein, it drains outside the liver.",a:"I",
+  f:"The umbilical vein runs past the liver into the IVC, an iliac vein or the right atrium. The ductus venosus is absent and the portal system is often abnormal.",
+  c:"The heart is volume-loaded: cardiomegaly, effusions, heart failure, hydrops and intrauterine death. In a 2022 cohort, every fetus with extrahepatic umbilical drainage had major anomalies and none had a good outcome.",src:"Nagy 2022; Achiron 2016"},
+ plsvc:{k:"In the fetus it points to heart disease, especially coarctation and heterotaxy.",t:"Persistent left SVC",s:"If the left cardinal vein does not regress, it keeps draining through the left horn.",
+  f:"A left superior vena cava drains into the coronary sinus (the remnant of the left horn), which becomes dilated. Seen beside the normal SVC on the three-vessel view.",
+  c:"Found in 0.3–0.5% of people and harmless on its own. In the fetus it is a pointer to heart disease: it was eight times more likely in fetuses with heart defects, and present in half of fetuses with coarctation, which can need arch surgery after birth. In one large series, 45% of fetal cases had heterotaxy; outcome depended entirely on the associated defects. If it drains into the left atrium instead, the child is mildly cyanosed and at risk of clots crossing to the brain.",src:"Heart 2005;91:539; Berg 2006"},
+ dvAgenesis:{k:"If umbilical blood bypasses the liver, the heart is flooded: cardiomegaly, hydrops, intrauterine death.",t:"Absent or misplaced ductus venosus",s:"If no ductus forms, umbilical blood must find another route.",a:"II",
+  f:"Without a ductus, umbilical blood either crosses the liver (intrahepatic drainage) or bypasses it into the IVC, an iliac vein or the right atrium (extrahepatic drainage). A ductus that forms but drains too low is a type II shunt.",
+  c:"Intrahepatic drainage is usually tolerated: all the good outcomes in a 2022 cohort were isolated cases with intrahepatic drainage. Extrahepatic drainage floods the heart, causing cardiomegaly, heart failure, hydrops and intrauterine death. About a quarter carry a chromosomal abnormality (trisomy 21, Turner syndrome). A low-draining ductus (type II) had 21% trisomy 21, but 93% of survivors were well.",src:"Nagy 2022; Achiron 2016"},
+ pruv:{k:"Isolated and inside the liver it is benign; a quarter have other anomalies, and the extrahepatic form does badly.",t:"Persistent right umbilical vein",s:"If the right umbilical vein stays and the left one goes.",a:"PRUV",
+  f:"The right umbilical vein carries placental blood, usually into the right portal vein. The portal sinus curves toward the stomach, and the gallbladder lies medial to the vein.",
+  c:"Found in about 0.1–0.5% of scans; about three-quarters are isolated, and the isolated intrahepatic form has a normal outcome. About a quarter have other anomalies, mainly cardiovascular, genitourinary and gastrointestinal, so a detailed scan and fetal echo are needed. The rare extrahepatic form, draining into the IVC or heart, came with additional anomalies in every case.",src:"Weichert 2011; systematic review of 166,548 scans"},
+ ivcVariants:{t:"Left-sided or double IVC",s:"If the wrong cardinal-derived segments persist below the liver.",
+  f:"A left-sided IVC, a duplicated IVC, or a left renal vein that passes behind or around the aorta.",
+  c:"Usually no effect on the fetus or child. They matter later: they surprise surgeons and complicate kidney donation and IVC filter placement. Textbooks blame a retrocaval ureter on the same remodelling: the right ureter loops behind the IVC and can obstruct, causing hydronephrosis.",src:"Standard embryology texts"},
+ lrvVariant:{t:"Retroaortic or circumaortic left renal vein",s:"If the wrong limb of the venous collar around the aorta survives.",k:"No fetal effect; later it can be compressed behind the aorta, causing flank pain and blood in the urine.",
+  f:"The left renal vein passes behind the aorta, or splits to pass both in front of and behind it.",
+  c:"No effect on the fetus. Usually silent later, but a retroaortic vein can be squeezed between the aorta and spine (posterior nutcracker), giving flank pain, blood in the urine or a left varicocele. It matters for kidney donation and aortic surgery.",src:"Standard embryology and radiology texts"},
+ doubleSvc:{t:"Double SVC",s:"If the left brachiocephalic vein fails to form, both anterior cardinals stay as SVCs.",k:"Usually silent; it matters for central lines, pacemaker leads and heart surgery.",
+  f:"A right and a left SVC, with no bridging vein or only a tiny one. The left SVC drains into the coronary sinus.",
+  c:"Usually silent in the fetus and child. It matters for central lines, pacemaker leads and heart surgery, where the left SVC has to be dealt with on bypass. Like any left SVC on the three-vessel view, it is a reason for a careful fetal heart scan.",src:"Standard embryology texts"},
+ svAsd:{k:"Untreated, the child develops a dilated right heart, arrhythmias and pulmonary hypertension.",t:"Sinus venosus atrial septal defect",s:"If the sinus venosus is not fully absorbed into the right atrium.",
+  f:"A hole where the SVC or IVC enters the right atrium, often with the right pulmonary veins draining into the right side.",
+  c:"Rarely seen before birth. In childhood blood shunts left to right, so the right heart dilates. Without repair it leads to breathlessness, arrhythmias and pulmonary hypertension. It does not close by itself and needs surgery.",src:"Standard paediatric cardiology texts"},
+ preduodenal:{k:"It travels with malrotation, duodenal atresia and biliary atresia; surgeons can cut it unawares.",t:"Preduodenal portal vein",s:"If the wrong part of the vitelline ladder survives, the portal vein runs in front of the duodenum.",
+  f:"The caudal, ventral anastomosis survives instead of the dorsal one, so the portal vein crosses in front of the duodenum.",
+  c:"The vein itself rarely blocks the bowel, but it travels with other malformations: malrotation in about 80% of reported cases, situs anomalies and polysplenia, duodenal atresia or stenosis and biliary atresia. The newborn may present with bilious vomiting from those. At surgery an unrecognised preduodenal vein can be cut, with catastrophic bleeding.",src:"Review of 41 cases (Iranian J Pediatr); case series"},
+ abernethy:{t:"Extrahepatic portosystemic shunt (Abernethy)",s:"If a vitelline-to-systemic connection survives, gut blood bypasses the liver.",a:"IIIb",
+  f:"The portal vein drains into the IVC, a renal or an iliac vein. The intrahepatic portal veins are absent (Abernethy type I) or small (type II).",
+  c:"Newborns show high ammonia (60%), cholestasis, low blood sugar, low platelets and clotting problems. Later the child risks encephalopathy and developmental delay, liver tumours, hepatopulmonary syndrome and pulmonary hypertension. Most need the shunt closed; in type I without intrahepatic veins, transplantation may be the only option. In the Achiron series both survivors needed surgery.",src:"Achiron 2016; Sokollik 2013; Front Pediatr 2021"},
+ interruptedIvc:{k:"In the fetus it usually signals left isomerism, with complex heart disease and heart block.",t:"Interrupted IVC with azygos continuation",s:"If the hepatic and infrahepatic IVC segments fail to join.",
+  f:"Blood from the lower body returns through a large azygos vein behind the heart. The hepatic veins drain straight into the right atrium.",
+  c:"Isolated, it causes no symptoms. In the fetus it is the hallmark of left atrial isomerism (polysplenia), with complex heart defects and complete heart block. In a series of 34 prenatally diagnosed cases, heart block and hydrops predicted death: 2 died in utero, 5 as newborns and 4 in infancy, and 9 pregnancies were terminated.",src:"Berg 2005"},
+ dvDoppler:{k:"Early on it points to trisomy 21 and heart defects; in growth restriction it warns of impending stillbirth.",t:"Abnormal ductus venosus flow",s:"The ductus venosus waveform shows when the fetal heart is struggling.",
+  f:"The a-wave (atrial contraction) falls to zero or reverses.",
+  c:"At 11–13 weeks a reversed a-wave is seen in 3.2% of normal fetuses but 66% with trisomy 21, and also points to heart defects. In early growth restriction an absent or reversed a-wave means severe hypoxia and acidaemia, the last step before stillbirth. ISUOG advises delivery from 26 weeks when the a-wave is at or below baseline.",src:"Maiz 2009; Lees 2020 (ISUOG)"},
+ varix:{t:"Umbilical vein varix",s:"The intra-abdominal umbilical vein can balloon out.",
+  f:"A focal dilatation of the umbilical vein inside the abdomen, with turbulent flow.",
+  c:"Turbulent flow can clot, and intrauterine death has been reported. Other anomalies were found in 19% of cases; aneuploidy (mainly trisomies 21 and 18) occurs mostly when other findings are present. Isolated varices usually do well with growth and Doppler surveillance.",src:"di Pasquo 2018"},
+ uvc:{k:"About 3% go on to portal hypertension and bleeding varices in childhood.",t:"Catheter-related portal vein thrombosis",s:"Newborn umbilical lines pass through this vein and the open ductus.",
+  f:"An umbilical venous catheter left long, infected or lodged in the portal vein can clot the portal vein.",
+  c:"Reported in 1–43% of catheterised newborns. Most clots dissolve, but about 3% progress to a portal cavernoma and portal hypertension: an apparently healthy child can present years later with bleeding oesophageal varices.",src:"Reviews of neonatal portal vein thrombosis"},
+ pdv:{t:"Patent ductus venosus",s:"If the ductus does not close after birth.",
+  f:"The ductus stays open, so gut blood keeps bypassing the liver. It normally closes between days 2 and 18 in term babies, later in preterm babies or with heart disease.",
+  c:"The infant can develop high ammonia with encephalopathy, galactosaemia (a false-positive newborn screen), low oxygen levels and liver dysfunction with clotting problems. Early closure, by catheter or surgery, gives a good prognosis.",src:"Case series and reviews of patent ductus venosus"},
+ recanal:{t:"Reopened umbilical vein",s:"The ligamentum teres can reopen later in life.",
+  f:"With raised portal pressure, the paraumbilical channel in the ligament reopens as a collateral.",
+  c:"Not a fetal problem: it shows as dilated veins round the umbilicus (caput medusae) in portal hypertension.",src:"Standard texts"},
+};
+
+/* ---- the steps, in the order they happen in the embryo ----
+   [Carnegie stage / time stamp, what happens, changes, embryonic day for the clock] */
+const F_=k=>"flow:"+k;
+const STEPS=[
+ [
+  ["CS10 · day 22","The venous end of the heart tube, the sinus venosus, with its right and left horns",{heart:"on",svBody:"on",svLeft:"on"},22],
+  ["CS10 · day 22","Vitelline veins from the yolk sac are the first to arrive, running up beside the gut",{gut:"on",vitRlo:"on",vitLlo:"on",vitRup:"on",vitLup:"on"},22],
+  ["CS11 · day 24","Umbilical veins from the placenta follow, in the lateral body walls",{cord:"on",umbRlo:"on",umbLlo:"on",umbRup:"on",umbLup:"on"},24],
+  ["CS11 · day 24","Cardinal veins drain the body of the embryo into each horn",{cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on"},24],
+  ["CS11 · day 24","Vitelline and umbilical veins both cross the septum transversum, where the liver will grow",{septum:"on"},24,"septum"],
+ ],
+ [
+  ["CS12 · day 26","The liver bud expands into the septum transversum",{septum:"off",liver:"on"},26],
+  ["CS13 · day 28","Its dorsolateral lobes engulf the vitelline veins, which open into the sinusoid network",{mesh:"on"},28,"ihpss"],
+  ["CS13 · day 28","Below the liver the vitelline veins join across the duodenum: the cranial anastomosis, in front",{anCran:"new"},28],
+  ["CS13–14 · day 30","The dorsal anastomosis, behind the duodenum",{dorsalAn:"new"},30],
+  ["CS13–14 · day 30","The caudal anastomosis, in front again lower down",{anCaud:"new"},30],
+  ["CS13–14 · day 31","The parts of both umbilical veins between liver and heart atrophy",{umbRup:"fade",umbLup:"fade"},31,"ussCranial"],
+  ["CS14 · day 32","The ventromedial lobe engulfs both umbilical veins: placental blood now drains through the sinusoids",{umbRliv:"new",umbLliv:"new"},32,"ussEngulf"],
+ ],
+ [
+  ["CS14–15 · day 33","Venous return swings to the right: the left sinus horn shrinks",{svLeft:"fade",anCran:"on",dorsalAn:"on",anCaud:"on",umbLliv:"on",umbRup:"off",umbLup:"off"},33],
+  ["CS15 · day 35","The left vitelline outflow from the liver regresses",{vitLup:"fade"},35],
+  ["CS15 · day 35","The right one enlarges into the right hepatocardiac channel",{vitRup:"new"},35],
+  ["CS15–16 · day 37","The dominant left umbilical vein opens a shortcut across the liver to that channel: the ductus venosus",{dv:"new"},37,"dvAgenesis"],
+  ["≈ CS15–17 · day 38","The posterior cardinal veins sprout subcardinal veins to drain the growing mesonephric kidneys",{rSub:"new",lSub:"new"},38],
+  ["≈ CS16–17 · day 39","The two subcardinal veins join in front of the aorta",{subAn:"new"},39],
+  ["CS16–17 · day 40","The right umbilical vein regresses; the left now carries all placental blood",{umbRlo:"fade",umbRliv:"fade"},40,"pruv"],
+ ],
+ [
+  ["CS17 · day 41","The regressed vessels are gone",{svLeft:"off",umbRlo:"off",umbRliv:"off",vitLup:"off",rSub:"on",lSub:"on",subAn:"on"},41],
+  ["CS17 · day 42","The right hepatocardiac channel straightens into the hepatic IVC; the right sinus horn is absorbed into the right atrium",{vitRup:"x",ivcHep:"new",svBody:"fade"},42,"svAsd"],
+  ["≈ CS17–18 · day 43","The right subcardinal vein joins it and becomes the IVC above and at the kidneys",{rSub:"x",ivcSup:"new"},43,"interruptedIvc"],
+  ["CS16–18 · day 44","Below the liver, most of the vitelline ladder regresses…",{vitRlo:"fade",vitLlo:"fade",anCran:"fade",dorsalAn:"fade",anCaud:"fade"},44,"preduodenal"],
+  ["CS18 · day 46","…and the surviving segments reshape into one portal vein, winding behind the duodenum",{portal:"new"},46,"abernethy"],
+  ["CS18 · day 46","It divides at the hilum; the left portal vein meets the umbilical vein at the portal sinus",{pvR:"new",pvL:"new",portalSinus:"on"},46],
+  ["CS18 · day 46","Left, middle and right hepatic veins drain the sinusoids into the hepatic IVC",{hvR:"on",hvM:"on",hvL:"on"},46,"ihpssHV"],
+  ["≈ CS18 · day 47","The subcardinal cross-link becomes the left renal vein; the left subcardinal shrinks to the left gonadal and suprarenal veins",{subAn:"x",lrv:"new",lSub:"gone"},47,"lrvVariant"],
+  ["≈ CS18–20 · day 48","The lower right posterior cardinal becomes the infrarenal IVC",{ivcInf:"new"},48,"ivcVariants"],
+  ["≈ CS19–20 · day 49","Its upper part becomes the azygos vein",{cardRpost:"x",azy:"new"},49],
+  ["≈ CS19–20 · day 50","The left posterior cardinal becomes the hemiazygos, which crosses behind the aorta to the azygos",{cardLpost:"x",hemi:"new",hemiX:"new"},50],
+  ["≈ CS20 · day 51","The common iliac veins form where the IVC divides",{iliR:"new",iliL:"new"},51],
+  ["Week 8 · day 53","A cross-channel between the anterior cardinals becomes the left brachiocephalic vein, carrying left-sided blood to the right",{brachio:"new"},53,"doubleSvc"],
+  ["Week 8 · day 54","The left anterior cardinal below it regresses; its stub becomes the oblique vein of the left atrium, draining into the coronary sinus",{cardLant:"x",cardLcom:"gone"},54,"plsvc"],
+  ["Week 8 · day 55","The right anterior and common cardinal veins become the SVC",{cardRant:"x",cardRcom:"x",svc:"new"},55],
+  ["CS23 · day 58","End of the embryonic period: the portal and systemic veins are in their final pattern",{ivcHep:"on",ivcSup:"on",lrv:"on",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",portal:"on",pvR:"on",pvL:"on",dv:"on"},58],
+ ],
+ [
+  ["GA 10 wk","Embryonic remnants clear away; the fetal layout is set",{svBody:"off",vitRlo:"off",vitLlo:"off",anCran:"off",dorsalAn:"off",anCaud:"off"},60],
+  ["GA 20 wk","Placental blood: umbilical vein → portal sinus → ductus venosus → IVC → right atrium (about 30% at 20 weeks)",{[F_("fetal")]:"on"},126,"dvDoppler"],
+  ["GA 20–40 wk","The rest perfuses the liver; the shunted share falls to about 20% at 30–40 weeks",{[F_("fetalLiver")]:"on"},196,"varix"],
+ ],
+ [
+  ["Birth","The cord is clamped and umbilical flow stops",{[F_("fetal")]:"off",[F_("fetalLiver")]:"off",cord:"off"},266,"uvc"],
+  ["First days","The umbilical vein collapses into the ligamentum teres",{umbLlo:"lig",umbLliv:"lig"},268,"recanal"],
+  ["Days to weeks","The ductus venosus closes into the ligamentum venosum",{dv:"lig",portalSinus:"off"},280,"pdv"],
+  ["Neonate","All gut blood now passes through the liver: portal vein → sinusoids → hepatic veins → IVC",{[F_("post")]:"on",[F_("postHV")]:"on"},284],
+ ],
+];
+
+/* ---- anomalies drawn on the fetal stage ---- */
+const BASE=STAGES[4].st;
+const ANOMS=[
+{id:"PRUV",ty:"Umbilical",name:"Persistent right umbilical vein",step:3,
+ steps:[["CS16–17","The left umbilical vein regresses instead of the right",{umbLlo:"gone",umbLliv:"gone"},40],["CS16–17","The right umbilical vein persists and joins the right portal vein",{xPRUV:"new"},41]],
+ labels:[[300,48,"Right atrium"],[122,470,"Persistent R umbilical vein",'hl',"start"],[122,486,"joins right portal vein",'sm',"start"],[478,470,"L umbilical absent",'sm',"end"],[290,214,"Ductus venosus",'',"start"]],
+ what:"The wrong umbilical vein survives. Around CS16–17 the right umbilical vein should regress and the left should stay. Here the right one stays and the left one disappears.",
+ pts:["Most often the persistent right vein runs <b>inside the liver</b> and joins the right portal vein. The portal sinus then curves toward the stomach, and the gallbladder lies medial to the umbilical vein instead of to its right.","The intrahepatic form is the common one and is usually an isolated, benign finding when the rest of the scan is normal.","An <b>extrahepatic</b> course that bypasses the liver and drains into the IVC or right atrium behaves like an umbilical–systemic shunt and carries a much poorer outlook.","Not part of the Achiron I–III scheme, which classifies shunts, but the same three-part survey applies."]},
+{id:"I",ty:"Type I",name:"Umbilical–systemic shunt",step:3,
+ steps:[["CS14","The umbilical vein never joins the liver: no portal sinus, no ductus venosus",{umbLliv:"off",dv:"off",portalSinus:"off"},32],["CS16–18","The intrahepatic portal veins are absent or hypoplastic",{pvR:"gone",pvL:"gone"},46],["—","The umbilical vein keeps a direct route to the heart",{xUSS:"new"},46]],
+ labels:[[300,48,"Right atrium"],[492,200,"UV → right atrium",'hl',"end"],[492,216,"bypasses the liver",'sm',"end"],[300,262,"no DV · IHPVS often absent",'sm']],
+ what:"The umbilical vein never makes its connection to the liver sinusoids. Instead it keeps, or finds, a direct route into the systemic veins: the right atrium, the IVC, an iliac vein, or rarely the left atrium.",
+ pts:["The left portal vein–ductus venosus complex is missing. In the series, <b>no fetus had a ductus venosus or an intrahepatic portal system</b>.","Diagnosed earliest (mean 16 weeks), with the most associated anomalies (<b>56%</b>) and the lowest live-birth rate (<b>33%</b>).","Whole-placenta return lands directly on the heart, which is a volume load."]},
+{id:"II",ty:"Type II",name:"Ductus venosus–systemic shunt",step:3,
+ steps:[["CS15–16","The ductus venosus does not reach its normal outlet",{dv:"gone"},37],["CS15–16","A short ductus venosus drains low, into the infrahepatic IVC",{xDVSS:"new"},37]],
+ labels:[[300,48,"Right atrium"],[300,418,"short DV → infrahepatic IVC",'hl'],[290,214,"normal DV course absent",'sm',"start"]],
+ what:"The ductus venosus forms, but it lands in the wrong place. The whole umbilical–portal–DV complex sits too low, and a short DV drains into the IVC below the hepatic veins, or into a hepatic vein.",
+ pts:["The intrahepatic portal system is <b>normal in every case</b>, which is why the outlook is good: 93% of survivors were well.","This is the group that carried the aneuploidy: <b>21%, all trisomy 21</b>. Offer karyotyping.","A DV that drains into a hepatic vein is easily reported as an 'absent ductus venosus'. It is a misplaced one."]},
+{id:"IIIa",ty:"Type IIIa",name:"Intrahepatic portosystemic shunt",step:2,
+ steps:[["CS13 onward","A portal branch keeps a wide channel straight into a hepatic vein",{xIHPSS:"new"},46]],
+ labels:[[300,48,"Right atrium"],[430,262,"portal branch → hepatic vein",'hl',"start"],[290,214,"Ductus venosus",'',"start"]],
+ what:"Inside the liver, a channel between a portal branch and a hepatic vein stays wide instead of narrowing into ordinary sinusoids. Portal blood skips the liver cells.",
+ pts:["Usually end-to-end; occasionally cavernous. The portal system is otherwise intact.","Most growth restriction of any group (<b>58%</b>) and the usual reason for referral, yet <b>100% live birth</b>.","Many close spontaneously, at a mean of about <b>9 months</b>. Transient neonatal hyperammonaemia occurred and resolved."]},
+{id:"IIIb",ty:"Type IIIb",name:"Extrahepatic portosystemic shunt (Abernethy)",step:4,
+ steps:[["CS16–18","The intrahepatic portal veins are absent or hypoplastic",{pvR:"gone",pvL:"gone"},46],["CS16–18","A vitelline-to-systemic connection persists: the portal vein drains straight into the IVC",{xEHPSS:"new"},46]],
+ labels:[[300,48,"Right atrium"],[198,580,"portal → IVC",'hl',"end"],[300,262,"intrahepatic portal veins absent or hypoplastic",'sm']],
+ what:"Below the liver, a vitelline-derived vein keeps a connection to a systemic vein that should have regressed. Portal blood from the gut drains into the IVC, an iliac or a renal vein without passing through the liver.",
+ pts:["No intrahepatic portal flow is <b>Abernethy type I</b>; some intrahepatic flow is <b>type II</b>. The more proximal the shunt, the more hypoplastic the intrahepatic portal system.","Half had no intrahepatic portal system. Survivors had high ammonia and needed surgery.","After closure, even a very hypoplastic intrahepatic portal system can regrow."]},
+];
+
+/* ---- state bookkeeping ---- */
+const FLOWK=Object.keys(fl).map(F_);
+const KEYS=[...ALL,...FLOWK];
+function full(i){if(i<0)return{};const s=STAGES[i],o={...s.st};s.flow.forEach(f=>o[F_(f)]="on");return o}
+const nz=s=>s==="x"?"off":s; // "x" = dissolve in place (a vessel absorbed into its successor); it ends as "off"
+function diff(a,b){const c={};for(const k of KEYS){const x=a[k]||"off",y=b[k]||"off";if(x!==y)c[k]=y}return c}
+function compile(list,startState,endState){
+  let st={...startState};const out=[];
+  list.forEach(([at,cap,ch,day,wk])=>{const before={};for(const k in ch)before[k]=st[k]||"off";out.push({at,cap,ch:{...ch},before,day,wrong:wk?WR[wk]:null});
+    for(const k in ch)st[k]=nz(ch[k])});
+  if(endState){const left=diff(st,endState);const last=out[out.length-1];
+    for(const k in left){if(!(k in last.ch))last.before[k]=st[k]||"off";last.ch[k]=left[k]}
+    out.leftover=Object.keys(left)}
+  return out;
+}
+const PLAN=STAGES.map((s,i)=>compile(STEPS[i],full(i-1),full(i)));
+const ABASE={...STAGES[4].st};
+ANOMS.forEach(a=>{a.plan=compile(a.steps,ABASE,null)});
+window.__fvd={PLAN,ANOMS};
+
+/* ---- animation engine ---- */
+const LOOK={  // m = how far a morphing vessel has moved from its parent's shape (d0) to its own (d)
+  off:{op:0,draw:0,dash:7,gap:0,w:1,glow:0,mute:0,m:0},
+  x:{op:0,draw:1,dash:7,gap:0,w:1,glow:0,mute:0,m:1},
+  on:{op:1,draw:1,dash:7,gap:0,w:1,glow:0,mute:0,m:1},
+  new:{op:1,draw:1,dash:7,gap:0,w:1,glow:1,mute:0,m:1},
+  fade:{op:.5,draw:1,dash:7,gap:7,w:.8,glow:0,mute:0,m:1},
+  gone:{op:.3,draw:1,dash:2,gap:6,w:.7,glow:0,mute:.6,m:1},
+  lig:{op:.85,draw:1,dash:1.2,gap:6,w:.45,glow:0,mute:1,m:1},
+};
+const SHAPE_OP={off:0,x:0,on:1,new:1,fade:.35,gone:.3,lig:.5};
+const isV=k=>!!vessels[k];
+const LEN={};
+for(const k of ALL){if(isV(k)){let L=600;try{L=els[k].getTotalLength()||600}catch(e){}LEN[k]=L}}
+function look(k,s){return isV(k)?{...LOOK[s]}:{op:SHAPE_OP[s]}}
+function dashFor(k,p){
+  const len=LEN[k],drawn=len*p.draw;
+  if(p.gap<.05){return p.draw>=.999?"none":`${drawn.toFixed(1)} ${len+20}`}
+  const a=[];let s=0;
+  while(s<drawn){const d=Math.min(p.dash,drawn-s);a.push(d.toFixed(2));s+=d;if(s>=drawn)break;const g=Math.min(p.gap,drawn-s);a.push(g.toFixed(2));s+=g}
+  if(a.length%2===0)a.push("0");
+  a.push(String(Math.ceil(len+20)));
+  return a.join(" ");
+}
+function paint(k,p,pulse){
+  const e=els[k];
+  e.style.opacity=p.op.toFixed(3);
+  if(!isV(k)){
+    if(k==="liver"||k==="mesh"){const s=.4+.6*p.op;e.setAttribute("transform",`translate(300,150) scale(${s.toFixed(3)}) translate(-300,-150)`)}
+    return;
+  }
+  const v=vessels[k],g=Math.max(p.glow,pulse||0);
+  if(v.d0)e.setAttribute("d",shapeAt(v,p.m));
+  e.setAttribute("stroke-width",(v.w*p.w).toFixed(2));
+  e.style.stroke=p.mute>.005?`color-mix(in srgb, var(${v.c}) ${((1-p.mute)*100).toFixed(1)}%, var(--muted))`:`var(${v.c})`;
+  e.style.filter=g>.02?`drop-shadow(0 0 ${(5*g).toFixed(1)}px var(--hl))`:"none";
+  e.setAttribute("stroke-dasharray",dashFor(k,p));
+}
+const P={},STATE={},F={};
+for(const k of ALL)P[k]=look(k,"off");
+for(const k in fl)F[k]=0;
+function atTarget(k,s){
+  if(k.startsWith("flow:"))return Math.abs(F[k.slice(5)]-(s==="on"?.95:0))<.02;
+  const a=P[k],b=look(k,s);for(const x in b)if(Math.abs(a[x]-b[x])>.02)return false;return true;
+}
+
+const SPEEDS=[.25,.4,.6,1,1.5,2,3,4];
+let speed=1;
+const STEP_MS=1500,GAP_MS=500,HOLD_MS=2600,CHAIN=2.2;
+const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const progBar=document.getElementById("progBar"),capEl=document.getElementById("cap"),clockEl=document.getElementById("clock");
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function lerp(a,b,t){const o={};for(const x in b)o[x]=a[x]+(b[x]-a[x])*t;return o}
+
+let navTok=0;
+function frameLoop(dur,tok,frame){
+  return new Promise(res=>{
+    if(reduce||dur<=0){frame(1);return res(tok===navTok)}
+    let prog=0,last=null;
+    function tick(now){
+      if(tok!==navTok)return res(false);
+      if(last!==null)prog+=(now-last)*speed/dur;
+      last=now;
+      if(prog>=1){frame(1);return res(true)}
+      frame(prog);requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+const wait=(ms,tok)=>frameLoop(ms,tok,()=>{});
+
+/* the embryo's age, shown under the diagram and counted during each step */
+let day=22;
+function fmtAge(d){
+  d=Math.round(d);
+  if(d>=266){const n=d-266;return n===0?"<b>Birth</b>":`<b>Neonate</b> · day ${n} after birth`}
+  const ga=d+14,w=Math.floor(ga/7),r=ga%7;
+  if(d<=60)return `<b>Embryonic day ${d}</b> · GA ${w}+${r} wk`;
+  return `<b>Fetal period</b> · GA ${w} wk`;
+}
+function showAge(d){day=d;clockEl.innerHTML=fmtAge(d)}
+
+function tweenStep(ch,dur,tok,toDay){
+  const S={},T={};
+  for(const k in ch){
+    if(k.startsWith("flow:")){S[k]=F[k.slice(5)];T[k]=ch[k]==="on"?.95:0}
+    else{
+      S[k]={...P[k]};T[k]=look(k,ch[k]);
+      if(vessels[k]&&vessels[k].d0){
+        if(S[k].op<.01){S[k].draw=1;S[k].m=0}   // appear on top of the parent vein, then deform into place
+        if(ch[k]==="off")T[k].draw=1;            // going back: deform into the parent, then vanish
+      }
+    }
+    STATE[k]=nz(ch[k]);
+  }
+  syncLabels();
+  const d0=day;
+  return frameLoop(dur,tok,t=>{
+    const e=ease(t),pu=Math.sin(Math.PI*t)*.9;
+    for(const k in ch){
+      if(k.startsWith("flow:")){const n=k.slice(5);F[n]=S[k]+(T[k]-S[k])*e;fl[n].style.opacity=F[n].toFixed(3)}
+      else{P[k]=lerp(S[k],T[k],e);paint(k,P[k],pu)}
+    }
+    if(toDay!=null)showAge(d0+(toDay-d0)*e);
+  }).then(ok=>{
+    if(ok)for(const k in ch){if(ch[k]==="x"||(ch[k]==="off"&&vessels[k]&&vessels[k].d0)){P[k]=look(k,"off");paint(k,P[k],0)}}
+    return ok;
+  });
+}
+
+/* every label is tied to the vessel it names: it shows whenever that vessel is on screen, mid-stage included */
+const vis=k=>{const s=STATE[k];return !!s&&s!=="off"};
+const is=(k,...v)=>v.includes(STATE[k]||"off");
+const LABELS=[
+  [[300,48,"Primitive atrium"],()=>vis("heart")&&is("svBody","on")],
+  [[300,48,"Right atrium"],()=>vis("heart")&&!is("svBody","on")],
+  [[300,138,"Sinus venosus",'sm'],()=>is("svBody","on")],
+  [[178,82,"R horn",'sm'],()=>is("svBody","on")],
+  [[422,82,"L horn",'sm'],()=>is("svLeft","on")],
+  [[420,138,"L horn shrinking",'sm'],()=>is("svLeft","fade")],
+  [[300,186,"Septum transversum (no liver yet)"],()=>vis("septum")],
+  [[300,410,"gut",'sm'],()=>vis("septum")],
+  [[300,688,"yolk stalk + connecting stalk",'sm'],()=>vis("septum")],
+  [[68,600,"Cardinal",'',"start"],()=>vis("cardRpost")],
+  [[532,600,"Cardinal",'',"end"],()=>vis("cardLpost")],
+  [[122,470,"R umbilical",'',"start"],()=>is("umbRlo","on")],
+  [[90,470,"R umbilical regresses",'sm',"start"],()=>is("umbRlo","fade")],
+  [[478,470,"L umbilical",'',"end"],()=>is("umbLlo","on")&&vis("umbRlo")],
+  [[478,470,"Umbilical vein",'',"end"],()=>is("umbLlo","on")&&!vis("umbRlo")],
+  [[478,470,"Ligamentum teres",'',"end"],()=>is("umbLlo","lig")],
+  [[492,226,"upper umbilical parts atrophy",'sm',"end"],()=>is("umbLup","fade")],
+  [[150,346,"umbilical → sinusoids",'hl',"start"],()=>is("umbRliv","new")],
+  [[248,300,"R vitelline",'',"end"],()=>is("vitRlo","on")],
+  [[352,300,"L vitelline",'',"start"],()=>is("vitLlo","on")],
+  [[300,158,"Liver"],()=>vis("liver")&&!vis("dv")],
+  [[300,262,"Hepatic sinusoids",'hl'],()=>vis("mesh")&&!vis("dv")],
+  [[360,440,"cranial (ventral)",'sm',"start"],()=>is("anCran","new","on")],
+  [[360,500,"dorsal",'sm',"start"],()=>is("dorsalAn","new","on")],
+  [[360,560,"caudal (ventral)",'sm',"start"],()=>is("anCaud","new","on")],
+  [[300,604,"Vitelline anastomoses",'hl'],()=>is("anCran","new")||is("dorsalAn","new")||is("anCaud","new")],
+  [[198,134,"R hepatocardiac channel",'hl',"end"],()=>is("vitRup","new")],
+  [[402,252,"L vitelline outflow regresses",'sm',"start"],()=>is("vitLup","fade")],
+  [[290,214,"Ductus venosus",'',"start"],()=>is("dv","on","new")],
+  [[290,214,"Ligamentum venosum",'',"start"],()=>is("dv","lig")],
+  [[300,592,"subcardinal veins",'hl'],()=>vis("rSub")],
+  [[300,-4,"L brachiocephalic vein",'sm'],()=>vis("brachio")],
+  [[104,6,"SVC",'',"end"],()=>vis("svc")],
+  [[80,300,"azygos",'sm',"end"],()=>vis("azy")],
+  [[520,300,"hemiazygos",'sm',"start"],()=>vis("hemi")],
+  [[548,128,"oblique vein of LA",'sm',"end"],()=>is("cardLcom","gone")],
+  [[198,148,"hepatic IVC",'',"end"],()=>vis("ivcHep")],
+  [[198,420,"suprarenal IVC",'sm',"end"],()=>vis("ivcSup")],
+  [[428,524,"L renal vein",'sm',"start"],()=>vis("lrv")],
+  [[198,600,"infrarenal IVC",'sm',"end"],()=>vis("ivcInf")],
+  [[150,232,"hepatic veins",'sm',"end"],()=>vis("hvR")],
+  [[382,300,"portal sinus",'',"start"],()=>vis("portalSinus")],
+  [[368,600,"Portal vein",'',"start"],()=>vis("portal")],
+  [[368,616,"winds behind duodenum",'sm',"start"],()=>is("portal","new")],
+  [[184,312,"to liver",'sm',"end"],()=>vis("flow:fetalLiver")],
+];
+/* each shunt's own labels show while its abnormal vessel is drawn */
+const XKEY={PRUV:"xPRUV",I:"xUSS",II:"xDVSS",IIIa:"xIHPSS",IIIb:"xEHPSS"};
+const lkey=l=>l[0]+","+l[1]+","+l[2];
+const known=new Set(LABELS.map(([l])=>lkey(l)));
+ANOMS.forEach(a=>a.labels.filter(l=>!known.has(lkey(l))&&l[2]!=="Right atrium").forEach(l=>LABELS.push([l,()=>vis(XKEY[a.id])])));
+LABELS.forEach(item=>{
+  const [x,y,t,cls,anc]=item[0],e=document.createElementNS(NS,"text");
+  e.setAttribute("x",x);e.setAttribute("y",y);e.setAttribute("text-anchor",anc||"middle");
+  e.setAttribute("class","lbl "+(cls||""));e.textContent=t;e.style.opacity="0";
+  lblG.appendChild(e);item.el=e;
+});
+function syncLabels(){for(const it of LABELS)it.el.style.opacity=it[1]()?"1":"0"}
+
+/* ---- notes panel ---- */
+const rail=document.getElementById("rail"),notes=document.getElementById("notes"),anomBox=document.getElementById("anoms");
+/* phone layout: same content, rearranged into a "now" card and folding sections */
+const PHONE=window.matchMedia("all"),isPhone=()=>true; // since 2026-12-11 every screen uses the one layout
+const nowEl=document.getElementById("now"),capBox=document.querySelector(".caption"),vinfoEl=document.querySelector(".vinfo"),dotsEl=document.getElementById("dots");
+const FATES=document.querySelector(".tbl").outerHTML;
+const REFS=`<ol class="refs">${document.querySelector("footer ol").innerHTML}</ol>`;
+const ABOUT=document.querySelector("header .lede").outerHTML+`<p class="lede">${document.querySelector("footer > p:not(.byline)").innerHTML}</p><p class="byline credit">Made with gratitude by Dr Pavan Kumar</p>`;
+// Clinical notes that belong to a moment (2026-12-11): stage 5's scan note and stage 6's after-birth note go into the
+// warning box of the step they concern; stages 2–4's notes only repeated the step boxes' own shunts, so they are not repeated.
+WR.dvDoppler.clin=`${STAGES[4].scan} ${STAGES[4].wrong}`;
+WR.pdv.clin=STAGES[5].scan;
+const ACC={};let lastNote={i:0},lastCap=null;
+function acc(k,title,body,openDef){const o=k in ACC?ACC[k]:!!openDef;return `<details class="acc" data-k="${k}"${o?" open":""}><summary>${title}</summary><div class="accb">${body}</div></details>`}
+function shuntBtns(active){return `<div class="anoms">${ANOMS.map(a=>`<button type="button" data-a="${a.id}" aria-pressed="${a.id===active}"><span class="ty">${a.ty}</span>${a.name}</button>`).join("")}</div>`}
+// Where the step details live: wide screen with the ☰ panel open -> under the current step in the panel (the bottom
+// caption is hidden, so the diagram grows); otherwise -> the caption card under the diagram (2026-12-11 night).
+function place(){const li=snav&&!NARROW.matches&&document.body.classList.contains("menu")?snav.querySelector("li.now"):null;
+  const host=li||nowEl;if(capBox.parentNode!==host)host.appendChild(capBox);document.body.classList.toggle("capin",!!li);
+  // colour key: desktop -> its own column right of the diagram; phone -> in the ☰ panel under the stages
+  if(snav){const kb=sideEl.querySelector(".keybox")||document.querySelector(".vbody>.keybox");if(kb){
+    if(NARROW.matches){if(kb.parentNode!==sideEl)snav.after(kb)}else if(kb.parentNode!==vbodyEl)vbodyEl.appendChild(kb)}}}
+const vbodyEl=document.querySelector(".vbody");
+function syncDots(){
+  const lis=[...notes.querySelectorAll(".steps li")];
+  dotsEl.innerHTML=lis.map((li,x)=>`<button type="button" class="${li.classList.contains("now")?"now":li.classList.contains("done")?"done":""}" aria-label="Step ${x+1} of ${lis.length}"${li.dataset.j==null?" disabled":""}></button>`).join("");
+  dotsEl.querySelectorAll("button").forEach((b,x)=>{b.onclick=()=>{const li=lis[x];if(li&&li.onclick)li.onclick({target:li})}});
+  syncNav();
+}
+function swapNotes(html){
+  unholdRoom();
+  notes.innerHTML=html;
+  notes.querySelectorAll("details.acc").forEach(d=>d.addEventListener("toggle",()=>{ACC[d.dataset.k]=d.open}));
+}
+function wrongBox(w){return `<details class="gw"><summary><span class="gwl">If this goes wrong</span> ${w.t}</summary><p>${w.f}</p><p><b>What the fetus or baby goes through:</b> ${w.c}</p>${w.clin?`<p class="clin">${w.clin}</p>`:""}<p class="src">${w.src}${w.a?` · <a data-a="${w.a}">Draw it on the diagram</a>`:""}</p></details>`}
+function stepsList(plan,done,stage){return `<ol class="steps">${plan.map((s,j)=>`<li class="${j<done?"done":""}"${stage!=null?` data-s="${stage}" data-j="${j}"`:""}><span class="at">${s.at}</span>${s.cap}${s.wrong?wrongBox(s.wrong):""}</li>`).join("")}</ol>`}
+const viewerEl=document.querySelector(".viewer");
+const sideEl=document.querySelector(".side");
+let snav=null,navFor=null,userScrollT=0;
+// Phones: the text is a pull-up sheet with its own scrolling (below its grab bar). Elsewhere the page scrolls.
+function visibleTop(){const h=sideEl.querySelector(".dhead");return h?h.getBoundingClientRect().bottom:0}
+function scrollText(dy,smooth){sideEl.scrollBy({top:dy,behavior:smooth&&!reduce?"smooth":"auto"})}
+// A paragraph the reader tapped stays at the same height on screen until they scroll themselves
+// (the text above it, like the "Now" card, may change height while the diagram moves).
+let hold=null;
+function holdPlace(li){hold={s:li.dataset.s,j:li.dataset.j,top:li.getBoundingClientRect().top}}
+function unholdRoom(){}
+function keepHeld(){if(!hold)return;const el=hold.li||notes.querySelector(`.steps li[data-s="${hold.s}"][data-j="${hold.j}"]`);
+  if(!el||!el.offsetParent)return;const d=el.getBoundingClientRect().top-hold.top;if(Math.abs(d)>.5)scrollText(d,false)}
+["wheel","touchmove"].forEach(t=>addEventListener(t,()=>{hold=null},{passive:true}));
+addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","PageUp","PageDown","Home","End"," "].includes(e.key)&&!e.target.closest(".grab"))hold=null});
+if(window.ResizeObserver){const ro=new ResizeObserver(keepHeld);ro.observe(notes);ro.observe(nowEl)}
+function keepInNotes(el){ // keep the playing step in view in the scrolling text (never while a tapped paragraph is held)
+  if(hold||!el.offsetParent||el.closest("details.acc:not([open])"))return; // held, or inside a closed section
+  const r=el.getBoundingClientRect(),top=visibleTop(),bot=window.innerHeight;
+  if(r.top<top+8||r.bottom>bot-8)scrollText(r.top-top-(bot-top)/3,true);
+}
+function markStep(j){let on=null;notes.querySelectorAll(".steps li").forEach((li,x)=>{li.classList.toggle("now",x===j);li.classList.toggle("done",x<j);if(x===j)on=li;
+  const d=li.querySelector("details.gw");if(!d)return;
+  if(x===j){d.open=true;d.dataset.auto="1"}else if(d.dataset.auto){d.open=false;delete d.dataset.auto}});if(on)keepInNotes(on);keepHeld();syncDots()}
+function markDone(){notes.querySelectorAll(".steps li").forEach(li=>{li.classList.remove("now");li.classList.add("done")});syncDots()}
+function noteStage(i,done){
+  const s=STAGES[i];
+  [...rail.children].forEach((b,j)=>b.setAttribute("aria-current",j===i?"true":"false"));
+  {const rb=rail.children[i];if(rb&&rail.scrollWidth>rail.clientWidth)rail.scrollTo({left:rb.offsetLeft-(rail.clientWidth-rb.offsetWidth)/2,behavior:reduce?"auto":"smooth"})}
+  [...anomBox.children].forEach(b=>b.setAttribute("aria-pressed","false"));
+  lastNote={i};
+  if(isPhone()){
+    swapNotes(`
+   <div class="when">Stage ${i+1} of 6 · ${s.wk} · ${s.ga}</div>
+   <h2 class="stg">${s.name}</h2>
+   ${acc("steps",`All steps in this stage <span class="cnt">${PLAN[i].length}</span>`,stepsList(PLAN[i],done,i))}
+   ${acc("clinical","Congenital venous shunts",`<p class="wrong">Tap a shunt to draw it on the diagram. Types I–III follow Achiron and Kivilevitch (2016). Each one is also flagged under "If this goes wrong" at the step where it starts.</p>${shuntBtns()}`)}
+   ${acc("fates","Where each vessel ends up",FATES)}
+   ${acc("refs","About &amp; references",ABOUT+REFS)}`);
+    bindLinks();syncDots();return;
+  }
+  swapNotes(`
+   <div class="when">Stage ${i+1} of 6 · ${s.wk} · ${s.ga}</div>
+   <h2>${s.name}</h2>
+   <p class="big">${s.big}</p>
+   <div class="eyebrow">What happens, in order</div>
+   ${stepsList(PLAN[i],done,i)}
+   <p class="analogy">${s.analogy}</p>
+   <ul>${s.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+   ${s.scan?`<p class="scan">${s.scan}</p>`:""}
+   ${s.wrong?`<p class="wrong"><b>Shunts that start in this stage:</b> ${s.wrong}</p>`:""}
+   <div class="nav"><button id="prevBtn" ${i===0?"disabled":""}>← Previous stage</button><button id="nextBtn" ${i===5?"disabled":""}>Next stage →</button></div>`);
+  notes.querySelector("#prevBtn").onclick=()=>navigate({stage:Math.max(0,i-1)},{jump:true});
+  notes.querySelector("#nextBtn").onclick=()=>navigate({stage:Math.min(5,i+1)},{jump:true});
+  bindLinks();syncDots();
+}
+function noteAnom(a){
+  [...rail.children].forEach(b=>b.setAttribute("aria-current","false"));
+  [...anomBox.children].forEach(b=>b.setAttribute("aria-pressed",b.id==="anom-"+a.id?"true":"false"));
+  const s=STAGES[a.step-1];
+  lastNote={a};
+  if(isPhone()){
+    swapNotes(`
+   <div class="when">${a.ty} · drawn on the fetal stage</div>
+   <h2 class="stg">${a.name}</h2>
+   ${acc("a-about","About this shunt",`<p class="big">${a.what}</p><p class="wrong"><b>Developmental step involved:</b> <a data-s="${a.step-1}">stage ${a.step}, ${s.name.toLowerCase()}</a>.</p>`,true)}
+   ${acc("a-steps","What goes wrong, in order",stepsList(a.plan,0))}
+   ${acc("a-key","Key points",`<ul>${a.pts.map(p=>`<li>${p}</li>`).join("")}</ul>`)}
+   ${acc("clinical","Other shunts",`${shuntBtns(a.id)}<div class="nav"><button type="button" data-back>← Back to normal fetal circulation</button></div>`)}
+   ${acc("refs","About &amp; references",ABOUT+REFS)}`);
+    bindLinks();syncDots();return;
+  }
+  swapNotes(`
+   <div class="when">${a.ty} · drawn on the fetal stage</div>
+   <h2>${a.name}</h2>
+   <p class="big">${a.what}</p>
+   <div class="eyebrow">What goes wrong, in order</div>
+   ${stepsList(a.plan,0)}
+   <ul>${a.pts.map(p=>`<li>${p}</li>`).join("")}</ul>
+   <p class="wrong"><b>Developmental step involved:</b> <a data-s="${a.step-1}">stage ${a.step}, ${s.name.toLowerCase()}</a>.</p>
+   <div class="nav"><button id="backBtn">← Back to normal fetal circulation</button></div>`);
+  notes.querySelector("#backBtn").onclick=()=>navigate({stage:4});
+  bindLinks();syncDots();
+}
+function bindLinks(){
+  notes.querySelectorAll("a[data-a]").forEach(l=>{l.tabIndex=0;l.onclick=()=>navigate({anom:l.dataset.a});l.onkeydown=e=>{if(e.key==="Enter")navigate({anom:l.dataset.a})}});
+  notes.querySelectorAll("a[data-s]").forEach(l=>{l.tabIndex=0;l.onclick=()=>goStep(+l.dataset.s,0);l.onkeydown=e=>{if(e.key==="Enter")goStep(+l.dataset.s,0)}});
+  notes.querySelectorAll(".steps li[data-j]").forEach(li=>{ // click a step: show that moment of development
+    const go=()=>{holdPlace(li);navigate({stage:+li.dataset.s,step:+li.dataset.j},{jump:true,thenPause:true})};
+    li.tabIndex=0;li.title="Show this step on the diagram";
+    li.onclick=e=>{if(!e.target.closest("details.gw,a"))go()};
+    li.onkeydown=e=>{if(e.key==="Enter"&&e.target===li)go()};
+  });
+  notes.querySelectorAll("button[data-a]").forEach(b=>{b.onclick=()=>navigate({anom:b.dataset.a})});
+  notes.querySelectorAll("button[data-back]").forEach(b=>{b.onclick=()=>navigate({stage:4})});
+}
+function setCap(at,text,n,total,w){
+  lastCap=[at,text,n,total,w];
+  if(isPhone()){
+    const html=(n?`<div class="nowh"><span class="chipn">Step ${n} of ${total}</span><span class="at">${at}</span></div>`:"")+`<div class="nowt">${text}</div>`
+      +(w?`<details class="gw gwc"><summary><span class="gwi" aria-hidden="true">⚠</span><span><span class="gwl">If this goes wrong</span><br>${w.t}</span></summary><p>${w.f}</p><p><b>What the fetus or baby goes through:</b> ${w.c}</p>${w.clin?`<p class="clin">${w.clin}</p>`:""}<p class="src">${w.src}${w.a?` · <a data-a="${w.a}" tabindex="0">Draw it on the diagram</a>`:""}</p></details>`:"");
+    // same words as already shown (e.g. the step just finished playing): leave it alone, so an opened warning box stays open
+    if(capEl.dataset.html===html){keepHeld();return}
+    const wasOpen=!!capEl.querySelector("details.gwc[open]"),sameW=capEl.dataset.w===(w?w.t:"");
+    capEl.innerHTML=html;capEl.dataset.html=html;capEl.dataset.w=w?w.t:"";
+    if(wasOpen&&sameW&&w){const d=capEl.querySelector("details.gwc");if(d)d.open=true}
+    capEl.querySelectorAll("a[data-a]").forEach(l=>{l.onclick=()=>navigate({anom:l.dataset.a});l.onkeydown=e=>{if(e.key==="Enter")navigate({anom:l.dataset.a})}});
+    keepHeld();return;
+  }
+  capEl.innerHTML=(n?`<span class="n">${n} / ${total}</span><span class="at">${at}</span><span>${text}</span>`:`<span>${text}</span>`)
+    +(w?`<span class="capw"><b>If this goes wrong:</b> ${w.t}. <span>${w.k||w.c.split(". ")[0].replace(/\.$/,"")+"."}</span></span>`:"");
+}
+
+/* ---- navigation: build a queue of single steps, then play them one at a time ----
+   cur = the highest stage whose build has started; it is complete when STATE matches full(cur). */
+let cur=0,inAnom=false;
+const sameAs=t=>KEYS.every(k=>(STATE[k]||"off")===(t[k]||"off")&&atTarget(k,t[k]||"off"));
+function snapshot(s,j){const st={...full(s-1)};for(const x of PLAN[s].slice(0,j))for(const k in x.ch)st[k]=nz(x.ch[k]);return st} // picture just before step j of stage s
+function dayBefore(s,j){return j>0?PLAN[s][j-1].day:(s>0?PLAN[s-1][PLAN[s-1].length-1].day:22)}
+function settleSeg(target,cap,toDay){return{steps:[{at:"",cap,ch:Object.fromEntries(KEYS.map(k=>[k,target[k]||"off"])),day:toDay,fast:1.4}],mark:false}}
+
+async function navigateInner(target,opt={}){
+  const tok=++navTok;
+  if(!opt.keepPlay&&playing)stopPlay();
+  for(const k of ALL)paint(k,P[k],0);
+  const segs=[];
+  if(target.anom){
+    const a=ANOMS.find(x=>x.id===target.anom);
+    if(!sameAs(ABASE))segs.push(settleSeg(ABASE,"Starting from the normal fetal circulation",126));
+    segs.push({setup:()=>{inAnom=true;noteAnom(a)},steps:a.plan.map(s=>({...s,fast:1})),mark:true,labels:a.labels});
+  }else{
+    const t=target.stage;let base;
+    if(opt.jump){
+      // jump: text switches now, the diagram moves straight to the moment before the chosen step, then the steps play
+      const j=(t===0&&target.step==null)?PLAN[0].length:(target.step||0);
+      const snap=snapshot(t,j);
+      segs.push({setup:()=>{const same=!inAnom&&lastNote.a===undefined&&lastNote.i===t&&notes.querySelector(`.steps li[data-s="${t}"]`);
+        cur=t;inAnom=false;if(!same)noteStage(t,j)},steps:[],mark:false}); // same stage: keep the text as it is, so nothing jumps
+      if(opt.resume){const st=PLAN[t][j],m={...snap};for(const k in st.ch)m[k]=nz(st.ch[k]);   // resume: finish this step from where it stopped
+        if(!sameAs(m)){const sg=settleSeg(m,st.cap,st.day);sg.steps[0].at=st.at;sg.steps[0].fast=1;segs.push(sg)}}
+      else if(!sameAs(snap))segs.push(settleSeg(snap,`Moving to ${STAGES[t].name.toLowerCase()}`,dayBefore(t,j)));
+      const rest=PLAN[t].slice(j,opt.thenPause?j+1:undefined);
+      segs.push({steps:rest.map(x=>({...x,fast:1})),mark:true,offset:j,total:PLAN[t].length,partial:!!opt.thenPause});
+    }
+    else if(opt.reset){segs.push(settleSeg(full(0),"Back to the starting picture",24));base=0}
+    else if(inAnom){segs.push(settleSeg(full(4),"Back to the normal fetal circulation",126));base=4}
+    else base=sameAs(full(cur))?cur:(t>=cur?cur-1:cur);
+    if(opt.jump){/* segments already queued above */}
+    else if(t>base){
+      for(let s=base+1;s<=t;s++){const f=s<t?CHAIN:1;
+        segs.push({setup:()=>{cur=s;inAnom=false;noteStage(s,0)},steps:PLAN[s].map(x=>({...x,fast:f})),mark:true,labels:STAGES[s].labels,hold:s<t});}
+    }else if(t<base){
+      for(let s=base;s>t;s--){const f=s>t+1?CHAIN:1;
+        const back=PLAN[s].slice().reverse().map((x,j,arr)=>({at:x.at,cap:"Reversing · "+x.cap,ch:x.before,day:j<arr.length-1?arr[j+1].day:(s>0?PLAN[s-1][PLAN[s-1].length-1].day:22),fast:f}));
+        segs.push({setup:()=>{inAnom=false;noteStage(s-1,99)},steps:back,mark:false,labels:s===t+1?STAGES[t].labels:null,after:()=>{cur=s-1}});}
+    }else{
+      segs.push({setup:()=>{inAnom=false;noteStage(t,99)},steps:[],mark:false,labels:STAGES[t].labels});
+    }
+  }
+  const total=segs.reduce((n,s)=>n+s.steps.length,0)||1;let doneN=0;
+  progBar.style.width="0%";
+  for(let si=0;si<segs.length;si++){
+    const seg=segs[si];
+    if(seg.setup)seg.setup();
+    for(let j=0;j<seg.steps.length;j++){
+      const st=seg.steps[j];
+      const skip=Object.keys(st.ch).every(k=>(STATE[k]||"off")===nz(st.ch[k])&&atTarget(k,nz(st.ch[k])));
+      const off=seg.offset||0;
+      if(seg.mark)markStep(j+off);
+      if(!skip){
+        setCap(st.at,st.cap,seg.mark?j+1+off:0,seg.total||seg.steps.length,st.wrong);
+        if(!await tweenStep(st.ch,STEP_MS/st.fast,tok,st.day))return false;
+        if(!await wait(GAP_MS/st.fast,tok))return false;
+      }
+      doneN++;progBar.style.width=(doneN/total*100).toFixed(1)+"%";
+    }
+    if(seg.mark&&!seg.partial)markDone();
+    if(seg.after)seg.after();
+    if(seg.hold&&!await wait(900,tok))return false;
+  }
+  if(!opt.thenPause)setCap("",inAnom?"Done. Pick another shunt, or tap <b>▶</b> to go back to the steps.":`Stage ${cur+1} complete.`); // a single step keeps its own words
+  return true;
+}
+
+/* ---- play-through and speed ---- */
+const playBtn=document.getElementById("playBtn"),speedIn=document.getElementById("speed"),speedOut=document.getElementById("speedOut");
+function setSpeed(i){speed=SPEEDS[i];speedOut.textContent=(speed<1?String(speed).replace(/^0/,""):speed)+"×";try{localStorage.setItem("fvd-speed",i)}catch(e){}}
+try{const s=localStorage.getItem("fvd-speed");if(s!==null&&SPEEDS[+s])speedIn.value=s}catch(e){}
+setSpeed(+speedIn.value);
+speedIn.addEventListener("input",()=>setSpeed(+speedIn.value));
+/* the button always describes what it will do: pause anything that is moving, resume a paused animation, or play all */
+let playing=false,running=false,paused=false,pausedPlay=false,lastTarget=null;
+let started=false,lastPos={s:0,j:0};
+const vPrevBtn=document.getElementById("vPrev"),vNextBtn=document.getElementById("vNext");
+function updateBtn(){playBtn.textContent=(running||playing)?"❚❚ Pause":paused?"▶ Resume":started?"↻ Replay":"▶ Play";
+  const p=started?curPos():null;vNextBtn.disabled=!!(p&&p.s===5&&p.j>=PLAN[5].length-1&&!running);vPrevBtn.disabled=!started||!!(p&&p.s===0&&p.j<=0)}
+async function navigate(target,opt={}){
+  if(!opt.thenPause)hold=null;                                  // a tapped step holds its place; anything else lets go
+  lastTarget=target;paused=false;running=true;updateBtn();
+  const myTok=navTok+1;
+  const ok=await navigateInner(target,opt);
+  if(navTok===myTok){
+    running=false;
+    if(ok&&opt.thenPause){ // a single clicked step: hold here; Resume plays the rest of the stage
+      paused=true;pausedPlay=false;lastTarget={stage:target.stage};
+      const st=PLAN[target.stage][target.step]; // the step's own words stay on screen, unchanged, until the reader moves on
+      paused=false;setCap(st.at,st.cap,target.step+1,PLAN[target.stage].length,st.wrong);
+    }
+    updateBtn();
+  }
+  return ok;
+}
+function stopPlay(){playing=false;updateBtn()}
+async function play(){
+  playing=true;updateBtn();
+  let i;
+  if(inAnom||(cur===5&&sameAs(full(5)))){if(!await navigate({stage:0},{keepPlay:true,reset:true}))return;i=1;if(!await wait(HOLD_MS,navTok))return}
+  else i=sameAs(full(cur))?cur+1:cur;
+  for(;i<6;i++){
+    if(!playing)return;
+    if(!await navigate({stage:i},{keepPlay:true}))return;
+    if(i<5&&!await wait(HOLD_MS,navTok))return;
+  }
+  stopPlay();
+}
+/* One step at a time (2026-12-11 night): every step plays once and stops. ▶ plays the next step, ◀ the one before,
+   the big button replays the step on screen (Pause / Resume while it moves). Only the reader moves the lesson on. */
+function curPos(){if(lastNote.a)return null;const lis=[...notes.querySelectorAll(".steps li[data-s]")];if(!lis.length)return null;
+  const n=lis.findIndex(l=>l.classList.contains("now"));if(n>=0)return{s:lastNote.i,j:n};
+  return{s:lastNote.i,j:lis.filter(l=>l.classList.contains("done")).length-1}} // j = -1: nothing of this stage shown yet
+function goStep(s,j,opt={}){started=true;lastPos={s,j};return navigate({stage:s,step:j},{jump:true,thenPause:true,...opt})}
+function stepBy(d){
+  const p=started?curPos():null;if(!started){hold=null;return goStep(0,0)}
+  if(!p){hold=null;return goStep(lastPos.s,lastPos.j)}                     // coming back from a shunt: the step you were on
+  let s=p.s,j=Math.max(p.j,d<=0?0:-1)+d;
+  if(j>=PLAN[s].length){if(s===5)return;s++;j=0}
+  if(j<0){if(s===0)j=0;else{s--;j=PLAN[s].length-1}}
+  hold=null;return goStep(s,j);
+}
+playBtn.onclick=()=>{
+  if(running){navTok++;running=false;paused=true;updateBtn();return} // pause: the caption keeps the step's words
+  if(paused&&lastPos){paused=false;hold=null;return goStep(lastPos.s,lastPos.j,{resume:true})}
+  stepBy(0);
+};
+
+/* ---- build controls ---- */
+const SHORT=["Three pairs","Liver engulfs","Left umbilical","Portal &amp; IVC","Fetal circulation","Closure"];
+STAGES.forEach((s,i)=>{const b=document.createElement("button");b.id="stage-s"+(i+1);b.innerHTML=`<span class="wk">${i+1}</span><span class="nm">${s.name}</span><span class="sn">${SHORT[i]}</span>`;b.title=`${s.wk} · ${s.ga}`;b.onclick=()=>navigate({stage:i},{jump:true});rail.appendChild(b)});
+ANOMS.forEach(a=>{const b=document.createElement("button");b.id="anom-"+a.id;b.setAttribute("aria-pressed","false");b.innerHTML=`<span class="ty">${a.ty}</span>${a.name}`;b.onclick=()=>navigate({anom:a.id});anomBox.appendChild(b)});
+document.addEventListener("keydown",e=>{if(e.target.closest&&e.target.closest("input,textarea,select,.side"))return;if(e.key==="ArrowRight")stepBy(1);if(e.key==="ArrowLeft")stepBy(-1)});
+vPrevBtn.onclick=()=>stepBy(-1);
+vNextBtn.onclick=()=>stepBy(1);
+vPrevBtn.setAttribute("aria-label","Previous step");vNextBtn.setAttribute("aria-label","Next step");vPrevBtn.title="Previous step";vNextBtn.title="Next step";
+const lblBtn=document.getElementById("lblBtn"),dia=document.getElementById("dia");
+const lblSel=document.getElementById("lblSel");
+function setLabelMode(m){dia.classList.toggle("nolbl",m==="off");dia.classList.toggle("keylbl",m==="key");const on=m!=="off";lblBtn.setAttribute("aria-pressed",String(on));lblBtn.textContent=on?"Labels on":"Labels off";lblSel.value=m;try{localStorage.setItem("fvd-labels",m==="off"?"0":m==="key"?"key":"1")}catch(e){}}
+lblBtn.onclick=()=>setLabelMode(lblBtn.getAttribute("aria-pressed")!=="true"?"all":"off");
+lblSel.onchange=()=>setLabelMode(lblSel.value);
+try{const v=localStorage.getItem("fvd-labels");if(v==="0")setLabelMode("off");else if(v==="key")setLabelMode("key")}catch(e){}
+/* phone: speed chip cycles .6× → 3×; expand hides the text so the diagram fills the screen */
+const spdChip=document.getElementById("spdChip"),CHIP=[2,3,4,5,6];
+spdChip.textContent=speedOut.textContent;
+spdChip.onclick=()=>{const n=CHIP[(CHIP.indexOf(+speedIn.value)+1)%CHIP.length];speedIn.value=n;setSpeed(n);spdChip.textContent=speedOut.textContent};
+speedIn.addEventListener("input",()=>{spdChip.textContent=speedOut.textContent});
+const expBtn=document.getElementById("expBtn");
+expBtn.onclick=()=>{const on=!document.body.classList.contains("expand");document.body.classList.toggle("expand",on);expBtn.setAttribute("aria-pressed",String(on));expBtn.textContent=on?"⤡":"⤢";expBtn.setAttribute("aria-label",on?"Show text again":"Enlarge diagram");window.scrollTo(0,0)};
+/* ---- ☰ stage panel (2026-12-11; replaces the pull-up sheet) ----
+   Stages as cards; tapping one opens or closes its steps; tapping a step shows that moment on the diagram and pauses there.
+   Below the stages: colour key, then the notes for the stage on screen (summary, key points, shunts, fates, references). */
+// Stage thumbnails: the real diagram painted at the end of each stage (no labels, no flow dashes), copied once at start-up.
+// Strokes are drawn 3x thicker so the vessels still show at 50 px wide.
+const THUMBS=STAGES.map((_,i)=>{const st=full(i);for(const k of ALL)paint(k,look(k,st[k]||"off"),0);
+  const c=document.getElementById("dia").cloneNode(true);
+  c.querySelectorAll("title,.lbl,.flow").forEach(e=>e.remove());c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+  c.querySelectorAll("[stroke-width]").forEach(e=>{const w=parseFloat(e.getAttribute("stroke-width"));if(w>0)e.setAttribute("stroke-width",(w*3).toFixed(1))});
+  c.removeAttribute("role");c.removeAttribute("aria-labelledby");c.setAttribute("focusable","false");
+  return c.outerHTML});
+const menuBtn=document.getElementById("menuBtn"),scrim=document.getElementById("scrim"),NARROW=matchMedia("(max-width:899px)");
+const dhead=document.createElement("div");dhead.className="dhead";
+dhead.innerHTML='<h2>Fetal Venous Development</h2><button type="button" id="closeBtn" aria-label="Close the stages panel">✕</button>';
+snav=document.createElement("nav");snav.className="snav";snav.setAttribute("aria-label","Developmental stages and steps");
+snav.innerHTML=STAGES.map((s,i)=>`<div class="sg" data-i="${i}"><button type="button" class="sgh" aria-expanded="false"><span class="th" aria-hidden="true">${THUMBS[i]}<span class="num">${i+1}</span></span><span class="nm">${s.name}<small>${s.wk}</small></span></button><ol>${PLAN[i].map((p,j)=>`<li tabindex="0" data-j="${j}"><span class="sn">Step ${j+1} · ${p.at}</span>${p.cap}</li>`).join("")}</ol></div>`).join("");
+const keyHead=document.createElement("div");keyHead.className="eyebrow dsub";keyHead.textContent="Colour key";
+const noteHead=document.createElement("div");noteHead.className="eyebrow dsub";noteHead.textContent="Notes for the stage on screen";
+const keyBox=document.createElement("div");keyBox.className="keybox";keyBox.append(keyHead,document.querySelector(".legend"));
+// Tribute (2026-12-11, wording approved by the author): dedication under the panel title, the author's credit small at the very end
+const ded=document.createElement("p");ded.className="dedic";ded.innerHTML='Dedicated to <b>Dr Adi Narayan</b>, my fellowship mentor, who helped me understand how the fetal veins develop. His embryology animations with PowerPoint\'s Morph showed me how much easier this topic becomes when you can watch it move.';
+const credit=document.createElement("p");credit.className="credit";credit.textContent="Made with gratitude by Dr Pavan Kumar";
+sideEl.prepend(dhead,ded,snav,keyBox,noteHead);sideEl.appendChild(credit);
+function openSg(i,on){[...snav.children].forEach((g,x)=>{const o=x===i?on:false;g.classList.toggle("open",o);g.querySelector(".sgh").setAttribute("aria-expanded",String(o))})} // only one stage open at a time
+snav.querySelectorAll(".sg").forEach(g=>{const i=+g.dataset.i;
+  g.querySelector(".sgh").onclick=()=>openSg(i,!g.classList.contains("open"));
+  g.querySelectorAll("li").forEach(li=>{const j=+li.dataset.j;
+    const go=()=>{hold={nav:1,li,top:li.getBoundingClientRect().top};goStep(i,j);if(NARROW.matches)setMenu(false)};
+    li.title="Show this step on the diagram";
+    li.onclick=e=>{if(!e.target.closest(".caption"))go()};               // clicks inside the step's details (the warning box) stay there
+    li.onkeydown=e=>{if(e.target===li&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go()}}})});
+if(window.ResizeObserver)new ResizeObserver(keepHeld).observe(snav);
+// ticks and the highlighted step copy the notes' own step list, so they always match what the diagram shows
+function syncNav(){if(!snav)return;
+  const ci=lastNote.a?-1:lastNote.i,src=[...notes.querySelectorAll(".steps li[data-s]")];let nowLi=null;
+  snav.querySelectorAll(".sg").forEach(g=>{const i=+g.dataset.i;g.classList.toggle("cur",i===ci);
+    g.querySelectorAll("li").forEach((li,j)=>{const o=i===ci?src[j]:null,d=ci>=0&&(i<ci||!!(o&&o.classList.contains("done"))),n=!!(o&&o.classList.contains("now"));
+      li.classList.toggle("done",d);li.classList.toggle("now",n);if(n){li.setAttribute("aria-current","step");nowLi=li}else li.removeAttribute("aria-current")})});
+  if(ci>=0&&ci!==navFor){navFor=ci;openSg(ci,true)}
+  place();keepHeld();
+  // the panel follows the animation, unless a step was just picked or the reader scrolled in the last 4 s
+  if(nowLi&&document.body.classList.contains("menu")&&!hold&&performance.now()-userScrollT>4000){
+    const r=nowLi.getBoundingClientRect(),top=visibleTop();
+    if(r.top<top+4||r.bottom>innerHeight-8)nowLi.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"})}
+}
+["wheel","touchmove"].forEach(t=>sideEl.addEventListener(t,()=>{userScrollT=performance.now()},{passive:true}));
+function setMenu(on){
+  document.body.classList.toggle("menu",on);place();menuBtn.setAttribute("aria-expanded",String(on));
+  if("inert" in sideEl)sideEl.inert=!on;else sideEl.setAttribute("aria-hidden",String(!on));
+  try{localStorage.setItem("fvd-menu",on&&!NARROW.matches?"1":"0")}catch(e){}
+  if(on){const c=snav.querySelector("li.now")||snav.querySelector(".sg.cur");
+    if(c){const r=c.getBoundingClientRect();if(r.top<visibleTop()||r.bottom>innerHeight)c.scrollIntoView({block:"center"})}
+    document.getElementById("closeBtn").focus({preventScroll:true})}
+  else if(sideEl.contains(document.activeElement))menuBtn.focus({preventScroll:true});
+}
+menuBtn.onclick=()=>setMenu(!document.body.classList.contains("menu"));
+document.getElementById("closeBtn").onclick=()=>setMenu(false);
+scrim.onclick=()=>setMenu(false);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu"))setMenu(false)});
+if(NARROW.addEventListener)NARROW.addEventListener("change",place);
+{let m=false;try{m=localStorage.getItem("fvd-menu")==="1"&&!NARROW.matches}catch(e){}setMenu(m);if(!m)menuBtn.blur()}
+const onLayout=()=>{place();if(lastNote.a)noteAnom(lastNote.a);else noteStage(lastNote.i,99);if(lastCap)setCap(...lastCap)};
+
+
+/* first frame: stage 1 complete, at rest */
+const f0=full(0);
+for(const k of ALL){STATE[k]=f0[k]||"off";P[k]=look(k,STATE[k]);paint(k,P[k],0)}
+for(const k in fl){STATE[F_(k)]="off";fl[k].style.opacity="0"}
+lblG.classList.add("still");syncLabels();requestAnimationFrame(()=>lblG.classList.remove("still"));
+place();noteStage(0,99);showAge(24);
+setCap("","Press <b>▶ Play</b> to watch the first step, or pick any step from <b>☰</b>.");updateBtn();
+})();
+
+/* Text button: fold the text column so the diagram fills the window (2026-12-09); remembered. */
+(function(){const b=document.getElementById("textBtn");let f=true;try{if(localStorage.getItem("fvd-fold")==="0")f=false}catch(e){}
+function set(){document.body.classList.toggle("fold",f);b.textContent=f?"Show text ▸":"◂ Hide text";b.setAttribute("aria-pressed",String(!f))}
+b.addEventListener("click",function(){f=!f;try{localStorage.setItem("fvd-fold",f?"1":"0")}catch(e){}set();dispatchEvent(new Event("resize"))});set()})();
+</script>
+
+</body></html>
