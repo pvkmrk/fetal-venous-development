@@ -147,7 +147,7 @@ footer ol{margin:0;padding-left:20px}
 .byline span{color:var(--muted);font-weight:400}
 /* Phone layout, phase 1 (2026-12-10): stepper circles, compact controls, step bar, now card, folding sections. Desktop unchanged. */
 .rail{position:relative}
-.ptitle,#now,#dots,#spdChip,#lblSel,#expBtn,.rail .sn{display:none}
+.ptitle,#now,#dots,#spdChip,#spdSel,#lblSel,#expBtn,.rail .sn{display:none}
 #dia.keylbl .lbl.sm{visibility:hidden}
 @media all and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1120;--panel:#0f1a2d;--rule:#22324d;--gut:#18233a;--gut-edge:#33476a}}
 @media all{
@@ -183,7 +183,8 @@ footer ol{margin:0;padding-left:20px}
   #dots button.done::before{background:color-mix(in srgb,var(--hl) 60%,var(--rule))}
   #dots button.now::before{background:var(--hl);top:9px;height:6px;box-shadow:0 0 6px var(--hl)}
   #dots button:focus-visible{outline:2px solid var(--hl)}
-  #spdChip{display:block;flex:none;justify-self:end;min-width:56px;font:500 13px var(--mono);border-radius:999px;padding:5px 12px}
+  #spdChip{display:none}
+  #spdSel{display:block;font:600 14px var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:8px 6px;cursor:pointer}
   .side{gap:12px;padding-top:8px}
   .side>header,.side>section.anomaly,.side>footer{display:none}
   #now{display:block;background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:12px 14px}
@@ -257,13 +258,14 @@ html,body{height:100%;overflow:hidden;margin:0}
 #now .gwc summary::after{font-size:18px}
 #now .gwl{font-size:10px;margin-right:4px}
 #now .gwc p{font-size:13px;padding:0 8px 6px}
+.gw a[data-a]{white-space:nowrap} /* "Show on diagram" never splits across two lines */
 /* controls: one row (◀ Play ▶ Labels speed); the step bars are gone */
 .controls{grid-template-columns:44px minmax(0,1fr) 44px auto auto;gap:6px;padding-top:4px}
 .controls>#dots,#dots{display:none}
 .controls button{padding:8px 10px}
-#playBtn{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#playBtn{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;--pgc:color-mix(in srgb,var(--hl) 80%,var(--ink));background:linear-gradient(90deg,var(--pgc) var(--pg,0%),var(--ink) var(--pg,0%))}
 #lblSel{max-width:104px;font-size:13px;padding:8px 4px}
-#spdChip{min-width:48px;padding:8px 8px;border-radius:8px}
+#spdSel{font-size:13px;padding:8px 4px}
 .side{position:fixed;top:0;bottom:0;left:0;width:var(--dw);box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   z-index:40;background:var(--bg);border-right:1px solid var(--rule);box-shadow:6px 0 24px rgba(0,0,0,.22);gap:14px;
   padding:0 10px calc(28px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));
@@ -272,7 +274,7 @@ body.menu .side{transform:none;visibility:visible;transition:transform .26s ease
 #scrim{display:none}
 @media (max-width:899px){body.menu #scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.45)}}
 @media (min-width:900px){body.menu .viewer{left:var(--dw)}}
-@media (min-width:900px){.controls,#now{box-sizing:border-box;width:min(100%,760px);margin-inline:auto}}
+@media (min-width:900px){.controls,#now{box-sizing:border-box;width:min(100%,760px);margin-inline:auto}.controls{width:100%}}
 .dhead{position:sticky;top:0;z-index:3;flex:none;display:flex;align-items:center;gap:8px;background:var(--bg);
   padding:calc(10px + env(safe-area-inset-top,0px)) 2px 10px;border-bottom:1px solid var(--rule)}
 .dhead h2{flex:1;font-size:18px;line-height:1.2}
@@ -314,16 +316,27 @@ body.menu .side{transform:none;visibility:visible;transition:transform .26s ease
 .gw p.clin{border-left:3px solid var(--hl);margin:2px 12px 8px;padding:2px 0 2px 9px}
 .gw p.clin a{color:var(--ink);text-decoration-color:var(--hl);text-underline-offset:3px;cursor:pointer}
 body.capin #now{display:none}
-.sg li .caption{display:flex;flex-direction:column;gap:4px;min-height:0;margin-top:6px;padding:7px 9px;border-radius:7px;background:var(--panel);border:1px solid var(--rule);cursor:default}
-.sg li .caption .clock{font-size:11px;line-height:1.35}
-.sg li .caption .nowh{display:none}
-.sg li .caption .nowt{display:none} /* the step's words are already printed just above, in the step itself */
-.sg li .caption .gwc{margin-top:2px}
-.sg li .caption .gwc summary{padding:4px 8px;gap:7px;font-size:12.5px;line-height:1.3}
-.sg li .caption .gwc summary br{display:none}
-.sg li .caption .gwl{font-size:10px;margin-right:4px}
-.sg li .caption .gwi{font-size:15px}
-.sg li .caption .gwc p{font-size:13px;padding:0 8px 6px}
+/* desktop with the ☰ panel open: the picked step's details sit in a box beside the panel, level with the step,
+   so the list itself never changes height (2026-12-11; they used to open inside the list and made the steps jump) */
+:root{--flyw:min(340px,calc((100vw - var(--dw)) * .38))}
+#fly{position:fixed;z-index:39;left:calc(var(--dw) + 10px);width:var(--flyw);max-height:calc(100vh - 16px);box-sizing:border-box;
+  overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border:1px solid var(--rule);border-radius:9px;box-shadow:0 8px 28px rgba(0,0,0,.22);
+  padding:8px 10px;display:none}
+body.capin #fly{display:block}
+/* the diagram moves right just far enough to clear the box (fitDia() in the script); the colour key keeps its column */
+#fly::before{content:"";position:fixed;left:calc(var(--dw) + 4px);top:var(--ay,0px);width:12px;height:12px;background:var(--panel);
+  border-left:1px solid var(--rule);border-bottom:1px solid var(--rule);transform:translateY(-50%) rotate(45deg)}
+#fly .caption{display:flex;flex-direction:column;gap:4px;min-height:0;cursor:default}
+.sg li.now{scroll-margin-block:8px}
+#fly .caption .clock{font-size:11px;line-height:1.35}
+#fly .caption .nowh{display:none}
+#fly .caption .nowt{display:none} /* the step's words are already printed just above, in the step itself */
+#fly .caption .gwc{margin-top:2px}
+#fly .caption .gwc summary{padding:4px 8px;gap:7px;font-size:12.5px;line-height:1.3}
+#fly .caption .gwc summary br{display:none}
+#fly .caption .gwl{font-size:10px;margin-right:4px}
+#fly .caption .gwi{font-size:15px}
+#fly .caption .gwc p{font-size:13px;padding:0 8px 6px}
 #now .hint{margin-left:4px;font-size:12px;font-weight:400;color:var(--muted)}
 .keybox .legend{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--panel)}
 .keybox{display:flex;flex-direction:column;gap:10px}
@@ -363,6 +376,7 @@ body.capin #now{display:none}
       </div>
     </div>
     <div class="now" id="now"></div>
+    <div id="fly" role="region" aria-label="Details of the selected step"></div>
     <div class="controls">
       <button id="vPrev" class="ghost" type="button" aria-label="Previous stage">◀</button>
       <button id="playBtn" type="button">▶ Play all</button>
@@ -373,7 +387,8 @@ body.capin #now{display:none}
       <label for="speed">Speed <input id="speed" type="range" min="0" max="7" step="1" value="3"><output id="speedOut">1×</output></label>
       <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
       <div id="dots" role="group" aria-label="Steps in this stage"></div>
-      <button id="spdChip" class="ghost" type="button" aria-label="Playback speed">1×</button>
+      <button id="spdChip" class="ghost" type="button" aria-label="Playback speed" hidden>1×</button>
+      <select id="spdSel" aria-label="Playback speed" title="Playback speed"></select>
     </div>
   </figure>
 </div>
@@ -511,6 +526,7 @@ const vessels={
   xDVSS:{c:"--hl",w:7,d:"M366,300 C344,344 276,384 207,398"},
   xIHPSS:{c:"--hl",w:7,d:"M338,314 C360,280 400,236 418,198"},
   xEHPSS:{c:"--hl",w:7,d:"M347,556 C306,586 248,584 207,566"},
+  xPDPV:{c:"--hl",w:8,d:"M318,646 C340,614 345,592 345,560 C320,548 280,548 255,560 L255,384 C255,352 278,336 300,330"}, // preduodenal portal vein (2026-12-11)
 };
 const flows={
   fetal:"M318,672 C332,624 482,604 485,522 L485,330 C442,322 402,306 366,300 C330,250 262,202 210,178 L205,112 Q205,72 240,64",
@@ -646,7 +662,7 @@ const WR={
  svAsd:{k:"Unrepaired: right heart dilatation, arrhythmias and pulmonary hypertension.",t:"Sinus venosus atrial septal defect",s:"Incomplete incorporation of the sinus venosus into the right atrium.",
   f:"A defect at the SVC or IVC entry into the right atrium, often with anomalous drainage of the right pulmonary veins to the right side.",
   c:"Rarely detected prenatally. In childhood the left-to-right shunt causes right heart dilatation. Without repair it leads to dyspnoea, arrhythmias and pulmonary hypertension. It does not close spontaneously and requires surgical repair.",src:"Standard paediatric cardiology texts"},
- preduodenal:{k:"Associated with malrotation, duodenal atresia and biliary atresia; risk of inadvertent surgical division.",t:"Preduodenal portal vein",s:"If the wrong segment of the vitelline anastomoses persists, the portal vein runs anterior to the duodenum.",
+ preduodenal:{a:"PDPV",k:"Associated with malrotation, duodenal atresia and biliary atresia; risk of inadvertent surgical division.",t:"Preduodenal portal vein",s:"If the wrong segment of the vitelline anastomoses persists, the portal vein runs anterior to the duodenum.",
   f:"The caudal ventral anastomosis persists instead of the dorsal one, so the portal vein passes anterior to the duodenum.",
   c:"The vein itself rarely causes duodenal obstruction, but it is associated with other malformations: malrotation in about 80% of reported cases, situs anomalies and polysplenia, duodenal atresia or stenosis and biliary atresia. Neonates may present with bilious vomiting from these. An unrecognised preduodenal portal vein can be divided at surgery, with catastrophic haemorrhage.",src:"Review of 41 cases (Iranian J Pediatr); case series"},
  abernethy:{t:"Extrahepatic portosystemic shunt (Abernethy)",s:"Persistence of a vitelline-to-systemic connection diverts mesenteric venous return away from the liver.",a:"IIIb",
@@ -759,7 +775,12 @@ const ANOMS=[
  steps:[["CS16–18","The intrahepatic portal veins are absent or hypoplastic",{pvR:"gone",pvL:"gone"},46],["CS16–18","A vitelline-to-systemic connection persists: the portal vein drains straight into the IVC",{xEHPSS:"new"},46]],
  labels:[[300,48,"Right atrium"],[198,580,"portal → IVC",'hl',"end"],[300,262,"intrahepatic portal veins absent or hypoplastic",'sm']],
  what:"Below the liver, a vitelline-derived vein retains a connection to a systemic vein that should have regressed. Mesenteric venous return drains into the IVC, an iliac or a renal vein, bypassing the liver.",
- pts:["No intrahepatic portal flow is <b>Abernethy type I</b>; some intrahepatic flow is <b>type II</b>. The more proximal the shunt, the more hypoplastic the intrahepatic portal system.","Half had no intrahepatic portal system. Survivors had hyperammonaemia and required surgery.","After closure, even a very hypoplastic intrahepatic portal system can develop after closure."]},
+ pts:["No intrahepatic portal flow is <b>Abernethy type I</b>; some intrahepatic flow is <b>type II</b>. The more proximal the shunt, the more hypoplastic the intrahepatic portal system.","Half had no intrahepatic portal system. Survivors had hyperammonaemia and required surgery.","After closure, even a very hypoplastic intrahepatic portal system can develop."]},
+{id:"PDPV",ty:"Portal",name:"Preduodenal portal vein",step:4,
+ steps:[["CS16–18","The dorsal anastomosis, behind the duodenum, regresses instead of persisting",{portal:"gone"},44],["CS16–18","The caudal ventral anastomosis persists: the portal vein crosses in front of the duodenum",{xPDPV:"new"},46]],
+ labels:[[300,48,"Right atrium"],[368,662,"Preduodenal portal vein",'hl',"start"],[368,678,"in front of the duodenum",'sm',"start"],[270,450,"dorsal route absent",'sm',"start"]], /* spots found by measuring: they touch no line and no other label */
+ what:"Below the liver, the caudal ventral anastomosis of the vitelline veins persists instead of the dorsal one. The portal vein therefore runs anterior to the duodenum instead of winding behind it.",
+ pts:["The vein itself rarely causes duodenal obstruction, but it is associated with other malformations: <b>malrotation in about 80%</b> of reported cases, situs anomalies and polysplenia, duodenal atresia or stenosis and biliary atresia.","Neonates may present with bilious vomiting from these.","An unrecognised preduodenal portal vein can be <b>divided at surgery</b>, with catastrophic haemorrhage.","Not part of the Achiron I–III scheme, which classifies shunts."]},
 ];
 
 /* ---- state bookkeeping ---- */
@@ -837,13 +858,19 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function lerp(a,b,t){const o={};for(const x in b)o[x]=a[x]+(b[x]-a[x])*t;return o}
 
 let navTok=0;
+/* progress of what is playing, shown as the play button filling up (2026-12-11).
+   total = planned animation time of the queued steps; done = animation time already played; base = where a paused step had got to */
+const pg={on:false,done:0,total:1,base:0,val:0};
+function showPg(){if(!pg.on)return;const f=Math.min(1,pg.done/Math.max(1,pg.total));pg.val=pg.base+(1-pg.base)*f;
+  const b=document.getElementById("playBtn");if(b)b.style.setProperty("--pg",(pg.val*100).toFixed(1)+"%")}
+function clearPg(){pg.on=false;pg.val=0;const b=document.getElementById("playBtn");if(b)b.style.setProperty("--pg","0%")}
 function frameLoop(dur,tok,frame){
   return new Promise(res=>{
-    if(reduce||dur<=0){frame(1);return res(tok===navTok)}
+    if(reduce||dur<=0){frame(1);if(tok===navTok){pg.done+=Math.max(0,dur);showPg()}return res(tok===navTok)}
     let prog=0,last=null;
     function tick(now){
       if(tok!==navTok)return res(false);
-      if(last!==null)prog+=(now-last)*speed/dur;
+      if(last!==null){prog+=(now-last)*speed/dur;pg.done+=(now-last)*speed;showPg()}
       last=now;
       if(prog>=1){frame(1);return res(true)}
       frame(prog);requestAnimationFrame(tick);
@@ -938,12 +965,12 @@ const LABELS=[
   [[198,600,"infrarenal IVC",'sm',"end"],()=>vis("ivcInf")],
   [[150,232,"hepatic veins",'sm',"end"],()=>vis("hvR")],
   [[382,300,"portal sinus",'',"start"],()=>vis("portalSinus")],
-  [[368,600,"Portal vein",'',"start"],()=>vis("portal")],
+  [[368,600,"Portal vein",'',"start"],()=>vis("portal")&&!vis("xPDPV")],
   [[368,616,"winds behind duodenum",'sm',"start"],()=>is("portal","new")],
   [[184,312,"to liver",'sm',"end"],()=>vis("flow:fetalLiver")],
 ];
 /* each shunt's own labels show while its abnormal vessel is drawn */
-const XKEY={PRUV:"xPRUV",I:"xUSS",II:"xDVSS",IIIa:"xIHPSS",IIIb:"xEHPSS"};
+const XKEY={PRUV:"xPRUV",I:"xUSS",II:"xDVSS",IIIa:"xIHPSS",IIIb:"xEHPSS",PDPV:"xPDPV"};
 const lkey=l=>l[0]+","+l[1]+","+l[2];
 const known=new Set(LABELS.map(([l])=>lkey(l)));
 ANOMS.forEach(a=>a.labels.filter(l=>!known.has(lkey(l))&&l[2]!=="Right atrium").forEach(l=>LABELS.push([l,()=>vis(XKEY[a.id])])));
@@ -972,8 +999,9 @@ function acc(k,title,body,openDef){const o=k in ACC?ACC[k]:!!openDef;return `<de
 function shuntBtns(active){return `<div class="anoms">${ANOMS.map(a=>`<button type="button" data-a="${a.id}" aria-pressed="${a.id===active}"><span class="ty">${a.ty}</span>${a.name}</button>`).join("")}</div>`}
 // Where the step details live: wide screen with the ☰ panel open -> under the current step in the panel (the bottom
 // caption is hidden, so the diagram grows); otherwise -> the caption card under the diagram (2026-12-11 night).
+const flyEl=document.getElementById("fly");document.body.appendChild(flyEl);let flyLi=null; // fixed box: lives straight under <body>, so no parent can clip it
 function place(){const li=snav&&!NARROW.matches&&document.body.classList.contains("menu")?snav.querySelector("li.now"):null;
-  const host=li||nowEl;if(capBox.parentNode!==host)host.appendChild(capBox);document.body.classList.toggle("capin",!!li);
+  const host=li?flyEl:nowEl;if(capBox.parentNode!==host)host.appendChild(capBox);const was=document.body.classList.contains("capin");document.body.classList.toggle("capin",!!li);flyLi=li;alignFly();if(was!==!!li)fitDia();
   // colour key: desktop -> its own column right of the diagram; phone -> in the ☰ panel under the stages
   if(snav){const kb=sideEl.querySelector(".keybox")||document.querySelector(".vbody>.keybox");if(kb){
     if(NARROW.matches){if(kb.parentNode!==sideEl)snav.after(kb)}else if(kb.parentNode!==vbodyEl)vbodyEl.appendChild(kb)}}}
@@ -999,6 +1027,27 @@ function visibleTop(){const h=sideEl.querySelector(".dhead");return h?h.getBound
 function scrollText(dy,smooth){sideEl.scrollBy({top:dy,behavior:smooth&&!reduce?"smooth":"auto"})}
 // A paragraph the reader tapped stays at the same height on screen until they scroll themselves
 // (the text above it, like the "Now" card, may change height while the diagram moves).
+function alignFly(){ // the box sits level with its step, kept inside the window; the little pointer aims at the step
+  if(!flyLi||!document.body.classList.contains("capin"))return;
+  const ctl=document.querySelector(".controls"),floor=(ctl?ctl.getBoundingClientRect().top:innerHeight)-8; // never over the play controls
+  flyEl.style.maxHeight=Math.max(120,floor-8)+"px";
+  const r=flyLi.getBoundingClientRect(),h=flyEl.offsetHeight,sr=sideEl.getBoundingClientRect();
+  const top=Math.max(8,Math.min(r.top,floor-h));flyEl.style.top=top+"px";
+  const ay=Math.max(top+14,Math.min(r.top+Math.min(22,r.height/2),top+h-14,sr.bottom-10));
+  flyEl.style.setProperty("--ay",ay+"px")}
+// the drawing moves right only as far as it must to clear the box: padding on the diagram area, found by measuring where
+// the drawing's left edge lands (the drawing is centred, so it shrinks only once the area gets narrower than it needs)
+function fitDia(){const vb=document.querySelector(".vbody"),d=document.getElementById("dia");if(!vb||!d)return;
+  if(!document.body.classList.contains("capin")||NARROW.matches){vb.style.paddingLeft="";return}
+  const left=()=>{const m=d.getScreenCTM(),v=d.viewBox.baseVal;return m&&v?m.e+v.x*m.a:d.getBoundingClientRect().left};
+  const target=flyEl.getBoundingClientRect().right+14,at=P=>{vb.style.paddingLeft=P+"px";return left()};
+  if(at(0)>=target)return;                               // already clear: leave the diagram where it is
+  let lo=0,hi=Math.max(0,flyEl.getBoundingClientRect().width+40);if(at(hi)<target){vb.style.paddingLeft=hi+"px";return}
+  for(let k=0;k<12;k++){const m=(lo+hi)/2;if(at(m)>=target)hi=m;else lo=m}   // smallest shift that clears the box
+  vb.style.paddingLeft=hi.toFixed(1)+"px"}
+sideEl.addEventListener("scroll",alignFly,{passive:true});addEventListener("resize",()=>{alignFly();fitDia()});
+document.querySelector(".viewer").addEventListener("transitionend",e=>{if(e.propertyName==="left")fitDia()});
+if(window.ResizeObserver)new ResizeObserver(alignFly).observe(flyEl);
 let hold=null;
 function holdPlace(li){hold={s:li.dataset.s,j:li.dataset.j,top:li.getBoundingClientRect().top}}
 function unholdRoom(){}
@@ -1009,9 +1058,9 @@ addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","PageUp","PageDown","Ho
 if(window.ResizeObserver){const ro=new ResizeObserver(keepHeld);ro.observe(notes);ro.observe(nowEl)}
 function revealWarn(){ // smallest scroll that shows the anomaly box (its heading, or all of it once opened), never pushing the step itself off the top
   const g=capEl.querySelector("details.gwc");if(!g||!g.offsetParent)return;
-  const sc=nowEl.contains(capEl)?nowEl:sideEl,sr=sc.getBoundingClientRect(),pad=8;
+  const sc=nowEl.contains(capEl)?nowEl:flyEl.contains(capEl)?flyEl:sideEl,sr=sc.getBoundingClientRect(),pad=8;
   const want=(g.open?g:g.querySelector("summary")).getBoundingClientRect();
-  const anchor=(g.open?g:(capEl.closest("li")||capEl)).getBoundingClientRect();
+  const anchor=(g.open?g:(capEl.closest("li")||capEl)).getBoundingClientRect();if(sc===flyEl){/* the box scrolls on its own; the step never moves */}
   let dy=want.bottom-(sr.bottom-pad);if(dy<=0)return;
   dy=Math.min(dy,Math.max(0,anchor.top-(sr.top+pad)));if(dy<1)return;
   if(hold&&sc===sideEl)hold.top-=dy;                                   // a tapped step moves up with it, on purpose
@@ -1085,7 +1134,7 @@ function noteAnom(a){
   bindLinks();syncDots();
 }
 function bindLinks(){
-  notes.querySelectorAll("a[data-a]").forEach(l=>{l.tabIndex=0;l.onclick=()=>navigate({anom:l.dataset.a});l.onkeydown=e=>{if(e.key==="Enter")navigate({anom:l.dataset.a})}});
+  notes.querySelectorAll("a[data-a]").forEach(l=>{l.tabIndex=0;l.onclick=e=>{e.preventDefault();e.stopPropagation();navigate({anom:l.dataset.a})};l.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();navigate({anom:l.dataset.a})}}});
   notes.querySelectorAll("a[data-s]").forEach(l=>{l.tabIndex=0;l.onclick=()=>goStep(+l.dataset.s,0);l.onkeydown=e=>{if(e.key==="Enter")goStep(+l.dataset.s,0)}});
   notes.querySelectorAll(".steps li[data-j]").forEach(li=>{ // click a step: show that moment of development
     const go=()=>{holdPlace(li);navigate({stage:+li.dataset.s,step:+li.dataset.j},{jump:true,thenPause:true})};
@@ -1106,7 +1155,7 @@ function setCap(at,text,n,total,w){
     const wasOpen=!!capEl.querySelector("details.gwc[open]"),sameW=capEl.dataset.w===(w?w.t:"");
     capEl.innerHTML=html;capEl.dataset.html=html;capEl.dataset.w=w?w.t:"";
     if(wasOpen&&sameW&&w){const d=capEl.querySelector("details.gwc");if(d)d.open=true}
-    capEl.querySelectorAll("a[data-a]").forEach(l=>{l.onclick=()=>navigate({anom:l.dataset.a});l.onkeydown=e=>{if(e.key==="Enter")navigate({anom:l.dataset.a})}});
+    capEl.querySelectorAll("a[data-a]").forEach(l=>{l.onclick=e=>{e.preventDefault();e.stopPropagation();navigate({anom:l.dataset.a})};l.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();navigate({anom:l.dataset.a})}}});
     keepHeld();
     // a developmental-anomaly box just appeared (or was opened): scroll it into view so the reader sees it is there
     const g=capEl.querySelector("details.gwc");
@@ -1165,6 +1214,8 @@ async function navigateInner(target,opt={}){
   }
   const total=segs.reduce((n,s)=>n+s.steps.length,0)||1;let doneN=0;
   progBar.style.width="0%";
+  pg.total=segs.reduce((n,s)=>n+s.steps.reduce((m,x)=>m+(STEP_MS+GAP_MS)/x.fast,0)+(s.hold?900:0),0)||1;
+  pg.done=0;pg.base=opt.resume?Math.min(.95,pg.paused||0):0;pg.on=true;showPg();
   for(let si=0;si<segs.length;si++){
     const seg=segs[si];
     if(seg.setup)seg.setup();
@@ -1173,6 +1224,7 @@ async function navigateInner(target,opt={}){
       const skip=Object.keys(st.ch).every(k=>(STATE[k]||"off")===nz(st.ch[k])&&atTarget(k,nz(st.ch[k])));
       const off=seg.offset||0;
       if(seg.mark)markStep(j+off);
+      if(skip){pg.total-=(STEP_MS+GAP_MS)/st.fast;showPg()}
       if(!skip){
         setCap(st.at,st.cap,seg.mark?j+1+off:0,seg.total||seg.steps.length,st.wrong);
         if(!await tweenStep(st.ch,STEP_MS/st.fast,tok,st.day))return false;
@@ -1206,7 +1258,7 @@ async function navigate(target,opt={}){
   const myTok=navTok+1;
   const ok=await navigateInner(target,opt);
   if(navTok===myTok){
-    running=false;
+    running=false;clearPg();
     if(ok&&opt.thenPause){ // a single clicked step: hold here; Resume plays the rest of the stage
       paused=true;pausedPlay=false;lastTarget={stage:target.stage};
       const st=PLAN[target.stage][target.step]; // the step's own words stay on screen, unchanged, until the reader moves on
@@ -1244,7 +1296,7 @@ function stepBy(d){
   hold=null;return goStep(s,j);
 }
 playBtn.onclick=()=>{
-  if(running){navTok++;running=false;paused=true;updateBtn();return} // pause: the caption keeps the step's words
+  if(running){navTok++;running=false;paused=true;pg.paused=pg.val;pg.on=false;updateBtn();return} // pause: the caption keeps the step's words, the bar keeps its fill
   if(paused&&lastPos){paused=false;hold=null;return goStep(lastPos.s,lastPos.j,{resume:true})}
   stepBy(0);
 };
@@ -1264,10 +1316,12 @@ lblBtn.onclick=()=>setLabelMode(lblBtn.getAttribute("aria-pressed")!=="true"?"al
 lblSel.onchange=()=>setLabelMode(lblSel.value);
 try{const v=localStorage.getItem("fvd-labels");if(v==="0")setLabelMode("off");else if(v==="key")setLabelMode("key")}catch(e){}
 /* phone: speed chip cycles .6× → 3×; expand hides the text so the diagram fills the screen */
-const spdChip=document.getElementById("spdChip"),CHIP=[2,3,4,5,6];
-spdChip.textContent=speedOut.textContent;
-spdChip.onclick=()=>{const n=CHIP[(CHIP.indexOf(+speedIn.value)+1)%CHIP.length];speedIn.value=n;setSpeed(n);spdChip.textContent=speedOut.textContent};
-speedIn.addEventListener("input",()=>{spdChip.textContent=speedOut.textContent});
+// speed: tap to open a list and pick one (2026-12-11; was a chip that cycled through speeds on each tap)
+const spdSel=document.getElementById("spdSel");
+spdSel.innerHTML=SPEEDS.map((v,i)=>`<option value="${i}">${v<1?String(v).replace(/^0/,""):v}×</option>`).join("");
+spdSel.value=speedIn.value;
+spdSel.onchange=()=>{speedIn.value=spdSel.value;setSpeed(+spdSel.value)};
+speedIn.addEventListener("input",()=>{spdSel.value=speedIn.value});
 const expBtn=document.getElementById("expBtn");
 expBtn.onclick=()=>{const on=!document.body.classList.contains("expand");document.body.classList.toggle("expand",on);expBtn.setAttribute("aria-pressed",String(on));expBtn.textContent=on?"⤡":"⤢";expBtn.setAttribute("aria-label",on?"Show text again":"Enlarge diagram");window.scrollTo(0,0)};
 /* ---- ☰ stage panel (2026-12-11; replaces the pull-up sheet) ----
@@ -1299,7 +1353,8 @@ snav.querySelectorAll(".sg").forEach(g=>{const i=+g.dataset.i;
   g.querySelectorAll("li").forEach(li=>{const j=+li.dataset.j;
     const go=()=>{hold={nav:1,li,top:li.getBoundingClientRect().top};goStep(i,j);if(NARROW.matches)setMenu(false)};
     li.title="Show this step on the diagram";
-    li.onclick=e=>{if(!e.target.closest(".caption"))go()};               // clicks inside the step's details (the warning box) stay there
+    li.onclick=e=>{if(li.contains(e.target)&&!e.target.closest(".caption"))go()}; // clicks inside the step's details (the warning box) stay there;
+                                                                        // so do clicks on something the click itself removed (the "Show on diagram" link)
     li.onkeydown=e=>{if(e.target===li&&(e.key==="Enter"||e.key===" ")){e.preventDefault();go()}}})});
 if(window.ResizeObserver)new ResizeObserver(keepHeld).observe(snav);
 // ticks and the highlighted step copy the notes' own step list, so they always match what the diagram shows
