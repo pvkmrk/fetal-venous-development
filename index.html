@@ -4,17 +4,17 @@
 /* Layout: anatomical plate. Stage rail on top, one fixed diagram that remodels in place, stage notes beside it; anomalies reuse the same diagram. */
 :root{
   --bg:#f4f6f8; --panel:#ffffff; --ink:#18212e; --muted:#5b6676; --rule:#d9dee5;
-  --umb:#c42f4b; --vit:#6d48c0; --card:#7c8696; --dv:#d47a00; --liver:#ecd9c6; --liver-edge:#c9a98b;
+  --umb:#c42f4b; --vit:#6d48c0; --card:#2f7fd0; --sub:#3f9a5a; --sup:#e8834e; --kid:#e9e2f3; --kid-edge:#b7a6d6; --dv:#d47a00; --liver:#ecd9c6; --liver-edge:#c9a98b;
   --gut:#e7ebef; --gut-edge:#b9c1cb; --heart:#f2d4d9; --heart-edge:#c98d98; --hl:#00a37a; --flow:#ffffff;
   --display:"Spectral",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#11151c; --panel:#191f29; --ink:#e7ebf1; --muted:#9aa5b5; --rule:#2c3442;
-  --umb:#ff6b83; --vit:#a98bff; --card:#8e98a8; --dv:#ffad3b; --liver:#4a3a2e; --liver-edge:#7c6350;
+  --umb:#ff6b83; --vit:#a98bff; --card:#5aa6f0; --sub:#5cc47a; --sup:#ff9d66; --kid:#352d4a; --kid-edge:#7a68a8; --dv:#ffad3b; --liver:#4a3a2e; --liver-edge:#7c6350;
   --gut:#262d38; --gut-edge:#465163; --heart:#4a2a31; --heart-edge:#8b4d5a; --hl:#2fd6a4; --flow:#ffffff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#11151c; --panel:#191f29; --ink:#e7ebf1; --muted:#9aa5b5; --rule:#2c3442;
-  --umb:#ff6b83; --vit:#a98bff; --card:#8e98a8; --dv:#ffad3b; --liver:#4a3a2e; --liver-edge:#7c6350;
+  --umb:#ff6b83; --vit:#a98bff; --card:#5aa6f0; --sub:#5cc47a; --sup:#ff9d66; --kid:#352d4a; --kid-edge:#7a68a8; --dv:#ffad3b; --liver:#4a3a2e; --liver-edge:#7c6350;
   --gut:#262d38; --gut-edge:#465163; --heart:#4a2a31; --heart-edge:#8b4d5a; --hl:#2fd6a4; --flow:#ffffff; color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
 /* the diagram is pinned to the screen on the left; the whole right column scrolls with the page */
@@ -123,6 +123,7 @@ footer ol{margin:0;padding-left:20px}
 .capw{flex-basis:100%;font-weight:400;font-size:14px;color:var(--ink);border-left:3px solid var(--umb);padding-left:8px;margin-top:4px}
 .capw b{color:var(--umb)}
 .capw span{color:var(--muted)}
+.lead{fill:none;stroke:var(--muted);stroke-width:.9;opacity:.85}.leadDot{fill:var(--muted)}
 .lbl{font:600 12.5px var(--body);fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
 .lbl{transition:opacity .45s ease}
 .still .lbl{transition:none}
@@ -354,10 +355,10 @@ body.capin #fly{display:block}
     <nav class="rail" id="rail" aria-label="Developmental stages"></nav>
     <div class="vbody">
       <button id="expBtn" type="button" aria-pressed="false" aria-label="Enlarge diagram">⤢</button>
-      <svg id="dia" viewBox="0 -26 600 716" role="img" aria-labelledby="diaTitle">
+      <svg id="dia" viewBox="0 -14 600 724" role="img" aria-labelledby="diaTitle">
         <title id="diaTitle">Schematic of the developing fetal venous system, ventral view</title>
         <defs>
-          <clipPath id="liverClip"><path d="M128,200 C120,150 470,140 474,196 C486,268 446,362 330,372 C246,378 146,346 128,280 Z"/></clipPath>
+          <clipPath id="liverClip"><ellipse cx="300" cy="232" rx="110" ry="82"/></clipPath>
         </defs>
         <g id="layer"></g>
       </svg>
@@ -368,6 +369,8 @@ body.capin #fly{display:block}
           <span><i style="border-color:var(--umb)"></i>umbilical origin</span>
           <span><i style="border-color:var(--vit)"></i>vitelline origin</span>
           <span><i style="border-color:var(--card)"></i>cardinal origin</span>
+          <span><i style="border-color:var(--sub)"></i>subcardinal origin</span>
+          <span><i style="border-color:var(--sup)"></i>supracardinal origin</span>
           <span><i style="border-color:var(--dv)"></i>ductus venosus</span>
           <span><i class="fade"></i>regressing</span>
           <span><i class="lig"></i>fibrous remnant</span>
@@ -430,10 +433,11 @@ body.capin #fly{display:block}
       <tr><td><span class="sw" style="background:var(--card)"></span>Right anterior + common cardinal veins</td><td>SVC (week 8)</td></tr>
       <tr><td><span class="sw" style="background:var(--card)"></span>Cross-channel between the anterior cardinals</td><td>Left brachiocephalic vein (week 8)</td></tr>
       <tr><td><span class="sw" style="background:var(--card)"></span>Left anterior cardinal below that channel</td><td>Regresses; stub = oblique vein of the left atrium, draining into the coronary sinus</td></tr>
-      <tr><td><span class="sw" style="background:var(--card)"></span>Right subcardinal vein</td><td>Suprarenal and renal segments of the IVC</td></tr>
-      <tr><td><span class="sw" style="background:var(--card)"></span>Subcardinal cross-link</td><td>Left renal vein; left subcardinal remnants = left gonadal and suprarenal veins</td></tr>
-      <tr><td><span class="sw" style="background:var(--card)"></span>Right posterior (caudal) cardinal vein</td><td>Infrarenal IVC below, azygos above (Hikspoors 2014; textbooks credit sacro- and supracardinal veins)</td></tr>
-      <tr><td><span class="sw" style="background:var(--card)"></span>Left posterior (caudal) cardinal vein</td><td>Hemiazygos, crossing behind the aorta to the azygos</td></tr>
+      <tr><td><span class="sw" style="background:var(--sub)"></span>Right subcardinal vein</td><td>Suprarenal and renal segments of the IVC</td></tr>
+      <tr><td><span class="sw" style="background:var(--sub)"></span>Intersubcardinal anastomosis</td><td>Left renal vein; left subcardinal remnants = left gonadal and suprarenal veins</td></tr>
+      <tr><td><span class="sw" style="background:var(--sup)"></span>Right supracardinal vein</td><td>Infrarenal IVC below, azygos above (textbook account; Hikspoors 2014 traces both to the posterior cardinal vein)</td></tr>
+      <tr><td><span class="sw" style="background:var(--sup)"></span>Left supracardinal vein</td><td>Hemiazygos; a cross-link below the liver joins it to the azygos</td></tr>
+      <tr><td><span class="sw" style="background:var(--card)"></span>Posterior (inferior) cardinal veins</td><td>Regress, except near the heart and caudally, where the sacral plexus gives the common iliac veins</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -470,103 +474,118 @@ const layer=document.getElementById("layer");
 
 /* ---- geometry: one fixed frame, vessels toggled per step ---- */
 const shapes={
-  septum:{tag:"rect",a:{x:120,y:150,width:360,height:62,rx:10,fill:"var(--liver)",stroke:"var(--liver-edge)","stroke-width":1.5}},
-  liver:{tag:"path",a:{d:"M128,200 C120,150 470,140 474,196 C486,268 446,362 330,372 C246,378 146,346 128,280 Z",fill:"var(--liver)",stroke:"var(--liver-edge)","stroke-width":1.5}},
-  heart:{tag:"rect",a:{x:228,y:16,width:144,height:58,rx:26,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
-  svBody:{tag:"rect",a:{x:156,y:88,width:214,height:26,rx:13,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
-  svLeft:{tag:"rect",a:{x:352,y:88,width:92,height:26,rx:13,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
-  cord:{tag:"rect",a:{x:262,y:660,width:76,height:24,rx:12,fill:"var(--gut)",stroke:"var(--gut-edge)","stroke-width":1.5}},
+  body:{tag:"path",a:{d:"M122,-10 C120,70 104,140 92,220 C80,320 86,470 104,560 C122,630 196,662 248,684 C270,694 288,706 300,706 C312,706 330,694 352,684 C404,662 478,630 496,560 C514,470 520,320 508,220 C496,140 480,70 478,-10",fill:"none",stroke:"var(--muted)","stroke-width":1.2,"stroke-dasharray":"2 4",opacity:.7}},
+  septum:{tag:"ellipse",a:{cx:300,cy:220,rx:100,ry:52,fill:"var(--liver)",stroke:"var(--liver-edge)","stroke-width":1.5}},
+  liver:{tag:"ellipse",a:{cx:300,cy:232,rx:112,ry:84,fill:"var(--liver)",stroke:"var(--liver-edge)","stroke-width":1.5}},
+  heart:{tag:"rect",a:{x:248,y:20,width:104,height:50,rx:22,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
+  svBody:{tag:"rect",a:{x:222,y:98,width:100,height:32,rx:16,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
+  svLeft:{tag:"rect",a:{x:300,y:98,width:78,height:32,rx:16,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
+  cord:{tag:"rect",a:{x:268,y:648,width:64,height:22,rx:11,fill:"var(--gut)",stroke:"var(--gut-edge)","stroke-width":1.5}},
+  kidR:{tag:"ellipse",a:{cx:176,cy:470,rx:17,ry:30,fill:"var(--kid)",stroke:"var(--kid-edge)","stroke-width":1.3}},
+  kidL:{tag:"ellipse",a:{cx:424,cy:470,rx:17,ry:30,fill:"var(--kid)",stroke:"var(--kid-edge)","stroke-width":1.3}},
 };
 const vessels={
-  dorsalAn:{c:"--vit",w:6,d:"M255,500 C280,512 320,512 345,500"},           // drawn behind gut
-  hemiX:{c:"--card",w:4,d:"M512,600 C420,632 180,632 88,600"},             // drawn behind gut
-  cardRant:{c:"--card",w:6,d:"M60,22 L60,122"},
-  cardRcom:{c:"--card",w:6,d:"M60,122 C72,104 120,99 158,101"},
-  cardRpost:{c:"--card",w:6,d:"M60,122 L60,640"},
-  cardLant:{c:"--card",w:6,d:"M540,22 L540,122"},
-  cardLcom:{c:"--card",w:6,d:"M540,122 C528,104 480,99 442,101"},
-  cardLpost:{c:"--card",w:6,d:"M540,122 L540,640"},
+  dorsalAn:{c:"--vit",w:6,d:"M268,440 C282,452 318,452 332,440"},           // drawn behind gut
+  subAn:{c:"--sub",w:6,d:"M180.3,468 C250,488 350,488 419.7,468"},                                          // intersubcardinal anastomosis, drawn behind gut
+  hemiX:{c:"--sup",w:5,d:"M452,548 C380,574 220,574 148,548"},               // supracardinal cross-link, drawn behind gut
+  supR:{c:"--sup",w:5,d:"M150,196 C142,300 142,470 137,572"},
+  supL:{c:"--sup",w:5,d:"M450,196 C458,300 458,470 463,572"},
+  cardRant:{c:"--card",w:7,d:"M176,4 C176,60 172,104 160,134"},
+  cardRcom:{c:"--card",w:10,d:"M160,134 C170,160 204,152 226,124"},
+  cardRpost:{c:"--card",w:7,d:"M160,134 C128,230 120,420 132,540 C138,585 150,606 166,622"},
+  cardLant:{c:"--card",w:7,d:"M424,4 C424,60 428,104 440,134"},
+  cardLcom:{c:"--card",w:10,d:"M440,134 C430,160 396,152 374,124"},
+  cardLpost:{c:"--card",w:7,d:"M440,134 C472,230 480,420 468,540 C462,585 450,606 434,622"},
   /* cardinal-derived veins: d0 is the shape each starts from, so it visibly deforms out of its parent vein */
-  rSub:{c:"--card",w:5,d:"M180,560 L180,400",d0:"M60,560 L60,400"},
-  lSub:{c:"--card",w:5,d:"M420,560 L420,400",d0:"M540,560 L540,400"},
-  subAn:{c:"--card",w:5,d:"M180,530 C260,546 340,546 420,530"},
-  ivcSup:{c:"--card",w:9,d:"M205,530 L205,300",d0:"M180,560 L180,400"},
-  lrv:{c:"--card",w:6,d:"M205,530 C270,546 350,546 420,530",d0:"M180,530 C260,546 340,546 420,530"},
-  ivcInf:{c:"--card",w:9,d:"M205,640 L205,530",d0:"M60,640 L60,530"},
-  azy:{c:"--card",w:5,d:"M88,600 L88,140 C88,90 104,48 126,34",d0:"M60,600 L60,140 C60,110 60,80 60,60"},
-  hemi:{c:"--card",w:5,d:"M512,600 L512,250",d0:"M540,600 L540,250"},
-  iliR:{c:"--card",w:6,d:"M205,640 L170,678"},
-  iliL:{c:"--card",w:6,d:"M205,640 L242,678"},
-  brachio:{c:"--card",w:6,d:"M540,30 C470,-16 180,-16 112,18"},
-  svc:{c:"--card",w:8,d:"M112,-14 L112,18 C112,40 170,46 230,44",d0:"M60,22 L60,122 C72,104 120,99 158,101"},
-  vitRlo:{c:"--vit",w:7,d:"M292,672 C292,640 255,622 255,582 L255,362"},
-  vitLlo:{c:"--vit",w:7,d:"M308,672 C308,640 345,622 345,582 L345,362"},
-  vitRup:{c:"--vit",w:7,d:"M255,362 L255,260 C255,206 205,200 205,150 L205,112"},
-  vitLup:{c:"--vit",w:7,d:"M345,362 L345,260 C345,206 395,200 395,150 L395,112"},
-  anCran:{c:"--vit",w:6,d:"M255,440 C280,428 320,428 345,440"},
-  anCaud:{c:"--vit",w:6,d:"M255,560 C280,548 320,548 345,560"},
-  umbRlo:{c:"--umb",w:8,d:"M282,672 C268,624 118,604 115,522 L115,330"},
-  umbRup:{c:"--umb",w:8,d:"M115,330 L115,160 C115,122 138,104 160,101"},
-  umbLlo:{c:"--umb",w:8,d:"M318,672 C332,624 482,604 485,522 L485,330"},
-  umbLup:{c:"--umb",w:8,d:"M485,330 L485,160 C485,122 462,104 440,101"},
-  umbRliv:{c:"--umb",w:6,d:"M115,322 C150,312 168,300 186,292"},
-  umbLliv:{c:"--umb",w:8,d:"M485,330 C442,322 402,306 366,300"},
-  ivcHep:{c:"--vit",w:9,d:"M205,300 L205,240 C205,200 205,160 205,112 L240,64",d0:"M255,362 L255,260 C255,206 205,200 205,150 L205,112"},
-  portal:{c:"--vit",w:8,d:"M318,646 C352,604 352,548 330,512 C306,476 255,482 255,446 L255,384 C255,352 278,336 300,330",
-          d0:"M308,672 C308,640 345,622 345,560 C345,512 300,505 255,500 L255,420 C255,400 255,380 255,362"},
-  pvR:{c:"--vit",w:6,d:"M300,330 C262,326 222,302 180,290"},
-  pvL:{c:"--vit",w:6,d:"M300,330 C330,322 350,310 366,300"},
-  hvR:{c:"--vit",w:5,d:"M150,240 C170,212 190,192 205,178"},
-  hvM:{c:"--vit",w:5,d:"M290,196 C258,184 230,178 207,176"},
-  hvL:{c:"--vit",w:5,d:"M420,196 C340,176 262,170 208,173"},
-  dv:{c:"--dv",w:7,d:"M366,300 C330,250 262,202 210,178"},
+  rSub:{c:"--sub",w:6,d:"M138.3,236 C170,280 182,340 182,410 C182,480 178,540 142.1,584",d0:"M138.3,236 C130.9,290 127.2,351.4 126.7,410 C127.5,470 135.4,560 142.1,584"},
+  lSub:{c:"--sub",w:6,d:"M461.7,236 C430,280 418,340 418,410 C418,480 422,540 457.9,584",d0:"M461.7,236 C469.1,290 472.8,351.4 473.3,410 C472.5,470 464.6,560 457.9,584"},
+  rungR:{c:"--sub",w:3.5,d:"M131.5,300 C150,306 150,306 168.5,300 M127.9,360 C153.8,366 153.8,366 179.7,360 M126.7,420 C154.3,426 154.3,426 182,420 M127.9,480 C153.6,486 153.6,486 179.3,480 M131.6,536 C149.8,542 149.8,542 168,536"},                                      // cardinal-subcardinal anastomoses (mesonephros)
+  rungL:{c:"--sub",w:3.5,d:"M468.5,300 C450,306 450,306 431.5,300 M472.1,360 C446.2,366 446.2,366 420.3,360 M473.3,420 C445.7,426 445.7,426 418,420 M472.1,480 C446.4,486 446.4,486 420.7,480 M468.4,536 C450.2,542 450.2,542 432,536"},
+  ivcSup:{c:"--sub",w:10,d:"M240,470 C240,430 244,380 246,320",d0:"M180.2,470 C182,420 180.6,370 173.6,320"},
+  lrv:{c:"--sub",w:7,d:"M240,470 C290,490 360,490 407,470",d0:"M180.3,468 C250,488 350,488 419.7,468"},
+  rrv:{c:"--sub",w:6,d:"M240,470 C222,468 208,468 193,470"},
+  lGon:{c:"--sub",w:4,d:"M396,476 C398,520 402,560 406,598"},
+  lSupra:{c:"--sub",w:4,d:"M398,466 C400,440 404,420 408,404"},
+  ivcInf:{c:"--sup",w:10,d:"M240,612 C240,575 240,515 240,470",d0:"M137.3,566 C138.6,537.9 139.5,505 140.4,470"},
+  azy:{c:"--sup",w:6,d:"M148,548 C144,420 144,260 150,180 C152,160 156,146 160,134",d0:"M138,548 C142,444.9 142.6,292.2 150,196 C152,176 156,150 160,134"},
+  hemi:{c:"--sup",w:6,d:"M452,548 C456,440 456,360 452,300",d0:"M462,548 C459.2,477.3 458.1,383.2 455.3,300"},
+  iliR:{c:"--card",w:7,d:"M240,612 C222,626 204,634 186,640"},
+  iliL:{c:"--card",w:7,d:"M240,612 C282,628 350,636 410,640"},
+  brachio:{c:"--card",w:7,d:"M424,40 C380,8 220,8 176,40"},
+  svc:{c:"--card",w:10,d:"M176,4 C176,60 172,104 160,134 C170,160 204,152 226,124 C236,110 244,90 252,62",d0:"M176,4 C176,60 172,104 160,134 C170,160 204,152 226,124 C226,124 226,124 226,124"},
+  vitRlo:{c:"--vit",w:6,d:"M292,652 C286,606 266,584 266,540 C264,470 268,420 268,318"},
+  vitLlo:{c:"--vit",w:6,d:"M308,652 C314,606 334,584 334,540 C336,470 332,420 332,318"},
+  vitRin:{c:"--vit",w:6,d:"M268,318 C268,260 264,210 262,176"},              // through the septum / liver
+  vitLin:{c:"--vit",w:6,d:"M332,318 C332,260 336,210 338,176"},
+  vitRup:{c:"--vit",w:6,d:"M262,176 C262,158 262,140 262,124"},              // outflow to the sinus venosus
+  vitLup:{c:"--vit",w:6,d:"M338,176 C338,158 338,140 338,124"},
+  anCran:{c:"--vit",w:5,d:"M268,370 C282,360 318,360 332,370"},
+  anCaud:{c:"--vit",w:5,d:"M268,510 C282,500 318,500 332,510"},
+  umbRlo:{c:"--umb",w:7,d:"M286,654 C250,630 214,590 206,520 C198,440 200,360 204,300"},
+  umbRup:{c:"--umb",w:7,d:"M204,300 C208,240 216,180 228,130"},
+  umbLlo:{c:"--umb",w:8,d:"M314,654 C350,630 386,590 394,520 C402,440 400,360 396,300"},
+  umbLup:{c:"--umb",w:7,d:"M396,300 C392,240 384,180 372,130"},
+  umbRliv:{c:"--umb",w:5,d:"M204,300 C222,292 238,284 252,278"},
+  umbLliv:{c:"--umb",w:7,d:"M396,300 C378,292 362,284 348,278"},
+  ivcHep:{c:"--vit",w:10,d:"M246,320 C248,280 254,250 256,200 C258,150 254,110 252,62",d0:"M262,176 C262,172 262,168 262,164 C262,148 262,136 262,124"},
+  portal:{c:"--vit",w:8,d:"M312,604 C344,566 346,520 320,490 C294,462 266,462 266,420 C266,380 280,342 300,318",
+          d0:"M308,652 C334,590 334,500 332,440 C318,452 282,452 268,440 C268,400 268,360 268,318"},
+  pvR:{c:"--vit",w:6,d:"M300,318 C290,300 262,286 228,272"},
+  pvL:{c:"--vit",w:6,d:"M300,318 C320,302 336,290 348,278"},
+  hvR:{c:"--vit",w:4.5,d:"M210,216 C226,196 242,180 256,170"},
+  hvM:{c:"--vit",w:4.5,d:"M300,190 C284,180 270,174 258,170"},
+  hvL:{c:"--vit",w:4.5,d:"M392,206 C340,184 292,174 260,168"},
+  dv:{c:"--dv",w:7,d:"M348,278 C328,240 296,192 258,172"},
   /* anomaly-only vessels */
-  xPRUV:{c:"--hl",w:8,d:"M282,672 C268,624 118,604 115,522 L115,322 C150,312 168,300 186,292"},
-  xUSS:{c:"--hl",w:8,d:"M485,330 L485,160 C485,110 430,70 372,56"},
-  xDVSS:{c:"--hl",w:7,d:"M366,300 C344,344 276,384 207,398"},
-  xIHPSS:{c:"--hl",w:7,d:"M338,314 C360,280 400,236 418,198"},
-  xEHPSS:{c:"--hl",w:7,d:"M347,556 C306,586 248,584 207,566"},
-  xPDPV:{c:"--hl",w:8,d:"M318,646 C340,614 345,592 345,560 C320,548 280,548 255,560 L255,384 C255,352 278,336 300,330"}, // preduodenal portal vein (2026-12-11)
+  xPRUV:{c:"--hl",w:8,d:"M286,654 C250,630 214,590 206,520 C198,440 200,360 204,300 C212,290 220,280 228,272"},
+  xUSS:{c:"--hl",w:8,d:"M396,300 C430,250 430,140 352,56"},
+  xDVSS:{c:"--hl",w:7,d:"M348,278 C326,300 280,330 247,342"},
+  xIHPSS:{c:"--hl",w:7,d:"M330,296 C360,270 384,236 392,206"},
+  xEHPSS:{c:"--hl",w:7,d:"M336,560 C310,580 270,580 241,566"},
+  xPDPV:{c:"--hl",w:8,d:"M312,604 C330,580 334,540 332,510 C318,500 282,500 268,510 C266,470 268,420 268,370 C268,350 282,330 300,318"}, // preduodenal portal vein
 };
 const flows={
-  fetal:"M318,672 C332,624 482,604 485,522 L485,330 C442,322 402,306 366,300 C330,250 262,202 210,178 L205,112 Q205,72 240,64",
-  fetalLiver:"M366,300 C350,310 330,322 300,330 C262,326 222,302 180,290",
-  post:"M318,646 C352,604 352,548 330,512 C306,476 255,482 255,446 L255,384 C255,352 278,336 300,330 C262,326 222,302 180,290",
-  postHV:"M150,240 C170,212 190,192 205,178 L205,112 Q205,72 240,64",
+  fetal:"M314,654 C350,630 386,590 394,520 C402,440 400,360 396,300 C378,292 362,284 348,278 C328,240 296,192 258,172 L256.5,172 C256.5,134.2 253.6,100.7 252,62",
+  fetalLiver:"M348,278 C336,290 320,302 300,318 C290,300 262,286 228,272",
+  post:"M312,604 C344,566 346,520 320,490 C294,462 266,462 266,420 C266,380 280,342 300,318 C290,300 262,286 228,272",
+  postHV:"M210,216 C226,196 242,180 256,170 L256.5,170 C256.4,133.1 253.6,100 252,62",
 };
 
 /* draw order */
 const els={};
 function mk(tag,attrs){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);layer.appendChild(e);return e}
 function mkV(k){const v=vessels[k];const e=document.createElementNS(NS,"path");e.setAttribute("d",v.d);e.setAttribute("class","v");e.setAttribute("stroke",`var(${v.c})`);e.setAttribute("stroke-width",v.w);layer.appendChild(e);return e}
+els.body=mk(shapes.body.tag,shapes.body.a);
 els.septum=mk(shapes.septum.tag,shapes.septum.a);
 els.liver=mk(shapes.liver.tag,shapes.liver.a);
 const mesh=document.createElementNS(NS,"g");mesh.setAttribute("clip-path","url(#liverClip)");layer.appendChild(mesh);
-for(let y=160;y<380;y+=16){let d="";for(let x=120;x<480;x+=24){const o=(y/16)%2?12:0;d+=`M${x+o},${y} q6,-6 12,0 q6,6 12,0 `}const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke","var(--vit)");p.setAttribute("stroke-width","1");p.setAttribute("opacity",".35");mesh.appendChild(p)}
+for(let y=156;y<318;y+=14){let d="";for(let x=186;x<416;x+=22){const o=(y/14)%2?11:0;d+=`M${x+o},${y} q5.5,-5 11,0 q5.5,5 11,0 `}const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke","var(--vit)");p.setAttribute("stroke-width","1");p.setAttribute("opacity",".35");mesh.appendChild(p)}
 els.mesh=mesh;
-els.dorsalAn=mkV("dorsalAn");
-els.hemiX=mkV("hemiX");
-els.gut=mk("rect",{x:276,y:228,width:48,height:420,rx:22,fill:"var(--gut)",stroke:"var(--gut-edge)","stroke-width":1.5});
+els.kidR=mk(shapes.kidR.tag,shapes.kidR.a);els.kidL=mk(shapes.kidL.tag,shapes.kidL.a);
+const BEHIND=["subAn","hemiX","dorsalAn"]; // dorsal vessels, drawn behind the gut
+for(const k of BEHIND)els[k]=mkV(k);
+els.gut=mk("rect",{x:282,y:318,width:36,height:300,rx:17,fill:"var(--gut)",stroke:"var(--gut-edge)","stroke-width":1.5});
 els.cord=mk(shapes.cord.tag,shapes.cord.a);
 els.heart=mk(shapes.heart.tag,shapes.heart.a);
 els.svBody=mk(shapes.svBody.tag,shapes.svBody.a);
 els.svLeft=mk(shapes.svLeft.tag,shapes.svLeft.a);
-for(const k in vessels){if(k!=="dorsalAn"&&k!=="hemiX")els[k]=mkV(k)}
+for(const k in vessels){if(!BEHIND.includes(k))els[k]=mkV(k)}
+for(const k in els)els[k].setAttribute("data-k",k); // names for tools/geometry_check.mjs
 /* morphing: a vessel with d0 is drawn at a blend of its start and end shapes (same commands, numbers interpolated) */
 const NUM=/-?\d+(?:\.\d+)?/g;
 for(const k in vessels){const v=vessels[k];if(!v.d0)continue;
   v.A=v.d0.match(NUM).map(Number);v.B=v.d.match(NUM).map(Number);v.parts=v.d.split(NUM);
   if(v.A.length!==v.B.length)console.warn("morph shapes differ:",k)}
 function shapeAt(v,m){let s=v.parts[0];for(let i=0;i<v.B.length;i++)s+=(v.A[i]+(v.B[i]-v.A[i])*m).toFixed(1)+v.parts[i+1];return s}
-const fl={};for(const k in flows){fl[k]=mk("path",{d:flows[k],class:"flow"})}
-els.portalSinus=mk("circle",{cx:366,cy:300,r:6,fill:"var(--panel)",stroke:"var(--umb)","stroke-width":2.5});
+const fl={};for(const k in flows){fl[k]=mk("path",{d:flows[k],class:"flow","data-flow":k})}
+els.portalSinus=mk("circle",{cx:348,cy:278,r:6,fill:"var(--panel)",stroke:"var(--umb)","stroke-width":2.5});
 const lblG=document.createElementNS(NS,"g");layer.appendChild(lblG);
 const ALL=Object.keys(els);
 
 /* ---- stages: the resting picture at the end of each ---- */
 const STAGES=[
 {wk:"CS 10–11 · days 22–24",ga:"GA ≈ 5 wk",name:"Three symmetrical pairs",
- st:{septum:"on",heart:"on",svBody:"on",svLeft:"on",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",vitRlo:"on",vitLlo:"on",vitRup:"on",vitLup:"on",umbRlo:"on",umbLlo:"on",umbRup:"on",umbLup:"on"},
+ st:{body:"on",septum:"on",heart:"on",svBody:"on",svLeft:"on",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",vitRlo:"on",vitLlo:"on",vitRin:"on",vitLin:"on",vitRup:"on",vitLup:"on",umbRlo:"on",umbLlo:"on",umbRup:"on",umbLup:"on"},
  flow:[],
  labels:[[300,48,"Primitive atrium"],[300,138,"Sinus venosus",'sm'],[178,82,"R horn",'sm'],[422,82,"L horn",'sm'],[300,186,"Septum transversum (no liver yet)"],[68,600,"Cardinal",'',"start"],[532,600,"Cardinal",'',"end"],[122,470,"R umbilical",'',"start"],[478,470,"L umbilical",'',"end"],[248,300,"R vitelline",'',"end"],[352,300,"L vitelline",'',"start"],[300,410,"gut",'sm'],[300,688,"yolk stalk + connecting stalk",'sm']],
  big:"At first the venous system is a mirror image. Three pairs of veins empty into the two horns of the sinus venosus, the collecting chamber at the venous end of the heart tube.",
@@ -574,7 +593,7 @@ const STAGES=[
  pts:["<b>Vitelline veins</b> drain the yolk sac and the gut tube. They are the first to reach the heart, running up beside the gut.","<b>Umbilical veins</b> bring oxygenated blood from the placenta. They run in the lateral body walls.","<b>Cardinal veins</b> drain the body of the embryo itself.","There is no liver yet, only a bud starting from the gut. The vitelline and umbilical veins pass through the <b>septum transversum</b>, the plate of mesoderm the liver is about to grow into."],
  scan:null,wrong:null},
 {wk:"CS 12–14 · days 26–32",ga:"GA ≈ 6 wk",name:"Liver engulfs the veins",
- st:{liver:"on",mesh:"on",heart:"on",svBody:"on",svLeft:"on",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",vitRlo:"on",vitLlo:"on",vitRup:"on",vitLup:"on",anCran:"new",dorsalAn:"new",anCaud:"new",umbRlo:"on",umbLlo:"on",umbRup:"fade",umbLup:"fade",umbRliv:"new",umbLliv:"new"},
+ st:{body:"on",liver:"on",mesh:"on",heart:"on",svBody:"on",svLeft:"on",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",vitRlo:"on",vitLlo:"on",vitRup:"on",vitLup:"on",anCran:"new",dorsalAn:"new",anCaud:"new",umbRlo:"on",umbLlo:"on",umbRup:"fade",umbLup:"fade",umbRliv:"new",umbLliv:"new"},
  flow:[],
  labels:[[300,48,"Primitive atrium"],[300,262,"Hepatic sinusoids",'hl'],[300,158,"Liver",""],[360,440,"cranial (ventral)",'sm',"start"],[360,500,"dorsal",'sm',"start"],[360,560,"caudal (ventral)",'sm',"start"],[300,604,"Vitelline anastomoses",'hl'],[122,470,"R umbilical",'',"start"],[478,470,"L umbilical",'',"end"],[150,346,"umbilical → sinusoids",'hl',"start"],[492,226,"upper umbilical parts atrophy",'sm',"end"]],
  big:"The liver bud grows into the septum transversum and wraps around the veins running through it: first the vitelline veins, then the umbilical veins. Inside the liver they open into a network of small channels, the hepatic sinusoids.",
@@ -583,27 +602,27 @@ const STAGES=[
  scan:null,
  wrong:"Abnormally wide sinusoidal channels that persist between portal and hepatic veins become an <a data-a='IIIa'>intrahepatic portosystemic shunt</a>."},
 {wk:"CS 14–17 · days 32–41",ga:"GA ≈ 7 wk",name:"Left umbilical vein takes over",
- st:{liver:"on",mesh:"on",heart:"on",svBody:"on",svLeft:"fade",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",rSub:"new",lSub:"new",subAn:"new",vitRlo:"on",vitLlo:"on",vitRup:"new",vitLup:"fade",anCran:"on",dorsalAn:"on",anCaud:"on",umbRlo:"fade",umbLlo:"on",umbRliv:"fade",umbLliv:"on",dv:"new"},
+ st:{body:"on",liver:"on",mesh:"on",heart:"on",svBody:"on",svLeft:"fade",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",rSub:"new",lSub:"new",rungR:"new",rungL:"new",subAn:"new",supR:"new",supL:"new",vitRlo:"on",vitLlo:"on",vitRup:"new",vitLup:"fade",anCran:"on",dorsalAn:"on",anCaud:"on",umbRlo:"fade",umbLlo:"on",umbRliv:"fade",umbLliv:"on",dv:"new"},
  flow:[],
  labels:[[300,48,"Primitive atrium"],[420,138,"L horn shrinking",'sm'],[198,134,"R hepatocardiac channel",'hl',"end"],[402,252,"L vitelline outflow regresses",'sm',"start"],[90,470,"R umbilical regresses",'sm',"start"],[478,470,"L umbilical",'',"end"],[290,214,"Ductus venosus",'hl',"start"],[300,592,"subcardinal veins",'hl'],[68,600,"Cardinal",'',"start"],[532,600,"Cardinal",'',"end"]],
  big:"Venous return swings to the right side of the heart, and the left umbilical vein becomes the dominant inflow. The vessels it does not need fade, and it opens its own shortcut across the liver: the ductus venosus.",
  analogy:"Two checkout lanes open, but the queue keeps choosing one. The other lane is closed for lack of customers, and the busy one gets an express till.",
- pts:["The sinuatrial junction moves to the right. The <b>left sinus horn</b> shrinks; it will become the coronary sinus.","The left vitelline outflow from the liver regresses. The right one enlarges into the <b>right hepatocardiac channel</b>, the future hepatic segment of the IVC.","<b>CS15–16:</b> a new left-to-right channel forms from the left umbilical vein to the right hepatocardiac channel. This is the <b>ductus venosus</b>. It forms because the left umbilical vein carries the most blood (Hikspoors 2017).","<b>CS15–18:</b> the posterior cardinal veins send out sprouts, the <b>subcardinal veins</b>, to drain the growing mesonephric kidneys, and the two join in front of the aorta (Hikspoors 2014).","<b>CS16–17:</b> the <b>right umbilical vein</b> regresses. The left umbilical vein now carries all placental blood."],
+ pts:["The sinuatrial junction moves to the right. The <b>left sinus horn</b> shrinks; it will become the coronary sinus.","The left vitelline outflow from the liver regresses. The right one enlarges into the <b>right hepatocardiac channel</b>, the future hepatic segment of the IVC.","<b>CS15–16:</b> a new left-to-right channel forms from the left umbilical vein to the right hepatocardiac channel. This is the <b>ductus venosus</b>. It forms because the left umbilical vein carries the most blood (Hikspoors 2017).","<b>CS15–18:</b> the posterior cardinal veins send out sprouts, the <b>subcardinal veins</b>, to drain the growing mesonephric kidneys, and the two join in front of the aorta in the <b>intersubcardinal anastomosis</b> (Hikspoors 2014).","A third pair, the <b>supracardinal veins</b>, appears beside the posterior cardinals; textbooks relate them to the sympathetic trunk (embryology.ch).","<b>CS16–17:</b> the <b>right umbilical vein</b> regresses. The left umbilical vein now carries all placental blood."],
  scan:null,
  wrong:"If the right umbilical vein stays and the left one goes, the result is a <a data-a='PRUV'>persistent right umbilical vein</a>. If the umbilical vein never joins the liver, it keeps a direct systemic route: an <a data-a='I'>umbilical–systemic shunt</a>. A ductus venosus that lands too low gives a <a data-a='II'>ductus venosus–systemic shunt</a>."},
 {wk:"CS 17–23 · days 41–58",ga:"GA ≈ 8–10 wk",name:"Portal vein, IVC and SVC",
- st:{liver:"on",mesh:"on",heart:"on",svBody:"fade",gut:"on",cord:"on",vitRlo:"fade",vitLlo:"fade",anCran:"fade",dorsalAn:"fade",anCaud:"fade",umbLlo:"on",umbLliv:"on",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"on",portalSinus:"on",
-     ivcHep:"on",ivcSup:"on",lrv:"on",lSub:"gone",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
+ st:{body:"on",liver:"on",mesh:"on",heart:"on",svBody:"fade",gut:"on",cord:"on",vitRlo:"fade",vitLlo:"fade",anCran:"fade",dorsalAn:"fade",anCaud:"fade",umbLlo:"on",umbLliv:"on",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"on",portalSinus:"on",
+     ivcHep:"on",ivcSup:"on",lrv:"on",rrv:"on",lGon:"on",lSupra:"on",kidR:"on",kidL:"on",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
  flow:[],
  labels:[[300,48,"Right atrium"],[300,-4,"L brachiocephalic vein",'sm'],[104,6,"SVC",'',"end"],[80,300,"azygos",'sm',"end"],[520,300,"hemiazygos",'sm',"start"],[290,214,"Ductus venosus",'',"start"],[382,300,"portal sinus",'',"start"],[198,148,"hepatic IVC",'',"end"],[198,420,"suprarenal IVC",'sm',"end"],[428,524,"L renal vein",'sm',"start"],[198,600,"infrarenal IVC",'sm',"end"],[150,232,"hepatic veins",'sm',"end"],[368,600,"Portal vein",'hl',"start"],[478,470,"L umbilical vein",'',"end"],[548,128,"oblique vein of LA",'sm',"end"]],
  big:"Below the liver, the ladder of vitelline veins is trimmed down to one portal vein. Around it, the cardinal veins are reshaped into the IVC, the azygos system and the SVC. By about day 58, the end of the embryonic period, the venous pattern is final.",
  analogy:"Like pruning a hedge to one main stem: most branches are cut back, one is kept and thickens.",
- pts:["<b>CS17:</b> the right hepatocardiac channel is now the hepatic segment of the IVC, and the right sinus horn is absorbed into the right atrium.","<b>CS16–18:</b> some vitelline segments and anastomoses persist and the rest regress. The survivor is the <b>portal vein</b>, which is why it winds behind the duodenum. By CS18 it is about 100 µm across and receives the superior mesenteric vein (Lhuaire 2015).","At the hilum it divides into right and left portal veins. The left one meets the umbilical vein at the <b>portal sinus</b>, where the ductus venosus begins.","Left, middle and right <b>hepatic veins</b> drain the sinusoids into the hepatic IVC.","<b>The cardinal veins become the systemic veins.</b> The right subcardinal becomes the IVC above and at the kidneys, and the subcardinal cross-link becomes the left renal vein. The right posterior cardinal becomes the infrarenal IVC below and the azygos above; the left posterior cardinal becomes the hemiazygos. In week 8 a cross-channel between the anterior cardinals forms the left brachiocephalic vein, and the right anterior plus common cardinal veins become the SVC.","Most textbooks credit separate supracardinal and sacrocardinal veins for the azygos and the lower IVC. 3D reconstructions of human embryos (Hikspoors 2014) trace both directly to the posterior (caudal) cardinal vein, which is how they are drawn here."],
+ pts:["<b>CS17:</b> the right hepatocardiac channel is now the hepatic segment of the IVC, and the right sinus horn is absorbed into the right atrium.","<b>CS16–18:</b> some vitelline segments and anastomoses persist and the rest regress. The survivor is the <b>portal vein</b>, which is why it winds behind the duodenum. By CS18 it is about 100 µm across and receives the superior mesenteric vein (Lhuaire 2015).","At the hilum it divides into right and left portal veins. The left one meets the umbilical vein at the <b>portal sinus</b>, where the ductus venosus begins.","Left, middle and right <b>hepatic veins</b> drain the sinusoids into the hepatic IVC.","<b>The cardinal veins become the systemic veins.</b> The IVC is assembled from several veins: the right hepatocardiac channel (hepatic segment), the right subcardinal (at and above the kidneys) and the right supracardinal (below the kidneys). The intersubcardinal anastomosis becomes the left renal vein; the left gonadal vein drains into it. Above the kidneys the right supracardinal becomes the azygos and the left the hemiazygos. The posterior cardinals regress, except near the heart and caudally, where a sacral plexus gives the common iliac veins. In week 8 a cross-channel between the anterior cardinals forms the left brachiocephalic vein, and the right anterior plus common cardinal veins become the SVC.","This is the textbook account (embryology.ch), drawn here by the colour of each segment's origin. 3D reconstructions of human embryos (Hikspoors 2014) found no separate supracardinal veins and trace the azygos and the infrarenal IVC directly to the posterior (caudal) cardinal vein."],
  scan:null,
  wrong:"Persistence of a vitelline-to-systemic connection below the liver gives an <a data-a='IIIb'>extrahepatic portosystemic shunt</a> (Abernethy)."},
 {wk:"GA 10 wk → term",ga:"fetal period",name:"Fetal circulation",
- st:{liver:"on",mesh:"on",heart:"on",gut:"on",cord:"on",umbLlo:"on",umbLliv:"on",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"on",portalSinus:"on",
-     ivcHep:"on",ivcSup:"on",lrv:"on",lSub:"gone",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
+ st:{body:"on",liver:"on",mesh:"on",heart:"on",gut:"on",cord:"on",umbLlo:"on",umbLliv:"on",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"on",portalSinus:"on",
+     ivcHep:"on",ivcSup:"on",lrv:"on",rrv:"on",lGon:"on",lSupra:"on",kidR:"on",kidL:"on",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
  flow:["fetal","fetalLiver"],
  labels:[[300,48,"Right atrium"],[290,214,"Ductus venosus",'',"start"],[382,300,"portal sinus",'',"start"],[198,600,"IVC",'',"end"],[104,6,"SVC",'',"end"],[80,300,"azygos",'sm',"end"],[520,300,"hemiazygos",'sm',"start"],[150,232,"hepatic veins",'sm',"end"],[368,600,"Portal vein",'',"start"],[478,470,"Umbilical vein",'',"end"],[184,312,"to liver",'sm',"end"]],
  big:"Placental blood enters the umbilical vein and reaches the portal sinus. Some of it perfuses the liver. The rest passes through the ductus venosus into the IVC near the hepatic venous confluence, and on into the right atrium.",
@@ -612,8 +631,8 @@ const STAGES=[
  scan:"<b>At the scan:</b> the ductus venosus is sampled at its isthmus, just above the portal sinus. If you find it absent or ending in the wrong place, survey all three parts: umbilical–portal–DV complex, the intrahepatic portal veins, and the systemic veins.",
  wrong:"Every shunt type is diagnosed against this picture. See the <a data-a='I'>shunt section</a> below."},
 {wk:"Birth → first weeks",ga:"neonate",name:"Closure",
- st:{liver:"on",mesh:"on",heart:"on",gut:"on",umbLlo:"lig",umbLliv:"lig",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"lig",
-     ivcHep:"on",ivcSup:"on",lrv:"on",lSub:"gone",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
+ st:{body:"on",liver:"on",mesh:"on",heart:"on",gut:"on",umbLlo:"lig",umbLliv:"lig",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"lig",
+     ivcHep:"on",ivcSup:"on",lrv:"on",rrv:"on",lGon:"on",lSupra:"on",kidR:"on",kidL:"on",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
  flow:["post","postHV"],
  labels:[[300,48,"Right atrium"],[290,214,"Ligamentum venosum",'',"start"],[198,600,"IVC",'',"end"],[104,6,"SVC",'',"end"],[80,300,"azygos",'sm',"end"],[520,300,"hemiazygos",'sm',"start"],[368,600,"Portal vein",'',"start"],[478,470,"Ligamentum teres",'',"end"],[150,232,"hepatic veins",'sm',"end"]],
  big:"When the cord is clamped, umbilical flow stops. The umbilical vein and the ductus venosus are no longer needed, and both close into fibrous cords.",
@@ -693,15 +712,15 @@ const WR={
 const F_=k=>"flow:"+k;
 const STEPS=[
  [
-  ["CS10 · day 22","The venous end of the heart tube, the sinus venosus, with its right and left horns",{heart:"on",svBody:"on",svLeft:"on"},22],
-  ["CS10 · day 22","The vitelline veins from the yolk sac form first, ascending alongside the gut",{gut:"on",vitRlo:"on",vitLlo:"on",vitRup:"on",vitLup:"on"},22],
+  ["CS10 · day 22","The venous end of the heart tube, the sinus venosus, with its right and left horns",{body:"on",heart:"on",svBody:"on",svLeft:"on"},22],
+  ["CS10 · day 22","The vitelline veins from the yolk sac form first, ascending alongside the gut",{gut:"on",vitRlo:"on",vitLlo:"on",vitRin:"on",vitLin:"on",vitRup:"on",vitLup:"on"},22],
   ["CS11 · day 24","The umbilical veins from the placenta follow, in the lateral body wall",{cord:"on",umbRlo:"on",umbLlo:"on",umbRup:"on",umbLup:"on"},24],
   ["CS11 · day 24","Cardinal veins drain the body of the embryo into each horn",{cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on"},24],
   ["CS11 · day 24","Vitelline and umbilical veins both cross the septum transversum, where the liver will grow",{septum:"on"},24,"septum"],
  ],
  [
   ["CS12 · day 26","The liver bud expands into the septum transversum",{septum:"off",liver:"on"},26],
-  ["CS13 · day 28","Its dorsolateral lobes engulf the vitelline veins, which open into the sinusoid network",{mesh:"on"},28,"ihpss"],
+  ["CS13 · day 28","Its dorsolateral lobes engulf the vitelline veins, which open into the sinusoid network",{mesh:"on",vitRin:"x",vitLin:"x"},28,"ihpss"],
   ["CS13 · day 28","Below the liver the vitelline veins join across the duodenum: the cranial anastomosis, in front",{anCran:"new"},28],
   ["CS13–14 · day 30","The dorsal anastomosis, behind the duodenum",{dorsalAn:"new"},30],
   ["CS13–14 · day 30","The caudal anastomosis, in front again lower down",{anCaud:"new"},30],
@@ -713,27 +732,28 @@ const STEPS=[
   ["CS15 · day 35","The left vitelline outflow from the liver regresses",{vitLup:"fade"},35],
   ["CS15 · day 35","The right one enlarges into the right hepatocardiac channel",{vitRup:"new"},35],
   ["CS15–16 · day 37","The dominant left umbilical vein forms a direct intrahepatic channel to the right hepatocardiac channel: the ductus venosus",{dv:"new"},37,"dvAgenesis"],
-  ["≈ CS15–17 · day 38","The posterior cardinal veins sprout subcardinal veins to drain the growing mesonephric kidneys",{rSub:"new",lSub:"new"},38],
-  ["≈ CS16–17 · day 39","The two subcardinal veins join in front of the aorta",{subAn:"new"},39],
+  ["≈ CS15–17 · day 38","The posterior cardinal veins sprout subcardinal veins to drain the growing mesonephric kidneys",{rSub:"new",lSub:"new",rungR:"new",rungL:"new"},38],
+  ["≈ CS16–17 · day 39","The two subcardinal veins join in front of the aorta: the intersubcardinal anastomosis",{subAn:"new"},39],
+  ["≈ CS16–17 · day 39","A third pair, the supracardinal veins, appears beside the posterior cardinals",{supR:"new",supL:"new"},39],
   ["CS16–17 · day 40","The right umbilical vein regresses; the left now carries all placental blood",{umbRlo:"fade",umbRliv:"fade"},40,"pruv"],
  ],
  [
-  ["CS17 · day 41","The regressing vessels have involuted",{svLeft:"off",umbRlo:"off",umbRliv:"off",vitLup:"off",rSub:"on",lSub:"on",subAn:"on"},41],
+  ["CS17 · day 41","The regressing vessels have involuted",{svLeft:"off",umbRlo:"off",umbRliv:"off",vitLup:"off",rSub:"on",lSub:"on",rungR:"on",rungL:"on",subAn:"on",supR:"on",supL:"on"},41],
   ["CS17 · day 42","The right hepatocardiac channel straightens into the hepatic IVC; the right sinus horn is absorbed into the right atrium",{vitRup:"x",ivcHep:"new",svBody:"fade"},42,"svAsd"],
-  ["≈ CS17–18 · day 43","The right subcardinal vein joins it and becomes the IVC above and at the kidneys",{rSub:"x",ivcSup:"new"},43,"interruptedIvc"],
+  ["≈ CS17–18 · day 43","The right subcardinal vein joins it and becomes the IVC above and at the kidneys",{rSub:"x",rungR:"x",ivcSup:"new"},43,"interruptedIvc"],
   ["CS16–18 · day 44","Below the liver, most of the vitelline ladder regresses…",{vitRlo:"fade",vitLlo:"fade",anCran:"fade",dorsalAn:"fade",anCaud:"fade"},44,"preduodenal"],
   ["CS18 · day 46","…and the surviving segments reshape into one portal vein, winding behind the duodenum",{portal:"new"},46,"abernethy"],
   ["CS18 · day 46","It divides at the hilum; the left portal vein meets the umbilical vein at the portal sinus",{pvR:"new",pvL:"new",portalSinus:"on"},46],
   ["CS18 · day 46","Left, middle and right hepatic veins drain the sinusoids into the hepatic IVC",{hvR:"on",hvM:"on",hvL:"on"},46,"ihpssHV"],
-  ["≈ CS18 · day 47","The subcardinal cross-link becomes the left renal vein; the left subcardinal shrinks to the left gonadal and suprarenal veins",{subAn:"x",lrv:"new",lSub:"gone"},47,"lrvVariant"],
-  ["≈ CS18–20 · day 48","The lower right posterior cardinal becomes the infrarenal IVC",{ivcInf:"new"},48,"ivcVariants"],
-  ["≈ CS19–20 · day 49","Its upper part becomes the azygos vein",{cardRpost:"x",azy:"new"},49],
-  ["≈ CS19–20 · day 50","The left posterior cardinal becomes the hemiazygos, which crosses behind the aorta to the azygos",{cardLpost:"x",hemi:"new",hemiX:"new"},50],
-  ["≈ CS20 · day 51","The common iliac veins form where the IVC divides",{iliR:"new",iliL:"new"},51],
+  ["≈ CS18 · day 47","The intersubcardinal anastomosis becomes the left renal vein, draining the kidney; the left subcardinal shrinks to the left gonadal and suprarenal veins",{subAn:"x",lrv:"new",rrv:"new",kidR:"on",kidL:"on",lSub:"x",rungL:"x",lGon:"new",lSupra:"new"},47,"lrvVariant"],
+  ["≈ CS18–20 · day 48","The right supracardinal joins the right subcardinal; below the kidneys it becomes the infrarenal IVC",{ivcInf:"new"},48,"ivcVariants"],
+  ["≈ CS19–20 · day 49","Above the kidneys the right supracardinal becomes the azygos vein",{supR:"x",azy:"new"},49],
+  ["≈ CS19–20 · day 50","The left supracardinal becomes the hemiazygos; a cross-link below the liver joins it to the azygos",{supL:"x",hemi:"new",hemiX:"new"},50],
+  ["≈ CS20 · day 51","The posterior cardinal veins regress; their caudal ends form a sacral plexus, which gives the common iliac veins",{cardRpost:"x",cardLpost:"x",iliR:"new",iliL:"new"},51],
   ["Week 8 · day 53","A cross-channel between the anterior cardinals becomes the left brachiocephalic vein, carrying left-sided blood to the right",{brachio:"new"},53,"doubleSvc"],
   ["Week 8 · day 54","The left anterior cardinal below it regresses; its stub becomes the oblique vein of the left atrium, draining into the coronary sinus",{cardLant:"x",cardLcom:"gone"},54,"plsvc"],
   ["Week 8 · day 55","The right anterior and common cardinal veins become the SVC",{cardRant:"x",cardRcom:"x",svc:"new"},55],
-  ["CS23 · day 58","End of the embryonic period: the portal and systemic veins are in their final pattern",{ivcHep:"on",ivcSup:"on",lrv:"on",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",portal:"on",pvR:"on",pvL:"on",dv:"on"},58],
+  ["CS23 · day 58","End of the embryonic period: the portal and systemic veins are in their final pattern",{ivcHep:"on",ivcSup:"on",lrv:"on",rrv:"on",lGon:"on",lSupra:"on",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",portal:"on",pvR:"on",pvL:"on",dv:"on"},58],
  ],
  [
   ["GA 10 wk","Residual embryonic channels involute; the fetal venous pattern is established",{svBody:"off",vitRlo:"off",vitLlo:"off",anCran:"off",dorsalAn:"off",anCaud:"off"},60],
@@ -753,32 +773,32 @@ const BASE=STAGES[4].st;
 const ANOMS=[
 {id:"PRUV",ty:"Umbilical",name:"Persistent right umbilical vein",step:3,
  steps:[["CS16–17","The left umbilical vein regresses instead of the right",{umbLlo:"gone",umbLliv:"gone"},40],["CS16–17","The right umbilical vein persists and joins the right portal vein",{xPRUV:"new"},41]],
- labels:[[300,48,"Right atrium"],[122,470,"Persistent R umbilical vein",'hl',"start"],[122,486,"joins right portal vein",'sm',"start"],[478,470,"L umbilical absent",'sm',"end"],[290,214,"Ductus venosus",'',"start"]],
+ labels:[[300,50,"Right atrium"],[8,680,"Persistent R umbilical vein",'hl',"start",[120,672,206,560]],[8,698,"joins right portal vein",'sm',"start"],[512,334,"L umbilical absent",'sm',"start",[510,332,398,352]],[470,150,"Ductus venosus",'hl',"start",[468,148,318,212]]],
  what:"The right umbilical vein persists instead of the left. Normally the right umbilical vein regresses at CS16–17 and the left persists; here the right persists and the left involutes.",
  pts:["Most often the persistent right vein runs <b>inside the liver</b> and joins the right portal vein. The portal sinus then curves toward the stomach, and the gallbladder lies medial to the umbilical vein instead of to its right.","The intrahepatic form is the common one and is usually an isolated, benign finding when the rest of the scan is normal.","An <b>extrahepatic</b> course that bypasses the liver and drains into the IVC or right atrium behaves like an umbilical–systemic shunt and carries a much poorer outlook.","Not part of the Achiron I–III scheme, which classifies shunts, but the same three-part survey applies."]},
 {id:"I",ty:"Type I",name:"Umbilical–systemic shunt",step:3,
  steps:[["CS14","The umbilical vein never joins the liver: no portal sinus, no ductus venosus",{umbLliv:"off",dv:"off",portalSinus:"off"},32],["CS16–18","The intrahepatic portal veins are absent or hypoplastic",{pvR:"gone",pvL:"gone"},46],["—","The umbilical vein keeps a direct route to the heart",{xUSS:"new"},46]],
- labels:[[300,48,"Right atrium"],[492,200,"UV → right atrium",'hl',"end"],[492,216,"bypasses the liver",'sm',"end"],[300,262,"no DV · IHPVS often absent",'sm']],
+ labels:[[300,50,"Right atrium"],[446,230,"UV → right atrium",'hl',"start"],[446,246,"bypasses the liver",'sm',"start"],[338,236,"no DV",'sm'],[338,251,"IHPVS often absent",'sm']],
  what:"The umbilical vein never makes its connection to the liver sinusoids. Instead it keeps, or finds, a direct route into the systemic veins: the right atrium, the IVC, an iliac vein, or rarely the left atrium.",
  pts:["The left portal vein–ductus venosus complex is missing. In the series, <b>no fetus had a ductus venosus or an intrahepatic portal system</b>.","Diagnosed earliest (mean 16 weeks), with the most associated anomalies (<b>56%</b>) and the lowest live-birth rate (<b>33%</b>).","The entire placental return drains directly to the heart, causing volume overload."]},
 {id:"II",ty:"Type II",name:"Ductus venosus–systemic shunt",step:3,
  steps:[["CS15–16","The ductus venosus does not reach its normal outlet",{dv:"gone"},37],["CS15–16","A short ductus venosus drains low, into the infrahepatic IVC",{xDVSS:"new"},37]],
- labels:[[300,48,"Right atrium"],[300,418,"short DV → infrahepatic IVC",'hl'],[290,214,"normal DV course absent",'sm',"start"]],
+ labels:[[300,50,"Right atrium"],[8,350,"short DV →",'hl',"start",[80,352,282,328]],[8,368,"infrahepatic IVC",'hl',"start"],[470,150,"normal DV course absent",'sm',"start",[468,148,318,212]]],
  what:"The ductus venosus forms but inserts abnormally. The umbilical–portal–DV complex is low-lying, and a short DV drains into the IVC below the hepatic veins, or into a hepatic vein.",
  pts:["The intrahepatic portal system is <b>normal in every case</b>, which is why the outlook is good: 93% of survivors were well.","This is the group that carried the aneuploidy: <b>21%, all trisomy 21</b>. Offer karyotyping.","A DV that drains into a hepatic vein is easily reported as an 'absent ductus venosus'. It is a misplaced one."]},
 {id:"IIIa",ty:"Type IIIa",name:"Intrahepatic portosystemic shunt",step:2,
  steps:[["CS13 onward","A portal branch keeps a wide channel straight into a hepatic vein",{xIHPSS:"new"},46]],
- labels:[[300,48,"Right atrium"],[430,262,"portal branch → hepatic vein",'hl',"start"],[290,214,"Ductus venosus",'',"start"]],
+ labels:[[300,50,"Right atrium"],[470,240,"portal branch →",'hl',"start",[468,244,372,240]],[470,258,"hepatic vein",'hl',"start"],[470,150,"Ductus venosus",'hl',"start",[468,148,318,212]]],
  what:"Within the liver, a portal–hepatic venous channel persists instead of remodelling into sinusoids. Portal blood bypasses the hepatocytes.",
  pts:["Usually end-to-end; occasionally cavernous. The portal system is otherwise intact.","Most growth restriction of any group (<b>58%</b>) and the usual reason for referral, yet <b>100% live birth</b>.","Many close spontaneously, at a mean of about <b>9 months</b>. Transient neonatal hyperammonaemia occurred and resolved."]},
 {id:"IIIb",ty:"Type IIIb",name:"Extrahepatic portosystemic shunt (Abernethy)",step:4,
  steps:[["CS16–18","The intrahepatic portal veins are absent or hypoplastic",{pvR:"gone",pvL:"gone"},46],["CS16–18","A vitelline-to-systemic connection persists: the portal vein drains straight into the IVC",{xEHPSS:"new"},46]],
- labels:[[300,48,"Right atrium"],[198,580,"portal → IVC",'hl',"end"],[300,262,"intrahepatic portal veins absent or hypoplastic",'sm']],
+ labels:[[300,50,"Right atrium"],[8,600,"portal → IVC",'hl',"start",[84,600,290,574]],[470,240,"intrahepatic portal veins",'sm',"start",[468,244,300,300]],[470,254,"absent or hypoplastic",'sm',"start"]],
  what:"Below the liver, a vitelline-derived vein retains a connection to a systemic vein that should have regressed. Mesenteric venous return drains into the IVC, an iliac or a renal vein, bypassing the liver.",
  pts:["No intrahepatic portal flow is <b>Abernethy type I</b>; some intrahepatic flow is <b>type II</b>. The more proximal the shunt, the more hypoplastic the intrahepatic portal system.","Half had no intrahepatic portal system. Survivors had hyperammonaemia and required surgery.","After closure, even a very hypoplastic intrahepatic portal system can develop."]},
 {id:"PDPV",ty:"Portal",name:"Preduodenal portal vein",step:4,
  steps:[["CS16–18","The dorsal anastomosis, behind the duodenum, regresses instead of persisting",{portal:"gone"},44],["CS16–18","The caudal ventral anastomosis persists: the portal vein crosses in front of the duodenum",{xPDPV:"new"},46]],
- labels:[[300,48,"Right atrium"],[368,662,"Preduodenal portal vein",'hl',"start"],[368,678,"in front of the duodenum",'sm',"start"],[270,450,"dorsal route absent",'sm',"start"]], /* spots found by measuring: they touch no line and no other label */
+ labels:[[300,50,"Right atrium"],[452,678,"Preduodenal portal vein",'hl',"start",[450,674,300,505]],[452,696,"in front of the duodenum",'sm',"start"],[8,470,"dorsal route absent",'sm',"start",[100,470,290,466]]], /* spots re-measured 2026-12-13 for the new layout */
  what:"Below the liver, the caudal ventral anastomosis of the vitelline veins persists instead of the dorsal one. The portal vein therefore runs anterior to the duodenum instead of winding behind it.",
  pts:["The vein itself rarely causes duodenal obstruction, but it is associated with other malformations: <b>malrotation in about 80%</b> of reported cases, situs anomalies and polysplenia, duodenal atresia or stenosis and biliary atresia.","Neonates may present with bilious vomiting from these.","An unrecognised preduodenal portal vein can be <b>divided at surgery</b>, with catastrophic haemorrhage.","Not part of the Achiron I–III scheme, which classifies shunts."]},
 ];
@@ -923,51 +943,70 @@ function tweenStep(ch,dur,tok,toDay){
 const vis=k=>{const s=STATE[k];return !!s&&s!=="off"};
 const is=(k,...v)=>v.includes(STATE[k]||"off");
 const LABELS=[
-  [[300,48,"Primitive atrium"],()=>vis("heart")&&is("svBody","on")],
-  [[300,48,"Right atrium"],()=>vis("heart")&&!is("svBody","on")],
-  [[300,138,"Sinus venosus",'sm'],()=>is("svBody","on")],
-  [[178,82,"R horn",'sm'],()=>is("svBody","on")],
-  [[422,82,"L horn",'sm'],()=>is("svLeft","on")],
-  [[420,138,"L horn shrinking",'sm'],()=>is("svLeft","fade")],
-  [[300,186,"Septum transversum (no liver yet)"],()=>vis("septum")],
+  [[300,50,"Primitive atrium"],()=>vis("heart")&&is("svBody","on")],
+  [[300,50,"Right atrium"],()=>vis("heart")&&!is("svBody","on")],
+  [[300,92,"Sinus venosus",'sm'],()=>is("svBody","on")],
+  [[232,90,"R horn",'sm'],()=>is("svBody","on")],
+  [[368,90,"L horn",'sm'],()=>is("svLeft","on")],
+  [[470,70,"L horn shrinking",'sm',"start",[468,70,362,102]],()=>is("svLeft","fade")],
+  [[470,226,"Septum transversum",'sm',"start",[468,224,396,232]],()=>vis("septum")],
   [[300,410,"gut",'sm'],()=>vis("septum")],
-  [[300,688,"yolk stalk + connecting stalk",'sm'],()=>vis("septum")],
-  [[68,600,"Cardinal",'',"start"],()=>vis("cardRpost")],
-  [[532,600,"Cardinal",'',"end"],()=>vis("cardLpost")],
-  [[122,470,"R umbilical",'',"start"],()=>is("umbRlo","on")],
-  [[90,470,"R umbilical regresses",'sm',"start"],()=>is("umbRlo","fade")],
-  [[478,470,"L umbilical",'',"end"],()=>is("umbLlo","on")&&vis("umbRlo")],
-  [[478,470,"Umbilical vein",'',"end"],()=>is("umbLlo","on")&&!vis("umbRlo")],
-  [[478,470,"Ligamentum teres",'',"end"],()=>is("umbLlo","lig")],
-  [[492,226,"upper umbilical parts atrophy",'sm',"end"],()=>is("umbLup","fade")],
-  [[150,346,"umbilical → sinusoids",'hl',"start"],()=>is("umbRliv","new")],
-  [[248,300,"R vitelline",'',"end"],()=>is("vitRlo","on")],
-  [[352,300,"L vitelline",'',"start"],()=>is("vitLlo","on")],
-  [[300,158,"Liver"],()=>vis("liver")&&!vis("dv")],
-  [[300,262,"Hepatic sinusoids",'hl'],()=>vis("mesh")&&!vis("dv")],
-  [[360,440,"cranial (ventral)",'sm',"start"],()=>is("anCran","new","on")],
-  [[360,500,"dorsal",'sm',"start"],()=>is("dorsalAn","new","on")],
-  [[360,560,"caudal (ventral)",'sm',"start"],()=>is("anCaud","new","on")],
-  [[300,604,"Vitelline anastomoses",'hl'],()=>is("anCran","new")||is("dorsalAn","new")||is("anCaud","new")],
-  [[198,134,"R hepatocardiac channel",'hl',"end"],()=>is("vitRup","new")],
-  [[402,252,"L vitelline outflow regresses",'sm',"start"],()=>is("vitLup","fade")],
-  [[290,214,"Ductus venosus",'',"start"],()=>is("dv","on","new")],
-  [[290,214,"Ligamentum venosum",'',"start"],()=>is("dv","lig")],
-  [[300,592,"subcardinal veins",'hl'],()=>vis("rSub")],
-  [[300,-4,"L brachiocephalic vein",'sm'],()=>vis("brachio")],
-  [[104,6,"SVC",'',"end"],()=>vis("svc")],
-  [[80,300,"azygos",'sm',"end"],()=>vis("azy")],
-  [[520,300,"hemiazygos",'sm',"start"],()=>vis("hemi")],
-  [[548,128,"oblique vein of LA",'sm',"end"],()=>is("cardLcom","gone")],
-  [[198,148,"hepatic IVC",'',"end"],()=>vis("ivcHep")],
-  [[198,420,"suprarenal IVC",'sm',"end"],()=>vis("ivcSup")],
-  [[428,524,"L renal vein",'sm',"start"],()=>vis("lrv")],
-  [[198,600,"infrarenal IVC",'sm',"end"],()=>vis("ivcInf")],
-  [[150,232,"hepatic veins",'sm',"end"],()=>vis("hvR")],
-  [[382,300,"portal sinus",'',"start"],()=>vis("portalSinus")],
-  [[368,600,"Portal vein",'',"start"],()=>vis("portal")&&!vis("xPDPV")],
-  [[368,616,"winds behind duodenum",'sm',"start"],()=>is("portal","new")],
-  [[184,312,"to liver",'sm',"end"],()=>vis("flow:fetalLiver")],
+  [[300,694,"yolk stalk + connecting stalk",'sm'],()=>vis("septum")],
+  [[186,20,"superior cardinal",'sm',"start"],()=>is("cardRant","on")&&!vis("brachio")],
+  [[8,170,"common",'sm',"start",[44,174,166,150]],()=>is("cardRcom","on")],
+  [[8,185,"cardinal",'sm',"start"],()=>is("cardRcom","on")],
+  [[8,300,"inferior",'sm',"start",[44,304,124,306]],()=>is("cardRpost","on","new")],
+  [[8,315,"cardinal",'sm',"start"],()=>is("cardRpost","on","new")],
+  [[196,470,"R umbilical",'sm',"end"],()=>is("umbRlo","on")&&!vis("rSub")],
+  [[8,566,"R umbilical",'sm',"start",[60,570,212,570]],()=>is("umbRlo","fade")],
+  [[8,581,"regresses",'sm',"start"],()=>is("umbRlo","fade")],
+  [[404,470,"L umbilical",'sm',"start"],()=>is("umbLlo","on")&&vis("umbRlo")&&!vis("lSub")],
+  [[520,440,"L umbilical",'sm',"start",[518,438,400,430]],()=>is("umbLlo","on")&&vis("umbRlo")&&vis("lSub")],
+  [[520,334,"Umbilical vein",'sm',"start",[518,332,398,352]],()=>is("umbLlo","on")&&!vis("umbRlo")],
+  [[512,334,"Ligamentum teres",'sm',"start",[510,332,398,352]],()=>is("umbLlo","lig")],
+  [[466,200,"upper umbilical",'sm',"start"],()=>is("umbLup","fade")],
+  [[466,220,"parts atrophy",'sm',"start"],()=>is("umbLup","fade")],
+  [[490,296,"umbilical →",'hl',"start",[488,296,372,288]],()=>is("umbRliv","new")],
+  [[490,314,"sinusoids",'hl',"start"],()=>is("umbRliv","new")],
+  [[237,338,"R vitelline",'sm'],()=>is("vitRlo","on")&&!vis("ivcHep")],
+  [[363,338,"L vitelline",'sm'],()=>is("vitLlo","on")],
+  [[300,216,"Liver"],()=>vis("liver")&&!vis("dv")],
+  [[300,262,"Hepatic sinusoids",'hl'],()=>vis("mesh")&&!vis("dv")&&!vis("ivcHep")],
+  [[340,362,"cranial",'sm',"start"],()=>is("anCran","new","on")],
+  [[340,382,"(ventral)",'sm',"start"],()=>is("anCran","new","on")],
+  [[340,446,"dorsal",'sm',"start"],()=>is("dorsalAn","new","on")],
+  [[340,512,"caudal",'sm',"start"],()=>is("anCaud","new","on")],
+  [[340,532,"(ventral)",'sm',"start"],()=>is("anCaud","new","on")],
+  [[300,700,"Vitelline anastomoses",'hl',"middle",[300,688,300,506]],()=>is("anCran","new")||is("dorsalAn","new")||is("anCaud","new")],
+  [[8,110,"R hepatocardiac channel",'sm',"start",[126,108,262,150]],()=>is("vitRup","new")],
+  [[470,110,"L vitelline outflow regresses",'sm',"start",[468,108,338,150]],()=>is("vitLup","fade")],
+  [[470,150,"Ductus venosus",'hl',"start",[468,148,318,212]],()=>is("dv","on","new")],
+  [[470,150,"Ligamentum venosum",'',"start",[468,148,318,212]],()=>is("dv","lig")],
+  [[8,236,"supracardinal",'sm',"start",[64,240,146,262]],()=>vis("supR")],
+  [[8,251,"vein",'sm',"start"],()=>vis("supR")],
+  [[8,388,"subcardinal",'sm',"start",[60,392,182,404]],()=>vis("rSub")],
+  [[8,403,"vein",'sm',"start"],()=>vis("rSub")],
+  [[300,700,"intersubcardinal anastomosis",'sm',"middle",[300,688,300,486]],()=>vis("subAn")],
+  [[300,2,"L brachiocephalic vein",'sm'],()=>vis("brachio")],
+  [[166,22,"SVC",'',"end"],()=>vis("svc")],
+  [[154,330,"azygos",'sm',"start"],()=>vis("azy")],
+  [[520,520,"hemiazygos",'sm',"start",[518,518,455,500]],()=>vis("hemi")],
+  [[470,128,"oblique vein of LA",'sm',"start"],()=>is("cardLcom","gone")],
+  [[236,240,"hepatic IVC",'sm',"end"],()=>vis("ivcHep")&&vis("ivcSup")&&!vis("flow:fetal")&&!vis("flow:post")&&!is("dv","lig")],
+  [[234,410,"suprarenal IVC",'sm',"end"],()=>vis("ivcSup")&&!vis("xPRUV")&&!vis("flow:fetal")&&!vis("flow:post")&&!is("dv","lig")],
+  [[232,592,"infrarenal",'sm',"end"],()=>vis("ivcInf")&&!vis("xPRUV")&&!vis("flow:fetal")&&!vis("flow:post")&&!is("dv","lig")],
+  [[232,607,"IVC",'sm',"end"],()=>vis("ivcInf")&&!vis("xPRUV")&&!vis("flow:fetal")&&!vis("flow:post")&&!is("dv","lig")],
+  [[230,600,"IVC",'',"end"],()=>vis("ivcInf")&&(vis("flow:fetal")||vis("flow:post")||is("dv","lig"))],
+  [[520,470,"L renal vein",'sm',"start",[518,468,400,474]],()=>vis("lrv")],
+  [[176,512,"R kidney",'sm'],()=>vis("kidR")],
+  [[424,512,"L kidney",'sm'],()=>vis("kidL")],
+  [[520,600,"L gonadal",'sm',"start",[518,598,404,588]],()=>vis("lGon")],
+  [[520,398,"L suprarenal",'sm',"start",[518,396,406,412]],()=>vis("lSupra")],
+  [[8,206,"hepatic veins",'sm',"start",[70,206,214,212]],()=>vis("hvR")],
+  [[354,264,"portal sinus",'sm',"start"],()=>vis("portalSinus")&&!vis("xIHPSS")],
+  [[452,684,"Portal vein",'hl',"start",[450,680,340,560]],()=>vis("portal")&&!vis("xPDPV")],
+  [[452,702,"winds behind duodenum",'sm',"start"],()=>is("portal","new")],
+  [[226,300,"to liver",'sm',"end"],()=>vis("flow:fetalLiver")],
 ];
 /* each shunt's own labels show while its abnormal vessel is drawn */
 const XKEY={PRUV:"xPRUV",I:"xUSS",II:"xDVSS",IIIa:"xIHPSS",IIIb:"xEHPSS",PDPV:"xPDPV"};
@@ -975,10 +1014,15 @@ const lkey=l=>l[0]+","+l[1]+","+l[2];
 const known=new Set(LABELS.map(([l])=>lkey(l)));
 ANOMS.forEach(a=>a.labels.filter(l=>!known.has(lkey(l))&&l[2]!=="Right atrium").forEach(l=>LABELS.push([l,()=>vis(XKEY[a.id])])));
 LABELS.forEach(item=>{
-  const [x,y,t,cls,anc]=item[0],e=document.createElementNS(NS,"text");
+  const [x,y,t,cls,anc,lead]=item[0],e=document.createElementNS(NS,"text");
   e.setAttribute("x",x);e.setAttribute("y",y);e.setAttribute("text-anchor",anc||"middle");
-  e.setAttribute("class","lbl "+(cls||""));e.textContent=t;e.style.opacity="0";
-  lblG.appendChild(e);item.el=e;
+  e.setAttribute("class","lbl "+(cls||""));e.textContent=t;
+  let el=e;
+  if(lead){el=document.createElementNS(NS,"g");el.setAttribute("class","lbl");const [fx,fy,tx,ty]=lead; // pointer line to the vessel, as in the reference figures
+    const ln=document.createElementNS(NS,"path");ln.setAttribute("d",`M${fx},${fy} L${tx},${ty}`);ln.setAttribute("class","lead");
+    const dt=document.createElementNS(NS,"circle");dt.setAttribute("cx",tx);dt.setAttribute("cy",ty);dt.setAttribute("r","2.2");dt.setAttribute("class","leadDot");
+    el.append(ln,dt,e)}
+  el.style.opacity="0";lblG.appendChild(el);item.el=el;
 });
 function syncLabels(){for(const it of LABELS)it.el.style.opacity=it[1]()?"1":"0"}
 
