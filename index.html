@@ -4,17 +4,17 @@
 /* Layout: anatomical plate. Stage rail on top, one fixed diagram that remodels in place, stage notes beside it; anomalies reuse the same diagram. */
 :root{
   --bg:#f4f6f8; --panel:#ffffff; --ink:#18212e; --muted:#5b6676; --rule:#d9dee5;
-  --umb:#c42f4b; --vit:#6d48c0; --card:#2f7fd0; --sub:#3f9a5a; --sup:#e8834e; --kid:#e9e2f3; --kid-edge:#b7a6d6; --dv:#d47a00; --liver:#ecd9c6; --liver-edge:#c9a98b;
+  --umb:#c42f4b; --vit:#6d48c0; --card:#2f7fd0; --sub:#3f9a5a; --sin:#e0646b; --sup:#e8834e; --kid:#e9e2f3; --kid-edge:#b7a6d6; --dv:#d47a00; --liver:#ecd9c6; --liver-edge:#c9a98b;
   --gut:#e7ebef; --gut-edge:#b9c1cb; --heart:#f2d4d9; --heart-edge:#c98d98; --hl:#00a37a; --flow:#ffffff;
   --display:"Spectral",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#11151c; --panel:#191f29; --ink:#e7ebf1; --muted:#9aa5b5; --rule:#2c3442;
-  --umb:#ff6b83; --vit:#a98bff; --card:#5aa6f0; --sub:#5cc47a; --sup:#ff9d66; --kid:#352d4a; --kid-edge:#7a68a8; --dv:#ffad3b; --liver:#4a3a2e; --liver-edge:#7c6350;
+  --umb:#ff6b83; --vit:#a98bff; --card:#5aa6f0; --sub:#5cc47a; --sin:#f08890; --sup:#ff9d66; --kid:#352d4a; --kid-edge:#7a68a8; --dv:#ffad3b; --liver:#4a3a2e; --liver-edge:#7c6350;
   --gut:#262d38; --gut-edge:#465163; --heart:#4a2a31; --heart-edge:#8b4d5a; --hl:#2fd6a4; --flow:#ffffff; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#11151c; --panel:#191f29; --ink:#e7ebf1; --muted:#9aa5b5; --rule:#2c3442;
-  --umb:#ff6b83; --vit:#a98bff; --card:#5aa6f0; --sub:#5cc47a; --sup:#ff9d66; --kid:#352d4a; --kid-edge:#7a68a8; --dv:#ffad3b; --liver:#4a3a2e; --liver-edge:#7c6350;
+  --umb:#ff6b83; --vit:#a98bff; --card:#5aa6f0; --sub:#5cc47a; --sin:#f08890; --sup:#ff9d66; --kid:#352d4a; --kid-edge:#7a68a8; --dv:#ffad3b; --liver:#4a3a2e; --liver-edge:#7c6350;
   --gut:#262d38; --gut-edge:#465163; --heart:#4a2a31; --heart-edge:#8b4d5a; --hl:#2fd6a4; --flow:#ffffff; color-scheme:dark}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
 /* the diagram is pinned to the screen on the left; the whole right column scrolls with the page */
@@ -358,7 +358,7 @@ body.capin #fly{display:block}
       <svg id="dia" viewBox="0 -14 600 724" role="img" aria-labelledby="diaTitle">
         <title id="diaTitle">Schematic of the developing fetal venous system, ventral view</title>
         <defs>
-          <clipPath id="liverClip"><ellipse cx="300" cy="232" rx="110" ry="82"/></clipPath>
+          <clipPath id="liverClip"><path d="M190,170 C190,151 216,144 300,144 C384,144 410,151 410,170 C418,222 420,268 411,304 C405,322 372,330 300,330 C228,330 195,322 189,304 C180,268 182,222 190,170 Z"/></clipPath>
         </defs>
         <g id="layer"></g>
       </svg>
@@ -368,6 +368,7 @@ body.capin #fly{display:block}
           <span class="orient">Ventral view · embryo's right on your left</span>
           <span><i style="border-color:var(--umb)"></i>umbilical origin</span>
           <span><i style="border-color:var(--vit)"></i>vitelline origin</span>
+          <span><i style="border-color:var(--sin)"></i>hepatic sinusoids</span>
           <span><i style="border-color:var(--card)"></i>cardinal origin</span>
           <span><i style="border-color:var(--sub)"></i>subcardinal origin</span>
           <span><i style="border-color:var(--sup)"></i>supracardinal origin</span>
@@ -476,7 +477,7 @@ const layer=document.getElementById("layer");
 const shapes={
   body:{tag:"path",a:{d:"M122,-10 C120,70 104,140 92,220 C80,320 86,470 104,560 C122,630 196,662 248,684 C270,694 288,706 300,706 C312,706 330,694 352,684 C404,662 478,630 496,560 C514,470 520,320 508,220 C496,140 480,70 478,-10",fill:"none",stroke:"var(--muted)","stroke-width":1.2,"stroke-dasharray":"2 4",opacity:.7}},
   septum:{tag:"ellipse",a:{cx:300,cy:220,rx:100,ry:52,fill:"var(--liver)",stroke:"var(--liver-edge)","stroke-width":1.5}},
-  liver:{tag:"ellipse",a:{cx:300,cy:232,rx:112,ry:84,fill:"var(--liver)",stroke:"var(--liver-edge)","stroke-width":1.5}},
+  liver:{tag:"path",a:{d:"M190,170 C190,151 216,144 300,144 C384,144 410,151 410,170 C418,222 420,268 411,304 C405,322 372,330 300,330 C228,330 195,322 189,304 C180,268 182,222 190,170 Z",fill:"var(--liver)",stroke:"var(--liver-edge)","stroke-width":1.5}},
   heart:{tag:"rect",a:{x:248,y:20,width:104,height:50,rx:22,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
   svBody:{tag:"rect",a:{x:222,y:98,width:100,height:32,rx:16,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
   svLeft:{tag:"rect",a:{x:300,y:98,width:78,height:32,rx:16,fill:"var(--heart)",stroke:"var(--heart-edge)","stroke-width":1.5}},
@@ -558,9 +559,12 @@ function mkV(k){const v=vessels[k];const e=document.createElementNS(NS,"path");e
 els.body=mk(shapes.body.tag,shapes.body.a);
 els.septum=mk(shapes.septum.tag,shapes.septum.a);
 els.liver=mk(shapes.liver.tag,shapes.liver.a);
-const mesh=document.createElementNS(NS,"g");mesh.setAttribute("clip-path","url(#liverClip)");layer.appendChild(mesh);
-for(let y=156;y<318;y+=14){let d="";for(let x=186;x<416;x+=22){const o=(y/14)%2?11:0;d+=`M${x+o},${y} q5.5,-5 11,0 q5.5,5 11,0 `}const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("fill","none");p.setAttribute("stroke","var(--vit)");p.setAttribute("stroke-width","1");p.setAttribute("opacity",".35");mesh.appendChild(p)}
-els.mesh=mesh;
+/* hepatic sinusoids: a generated network of channels (tools/sinusoids_2026-12-13.py), the holes are the liver cords.
+   mesh = channels around the vitelline veins (CS13, day 28); mesh2 = the rest of the liver (CS14, day 32) */
+const SIN_A="M203.3,262.3 Q208.6,266.4 215.3,266.1 M203.3,262.3 Q203.8,272.1 205.4,281.9 M201.9,295.1 Q209.5,293.5 216.4,296.8 M201.9,295.1 Q207.5,300.7 209.1,308.5 M206.3,248.3 Q216.9,249.5 227.2,246.6 M206.3,248.3 Q208.7,258.3 215.3,266.1 M206.3,248.3 Q206.9,255.8 203.3,262.3 M215.3,266.1 Q224.8,264.7 233.6,260.7 M215.3,266.1 Q212.1,275.1 205.4,281.9 M215.3,266.1 Q217.2,273.6 223.0,278.7 M205.4,281.9 Q213.9,278.4 223.0,278.7 M205.4,281.9 Q212.5,288.2 216.4,296.8 M216.4,296.8 Q225.5,294.1 234.9,294.6 M216.4,296.8 Q213.0,302.8 209.1,308.5 M216.4,296.8 Q220.6,306.1 226.7,314.3 M209.1,308.5 Q217.7,312.1 226.7,314.3 M228.9,164.9 Q233.7,176.8 242.4,186.1 M224.6,182.7 Q233.7,183.4 242.4,186.1 M232.2,228.5 Q230.3,237.7 227.2,246.6 M232.2,228.5 Q235.6,240.5 243.1,250.4 M227.2,246.6 Q235.0,248.9 243.1,250.4 M227.2,246.6 Q231.8,253.0 233.6,260.7 M227.2,246.6 Q219.5,255.3 215.3,266.1 M233.6,260.7 Q239.5,259.4 245.4,260.6 M233.6,260.7 Q227.2,269.1 223.0,278.7 M233.6,260.7 Q238.5,270.8 240.6,281.8 M223.0,278.7 Q231.4,282.2 240.6,281.8 M223.0,278.7 Q229.2,286.4 234.9,294.6 M234.9,294.6 Q232.0,304.9 226.7,314.3 M234.9,294.6 Q237.7,304.2 238.0,314.2 M226.7,314.3 Q232.4,314.7 238.0,314.2 M249.3,166.5 Q256.1,165.4 262.7,167.6 M249.3,166.5 Q247.9,177.0 242.4,186.1 M249.3,166.5 Q252.3,175.4 255.8,184.1 M242.4,186.1 Q249.2,185.7 255.8,184.1 M242.4,186.1 Q242.7,194.5 247.0,201.7 M242.4,186.1 Q238.1,193.9 230.4,198.4 M247.0,201.7 Q257.0,198.9 267.2,196.6 M247.0,201.7 Q251.5,206.4 254.9,211.9 M248.3,227.7 Q256.1,231.4 264.2,234.3 M248.3,227.7 Q247.9,239.6 243.1,250.4 M243.1,250.4 Q251.4,249.2 259.2,246.1 M243.1,250.4 Q246.6,255.0 245.4,260.6 M243.1,250.4 Q238.4,255.6 233.6,260.7 M245.4,260.6 Q256.3,262.0 266.8,265.1 M245.4,260.6 Q245.1,271.7 240.6,281.8 M245.4,260.6 Q249.3,271.7 255.4,281.9 M240.6,281.8 Q248.0,283.1 255.4,281.9 M240.6,281.8 Q243.4,289.2 248.8,295.0 M240.6,281.8 Q238.4,288.5 234.9,294.6 M248.8,295.0 Q256.3,297.7 264.1,296.3 M248.8,295.0 Q243.8,304.8 238.0,314.2 M248.8,295.0 Q250.4,303.7 255.3,310.9 M238.0,314.2 Q246.8,313.2 255.3,310.9 M262.7,167.6 Q271.2,167.0 279.7,165.6 M262.7,167.6 Q261.2,176.7 255.8,184.1 M262.7,167.6 Q263.5,176.9 268.9,184.4 M255.8,184.1 Q262.3,185.4 268.9,184.4 M255.8,184.1 Q260.6,191.1 267.2,196.6 M255.8,184.1 Q251.7,193.1 247.0,201.7 M267.2,196.6 Q272.6,194.8 277.7,197.1 M267.2,196.6 Q262.9,205.7 254.9,211.9 M267.2,196.6 Q267.9,204.5 268.5,212.6 M264.2,234.3 Q260.9,239.9 259.2,246.1 M264.2,234.3 Q268.6,238.9 270.0,245.1 M259.2,246.1 Q264.7,246.4 270.0,245.1 M259.2,246.1 Q261.2,256.3 266.8,265.1 M259.2,246.1 Q251.7,252.7 245.4,260.6 M266.8,265.1 Q272.2,264.9 277.5,265.3 M266.8,265.1 Q259.4,272.4 255.4,281.9 M266.8,265.1 Q270.0,272.0 272.0,279.2 M255.4,281.9 Q263.6,279.7 272.0,279.2 M255.4,281.9 Q259.8,289.1 264.1,296.3 M255.4,281.9 Q250.6,287.7 248.8,295.0 M264.1,296.3 Q272.0,298.0 279.7,295.2 M264.1,296.3 Q261.1,304.5 255.3,310.9 M264.1,296.3 Q270.7,304.2 275.4,313.3 M255.3,310.9 Q265.4,311.7 275.4,313.3 M279.7,165.6 Q288.9,167.0 298.1,168.4 M279.7,165.6 Q272.8,174.2 268.9,184.4 M279.7,165.6 Q284.6,175.9 289.0,186.5 M268.9,184.4 Q270.3,190.8 267.2,196.6 M277.7,197.1 Q285.9,198.4 294.1,198.9 M277.7,197.1 Q271.9,204.1 268.5,212.6 M282.5,232.4 Q288.0,229.0 294.3,230.1 M282.5,232.4 Q276.5,238.9 270.0,245.1 M282.5,232.4 Q283.5,238.9 285.9,244.9 M270.0,245.1 Q278.0,247.3 285.9,244.9 M270.0,245.1 Q275.2,254.7 277.5,265.3 M270.0,245.1 Q270.0,255.4 266.8,265.1 M277.5,265.3 Q273.8,271.9 272.0,279.2 M277.5,265.3 Q283.6,269.6 288.2,275.6 M272.0,279.2 Q280.3,278.4 288.2,275.6 M272.0,279.2 Q275.3,287.5 279.7,295.2 M272.0,279.2 Q268.5,288.0 264.1,296.3 M279.7,295.2 Q287.4,298.7 295.8,298.1 M279.7,295.2 Q281.6,303.3 285.6,310.5 M287.5,153.3 Q292.3,161.2 298.1,168.4 M287.5,153.3 Q284.1,159.8 279.7,165.6 M298.1,168.4 Q304.3,169.8 310.2,167.5 M298.1,168.4 Q291.6,176.4 289.0,186.5 M289.0,186.5 Q290.9,192.9 294.1,198.9 M289.0,186.5 Q284.4,192.8 277.7,197.1 M294.3,230.1 Q302.0,231.4 309.7,232.9 M294.3,230.1 Q301.5,238.9 304.9,249.8 M285.9,244.9 Q295.8,245.8 304.9,249.8 M285.9,244.9 Q291.4,255.3 299.4,264.1 M285.9,244.9 Q283.3,255.8 277.5,265.3 M299.4,264.1 Q305.2,264.8 311.0,263.3 M299.4,264.1 Q293.1,269.2 288.2,275.6 M299.4,264.1 Q301.5,270.4 303.6,276.8 M288.2,275.6 Q296.0,274.1 303.6,276.8 M288.2,275.6 Q291.9,286.9 295.8,298.1 M288.2,275.6 Q282.9,285.0 279.7,295.2 M295.8,298.1 Q304.6,298.0 313.4,297.6 M295.8,298.1 Q290.5,304.1 285.6,310.5 M295.8,298.1 Q300.5,303.6 304.1,309.9 M285.6,310.5 Q294.9,312.2 304.1,309.9 M310.2,167.5 Q319.0,170.3 328.2,169.6 M310.2,167.5 Q308.1,174.5 306.3,181.5 M310.2,167.5 Q316.0,175.1 319.2,184.2 M306.3,181.5 Q312.7,182.9 319.2,184.2 M306.3,181.5 Q311.6,188.5 312.6,197.3 M312.6,197.3 Q318.4,199.4 324.5,198.4 M309.7,232.9 Q305.8,240.9 304.9,249.8 M309.7,232.9 Q316.1,239.8 322.4,246.9 M304.9,249.8 Q313.4,246.8 322.4,246.9 M304.9,249.8 Q306.0,257.4 311.0,263.3 M311.0,263.3 Q317.6,259.2 325.4,259.6 M311.0,263.3 Q308.5,270.7 303.6,276.8 M311.0,263.3 Q314.6,272.0 316.5,281.1 M303.6,276.8 Q309.9,279.5 316.5,281.1 M303.6,276.8 Q301.5,288.1 295.8,298.1 M313.4,297.6 Q321.9,294.3 331.1,293.3 M313.4,297.6 Q308.6,303.7 304.1,309.9 M313.4,297.6 Q316.2,303.5 317.9,309.7 M304.1,309.9 Q311.0,309.9 317.9,309.7 M320.9,154.1 Q325.9,161.3 328.2,169.6 M320.9,154.1 Q315.0,160.4 310.2,167.5 M328.2,169.6 Q337.3,169.3 345.6,165.5 M328.2,169.6 Q322.2,176.0 319.2,184.2 M328.2,169.6 Q329.3,176.6 332.7,182.7 M319.2,184.2 Q326.1,185.5 332.7,182.7 M319.2,184.2 Q322.7,191.0 324.5,198.4 M319.2,184.2 Q317.2,191.4 312.6,197.3 M324.5,198.4 Q333.7,200.9 343.1,199.5 M324.5,198.4 Q323.9,205.8 320.8,212.5 M324.5,198.4 Q330.4,205.5 334.3,213.9 M328.2,233.0 Q335.8,231.9 342.8,229.1 M328.2,233.0 Q331.8,241.5 337.1,249.1 M322.4,246.9 Q329.4,250.3 337.1,249.1 M322.4,246.9 Q315.6,254.4 311.0,263.3 M325.4,259.6 Q336.2,262.7 347.3,264.0 M325.4,259.6 Q323.0,271.2 316.5,281.1 M316.5,281.1 Q323.8,287.3 331.1,293.3 M316.5,281.1 Q316.7,289.7 313.4,297.6 M331.1,293.3 Q338.3,294.3 344.4,298.1 M331.1,293.3 Q322.6,300.0 317.9,309.7 M331.1,293.3 Q336.2,299.6 337.6,307.6 M345.6,165.5 Q354.5,164.7 363.4,164.3 M345.6,165.5 Q339.8,174.6 332.7,182.7 M345.6,165.5 Q347.6,172.9 349.7,180.3 M332.7,182.7 Q341.2,182.0 349.7,180.3 M332.7,182.7 Q327.1,189.8 324.5,198.4 M343.1,199.5 Q353.1,199.7 363.2,200.3 M343.1,199.5 Q339.1,206.9 334.3,213.9 M343.1,199.5 Q348.5,205.0 351.0,212.4 M342.8,229.1 Q352.6,231.3 362.2,234.4 M342.8,229.1 Q339.9,239.1 337.1,249.1 M342.8,229.1 Q344.5,239.1 349.1,248.1 M337.1,249.1 Q343.2,250.7 349.1,248.1 M337.1,249.1 Q341.0,257.4 347.3,264.0 M337.1,249.1 Q331.6,254.7 325.4,259.6 M347.3,264.0 Q353.5,266.9 360.2,266.0 M347.3,264.0 Q339.5,270.5 333.7,278.8 M347.3,264.0 Q350.9,271.5 353.6,279.4 M333.7,278.8 Q343.7,277.0 353.6,279.4 M333.7,278.8 Q339.2,288.4 344.4,298.1 M344.4,298.1 Q353.6,295.9 362.4,292.5 M344.4,298.1 Q342.1,303.7 337.6,307.6 M344.4,298.1 Q347.7,304.8 352.4,310.6 M337.6,307.6 Q344.8,309.9 352.4,310.6 M363.4,164.3 Q369.3,166.7 375.4,168.8 M363.4,164.3 Q354.6,170.7 349.7,180.3 M363.4,164.3 Q363.1,174.7 364.9,184.9 M349.7,180.3 Q356.6,184.9 364.9,184.9 M349.7,180.3 Q345.3,189.5 343.1,199.5 M362.2,234.4 Q355.1,240.8 349.1,248.1 M362.2,234.4 Q368.3,240.6 370.9,249.0 M349.1,248.1 Q359.9,249.8 370.9,249.0 M349.1,248.1 Q349.9,256.3 347.3,264.0 M360.2,266.0 Q367.8,264.2 375.5,265.6 M360.2,266.0 Q356.4,272.5 353.6,279.4 M353.6,279.4 Q360.2,278.9 366.8,279.1 M353.6,279.4 Q357.6,286.2 362.4,292.5 M353.6,279.4 Q350.0,289.2 344.4,298.1 M362.4,292.5 Q367.8,293.8 373.4,294.6 M362.4,292.5 Q356.4,301.0 352.4,310.6 M362.4,292.5 Q365.9,300.8 364.6,309.8 M352.4,310.6 Q358.4,307.9 364.6,309.8 M375.4,168.8 Q368.5,175.8 364.9,184.9 M364.9,184.9 Q364.4,192.6 363.2,200.3 M378.5,233.1 Q376.7,242.0 370.9,249.0 M370.9,249.0 Q378.4,248.7 385.8,246.8 M370.9,249.0 Q374.3,257.0 375.5,265.6 M370.9,249.0 Q365.9,257.7 360.2,266.0 M375.5,265.6 Q384.9,263.4 394.3,261.0 M375.5,265.6 Q369.3,271.1 366.8,279.1 M375.5,265.6 Q381.1,272.6 384.4,281.0 M366.8,279.1 Q368.8,287.4 373.4,294.6 M366.8,279.1 Q365.2,286.0 362.4,292.5 M373.4,294.6 Q381.3,294.8 389.0,293.2 M373.4,294.6 Q368.6,302.0 364.6,309.8 M373.4,294.6 Q378.1,303.6 384.9,311.1 M364.6,309.8 Q374.8,309.2 384.9,311.1 M385.8,246.8 Q391.2,253.2 394.3,261.0 M385.8,246.8 Q381.7,256.8 375.5,265.6 M394.3,261.0 Q400.3,260.6 406.3,261.6 M394.3,261.0 Q387.1,269.9 384.4,281.0 M394.3,261.0 Q395.5,270.2 397.2,279.4 M384.4,281.0 Q391.1,282.3 397.2,279.4 M384.4,281.0 Q387.3,286.9 389.0,293.2 M389.0,293.2 Q397.4,292.6 405.0,296.2 M397.7,249.0 Q394.9,254.7 394.3,261.0 M406.3,261.6 Q402.7,271.0 397.2,279.4 M397.2,279.4 Q401.8,287.5 405.0,296.2 M397.2,279.4 Q393.7,286.6 389.0,293.2",SIN_B="M201.0,166.1 Q208.7,165.3 216.3,163.9 M201.0,166.1 Q205.3,174.8 209.4,183.7 M200.3,201.7 Q209.3,202.1 218.2,201.5 M200.3,201.7 Q195.7,208.0 191.2,214.3 M200.3,201.7 Q201.4,209.3 205.2,215.9 M191.2,214.3 Q198.4,220.2 202.3,228.6 M202.3,228.6 Q207.0,232.2 212.7,234.2 M216.3,163.9 Q222.7,163.2 228.9,164.9 M216.3,163.9 Q220.7,173.2 224.6,182.7 M209.4,183.7 Q217.0,183.3 224.6,182.7 M209.4,183.7 Q213.8,192.6 218.2,201.5 M209.4,183.7 Q205.0,192.8 200.3,201.7 M218.2,201.5 Q225.0,202.4 230.4,198.4 M218.2,201.5 Q210.5,207.6 205.2,215.9 M218.2,201.5 Q220.5,206.5 220.9,212.0 M205.2,215.9 Q212.8,212.9 220.9,212.0 M205.2,215.9 Q204.2,222.4 202.3,228.6 M212.7,234.2 Q222.3,230.8 232.2,228.5 M212.7,234.2 Q207.9,240.5 206.3,248.3 M228.9,164.9 Q228.1,174.2 224.6,182.7 M224.6,182.7 Q228.9,190.0 230.4,198.4 M224.6,182.7 Q219.7,191.6 218.2,201.5 M230.4,198.4 Q239.1,198.1 247.0,201.7 M230.4,198.4 Q226.9,206.0 220.9,212.0 M230.4,198.4 Q233.0,206.2 238.0,212.6 M220.9,212.0 Q229.5,211.3 238.0,212.6 M232.2,228.5 Q240.2,226.8 248.3,227.7 M238.0,212.6 Q246.3,210.4 254.9,211.9 M238.0,212.6 Q241.5,221.3 248.3,227.7 M238.0,212.6 Q234.3,220.3 232.2,228.5 M254.9,211.9 Q261.6,213.2 268.5,212.6 M254.9,211.9 Q259.0,223.3 264.2,234.3 M254.9,211.9 Q252.7,220.2 248.3,227.7 M268.5,212.6 Q276.9,213.1 285.2,214.0 M268.5,212.6 Q267.6,223.7 264.2,234.3 M298.1,168.4 Q301.5,175.3 306.3,181.5 M289.0,186.5 Q297.9,185.0 306.3,181.5 M294.1,198.9 Q303.6,200.5 312.6,197.3 M294.1,198.9 Q289.5,206.4 285.2,214.0 M294.1,198.9 Q298.3,208.0 300.7,217.6 M285.2,214.0 Q292.5,217.6 300.7,217.6 M285.2,214.0 Q291.6,221.0 294.3,230.1 M285.2,214.0 Q283.6,223.2 282.5,232.4 M306.3,181.5 Q300.1,190.1 294.1,198.9 M312.6,197.3 Q306.7,207.5 300.7,217.6 M312.6,197.3 Q318.6,203.9 320.8,212.5 M300.7,217.6 Q310.6,214.7 320.8,212.5 M300.7,217.6 Q303.3,226.3 309.7,232.9 M300.7,217.6 Q297.6,223.9 294.3,230.1 M320.8,212.5 Q324.9,222.6 328.2,233.0 M320.8,212.5 Q316.9,223.6 309.7,232.9 M334.3,213.9 Q342.4,210.7 351.0,212.4 M334.3,213.9 Q337.2,222.2 342.8,229.1 M334.3,213.9 Q329.5,222.9 328.2,233.0 M363.2,200.3 Q369.6,199.6 376.1,199.8 M363.2,200.3 Q367.4,209.2 370.4,218.5 M351.0,212.4 Q354.8,224.3 362.2,234.4 M351.0,212.4 Q346.9,220.7 342.8,229.1 M362.2,234.4 Q370.4,234.1 378.5,233.1 M375.4,168.8 Q382.7,169.1 389.6,166.9 M375.4,168.8 Q380.4,174.0 381.4,181.2 M364.9,184.9 Q373.6,185.2 381.4,181.2 M376.1,199.8 Q385.2,200.2 393.2,195.9 M376.1,199.8 Q373.2,209.1 370.4,218.5 M376.1,199.8 Q378.9,207.9 383.8,214.9 M370.4,218.5 Q377.7,219.0 383.8,214.9 M370.4,218.5 Q374.0,226.0 378.5,233.1 M378.5,233.1 Q386.3,232.7 394.2,232.7 M378.5,233.1 Q383.8,239.1 385.8,246.8 M389.6,166.9 Q383.7,173.0 381.4,181.2 M389.6,166.9 Q396.4,175.2 399.2,185.6 M381.4,181.2 Q387.6,188.3 393.2,195.9 M381.4,181.2 Q380.7,191.1 376.1,199.8 M393.2,195.9 Q390.4,206.3 383.8,214.9 M383.8,214.9 Q390.5,213.8 397.1,212.2 M383.8,214.9 Q389.5,223.5 394.2,232.7 M383.8,214.9 Q382.5,224.4 378.5,233.1 M394.2,232.7 Q400.3,233.1 406.1,231.1 M394.2,232.7 Q391.8,240.9 385.8,246.8 M385.8,246.8 Q391.6,248.5 397.7,249.0 M399.2,185.6 Q396.3,190.8 393.2,195.9 M397.1,212.2 Q402.5,221.2 406.1,231.1 M397.1,212.2 Q397.8,222.7 394.2,232.7 M406.1,231.1 Q401.2,239.7 397.7,249.0";
+for(const [k,d] of [["mesh",SIN_A],["mesh2",SIN_B]]){const g=document.createElementNS(NS,"g");g.setAttribute("clip-path","url(#liverClip)");layer.appendChild(g);
+  const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("class","m");p.setAttribute("fill","none");p.setAttribute("stroke","var(--sin)");
+  p.setAttribute("stroke-width","4.5");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");g.appendChild(p);els[k]=g}
 els.kidR=mk(shapes.kidR.tag,shapes.kidR.a);els.kidL=mk(shapes.kidL.tag,shapes.kidL.a);
 const BEHIND=["subAn","hemiX","dorsalAn"]; // dorsal vessels, drawn behind the gut
 for(const k of BEHIND)els[k]=mkV(k);
@@ -593,7 +597,7 @@ const STAGES=[
  pts:["<b>Vitelline veins</b> drain the yolk sac and the gut tube. They are the first to reach the heart, running up beside the gut.","<b>Umbilical veins</b> bring oxygenated blood from the placenta. They run in the lateral body walls.","<b>Cardinal veins</b> drain the body of the embryo itself.","There is no liver yet, only a bud starting from the gut. The vitelline and umbilical veins pass through the <b>septum transversum</b>, the plate of mesoderm the liver is about to grow into."],
  scan:null,wrong:null},
 {wk:"CS 12–14 · days 26–32",ga:"GA ≈ 6 wk",name:"Liver engulfs the veins",
- st:{body:"on",liver:"on",mesh:"on",heart:"on",svBody:"on",svLeft:"on",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",vitRlo:"on",vitLlo:"on",vitRup:"on",vitLup:"on",anCran:"new",dorsalAn:"new",anCaud:"new",umbRlo:"on",umbLlo:"on",umbRup:"fade",umbLup:"fade",umbRliv:"new",umbLliv:"new"},
+ st:{body:"on",liver:"on",mesh:"on",mesh2:"on",heart:"on",svBody:"on",svLeft:"on",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",vitRlo:"on",vitLlo:"on",vitRup:"on",vitLup:"on",anCran:"new",dorsalAn:"new",anCaud:"new",umbRlo:"on",umbLlo:"on",umbRup:"fade",umbLup:"fade",umbRliv:"new",umbLliv:"new"},
  flow:[],
  labels:[[300,48,"Primitive atrium"],[300,262,"Hepatic sinusoids",'hl'],[300,158,"Liver",""],[360,440,"cranial (ventral)",'sm',"start"],[360,500,"dorsal",'sm',"start"],[360,560,"caudal (ventral)",'sm',"start"],[300,604,"Vitelline anastomoses",'hl'],[122,470,"R umbilical",'',"start"],[478,470,"L umbilical",'',"end"],[150,346,"umbilical → sinusoids",'hl',"start"],[492,226,"upper umbilical parts atrophy",'sm',"end"]],
  big:"The liver bud grows into the septum transversum and wraps around the veins running through it: first the vitelline veins, then the umbilical veins. Inside the liver they open into a network of small channels, the hepatic sinusoids.",
@@ -602,7 +606,7 @@ const STAGES=[
  scan:null,
  wrong:"Abnormally wide sinusoidal channels that persist between portal and hepatic veins become an <a data-a='IIIa'>intrahepatic portosystemic shunt</a>."},
 {wk:"CS 14–17 · days 32–41",ga:"GA ≈ 7 wk",name:"Left umbilical vein takes over",
- st:{body:"on",liver:"on",mesh:"on",heart:"on",svBody:"on",svLeft:"fade",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",rSub:"new",lSub:"new",rungR:"new",rungL:"new",subAn:"new",supR:"new",supL:"new",vitRlo:"on",vitLlo:"on",vitRup:"new",vitLup:"fade",anCran:"on",dorsalAn:"on",anCaud:"on",umbRlo:"fade",umbLlo:"on",umbRliv:"fade",umbLliv:"on",dv:"new"},
+ st:{body:"on",liver:"on",mesh:"on",mesh2:"on",heart:"on",svBody:"on",svLeft:"fade",gut:"on",cord:"on",cardRant:"on",cardRcom:"on",cardRpost:"on",cardLant:"on",cardLcom:"on",cardLpost:"on",rSub:"new",lSub:"new",rungR:"new",rungL:"new",subAn:"new",supR:"new",supL:"new",vitRlo:"on",vitLlo:"on",vitRup:"new",vitLup:"fade",anCran:"on",dorsalAn:"on",anCaud:"on",umbRlo:"fade",umbLlo:"on",umbRliv:"fade",umbLliv:"on",dv:"new"},
  flow:[],
  labels:[[300,48,"Primitive atrium"],[420,138,"L horn shrinking",'sm'],[198,134,"R hepatocardiac channel",'hl',"end"],[402,252,"L vitelline outflow regresses",'sm',"start"],[90,470,"R umbilical regresses",'sm',"start"],[478,470,"L umbilical",'',"end"],[290,214,"Ductus venosus",'hl',"start"],[300,592,"subcardinal veins",'hl'],[68,600,"Cardinal",'',"start"],[532,600,"Cardinal",'',"end"]],
  big:"Venous return swings to the right side of the heart, and the left umbilical vein becomes the dominant inflow. The vessels it does not need fade, and it opens its own shortcut across the liver: the ductus venosus.",
@@ -611,7 +615,7 @@ const STAGES=[
  scan:null,
  wrong:"If the right umbilical vein stays and the left one goes, the result is a <a data-a='PRUV'>persistent right umbilical vein</a>. If the umbilical vein never joins the liver, it keeps a direct systemic route: an <a data-a='I'>umbilical–systemic shunt</a>. A ductus venosus that lands too low gives a <a data-a='II'>ductus venosus–systemic shunt</a>."},
 {wk:"CS 17–23 · days 41–58",ga:"GA ≈ 8–10 wk",name:"Portal vein, IVC and SVC",
- st:{body:"on",liver:"on",mesh:"on",heart:"on",svBody:"fade",gut:"on",cord:"on",vitRlo:"fade",vitLlo:"fade",anCran:"fade",dorsalAn:"fade",anCaud:"fade",umbLlo:"on",umbLliv:"on",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"on",portalSinus:"on",
+ st:{body:"on",liver:"on",mesh:"on",mesh2:"on",heart:"on",svBody:"fade",gut:"on",cord:"on",vitRlo:"fade",vitLlo:"fade",anCran:"fade",dorsalAn:"fade",anCaud:"fade",umbLlo:"on",umbLliv:"on",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"on",portalSinus:"on",
      ivcHep:"on",ivcSup:"on",lrv:"on",rrv:"on",lGon:"on",lSupra:"on",kidR:"on",kidL:"on",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
  flow:[],
  labels:[[300,48,"Right atrium"],[300,-4,"L brachiocephalic vein",'sm'],[104,6,"SVC",'',"end"],[80,300,"azygos",'sm',"end"],[520,300,"hemiazygos",'sm',"start"],[290,214,"Ductus venosus",'',"start"],[382,300,"portal sinus",'',"start"],[198,148,"hepatic IVC",'',"end"],[198,420,"suprarenal IVC",'sm',"end"],[428,524,"L renal vein",'sm',"start"],[198,600,"infrarenal IVC",'sm',"end"],[150,232,"hepatic veins",'sm',"end"],[368,600,"Portal vein",'hl',"start"],[478,470,"L umbilical vein",'',"end"],[548,128,"oblique vein of LA",'sm',"end"]],
@@ -621,7 +625,7 @@ const STAGES=[
  scan:null,
  wrong:"Persistence of a vitelline-to-systemic connection below the liver gives an <a data-a='IIIb'>extrahepatic portosystemic shunt</a> (Abernethy)."},
 {wk:"GA 10 wk → term",ga:"fetal period",name:"Fetal circulation",
- st:{body:"on",liver:"on",mesh:"on",heart:"on",gut:"on",cord:"on",umbLlo:"on",umbLliv:"on",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"on",portalSinus:"on",
+ st:{body:"on",liver:"on",mesh:"on",mesh2:"on",heart:"on",gut:"on",cord:"on",umbLlo:"on",umbLliv:"on",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"on",portalSinus:"on",
      ivcHep:"on",ivcSup:"on",lrv:"on",rrv:"on",lGon:"on",lSupra:"on",kidR:"on",kidL:"on",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
  flow:["fetal","fetalLiver"],
  labels:[[300,48,"Right atrium"],[290,214,"Ductus venosus",'',"start"],[382,300,"portal sinus",'',"start"],[198,600,"IVC",'',"end"],[104,6,"SVC",'',"end"],[80,300,"azygos",'sm',"end"],[520,300,"hemiazygos",'sm',"start"],[150,232,"hepatic veins",'sm',"end"],[368,600,"Portal vein",'',"start"],[478,470,"Umbilical vein",'',"end"],[184,312,"to liver",'sm',"end"]],
@@ -631,7 +635,7 @@ const STAGES=[
  scan:"<b>At the scan:</b> the ductus venosus is sampled at its isthmus, just above the portal sinus. If you find it absent or ending in the wrong place, survey all three parts: umbilical–portal–DV complex, the intrahepatic portal veins, and the systemic veins.",
  wrong:"Every shunt type is diagnosed against this picture. See the <a data-a='I'>shunt section</a> below."},
 {wk:"Birth → first weeks",ga:"neonate",name:"Closure",
- st:{body:"on",liver:"on",mesh:"on",heart:"on",gut:"on",umbLlo:"lig",umbLliv:"lig",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"lig",
+ st:{body:"on",liver:"on",mesh:"on",mesh2:"on",heart:"on",gut:"on",umbLlo:"lig",umbLliv:"lig",portal:"on",pvR:"on",pvL:"on",hvR:"on",hvM:"on",hvL:"on",dv:"lig",
      ivcHep:"on",ivcSup:"on",lrv:"on",rrv:"on",lGon:"on",lSupra:"on",kidR:"on",kidL:"on",ivcInf:"on",azy:"on",hemi:"on",hemiX:"on",iliR:"on",iliL:"on",brachio:"on",svc:"on",cardLcom:"gone"},
  flow:["post","postHV"],
  labels:[[300,48,"Right atrium"],[290,214,"Ligamentum venosum",'',"start"],[198,600,"IVC",'',"end"],[104,6,"SVC",'',"end"],[80,300,"azygos",'sm',"end"],[520,300,"hemiazygos",'sm',"start"],[368,600,"Portal vein",'',"start"],[478,470,"Ligamentum teres",'',"end"],[150,232,"hepatic veins",'sm',"end"]],
@@ -725,7 +729,7 @@ const STEPS=[
   ["CS13–14 · day 30","The dorsal anastomosis, behind the duodenum",{dorsalAn:"new"},30],
   ["CS13–14 · day 30","The caudal anastomosis, in front again lower down",{anCaud:"new"},30],
   ["CS13–14 · day 31","The cranial segments of both umbilical veins, between liver and sinus venosus, involute",{umbRup:"fade",umbLup:"fade"},31,"ussCranial"],
-  ["CS14 · day 32","The ventromedial lobe engulfs both umbilical veins: placental blood now drains through the sinusoids",{umbRliv:"new",umbLliv:"new"},32,"ussEngulf"],
+  ["CS14 · day 32","The ventromedial lobe engulfs both umbilical veins: placental blood now drains through the sinusoids",{umbRliv:"new",umbLliv:"new",mesh2:"on"},32,"ussEngulf"],
  ],
  [
   ["CS14–15 · day 33","Venous return shifts to the right: the left sinus horn regresses",{svLeft:"fade",anCran:"on",dorsalAn:"on",anCaud:"on",umbLliv:"on",umbRup:"off",umbLup:"off"},33],
@@ -778,7 +782,7 @@ const ANOMS=[
  pts:["Most often the persistent right vein runs <b>inside the liver</b> and joins the right portal vein. The portal sinus then curves toward the stomach, and the gallbladder lies medial to the umbilical vein instead of to its right.","The intrahepatic form is the common one and is usually an isolated, benign finding when the rest of the scan is normal.","An <b>extrahepatic</b> course that bypasses the liver and drains into the IVC or right atrium behaves like an umbilical–systemic shunt and carries a much poorer outlook.","Not part of the Achiron I–III scheme, which classifies shunts, but the same three-part survey applies."]},
 {id:"I",ty:"Type I",name:"Umbilical–systemic shunt",step:3,
  steps:[["CS14","The umbilical vein never joins the liver: no portal sinus, no ductus venosus",{umbLliv:"off",dv:"off",portalSinus:"off"},32],["CS16–18","The intrahepatic portal veins are absent or hypoplastic",{pvR:"gone",pvL:"gone"},46],["—","The umbilical vein keeps a direct route to the heart",{xUSS:"new"},46]],
- labels:[[300,50,"Right atrium"],[446,230,"UV → right atrium",'hl',"start"],[446,246,"bypasses the liver",'sm',"start"],[338,236,"no DV",'sm'],[338,251,"IHPVS often absent",'sm']],
+ labels:[[300,50,"Right atrium"],[446,230,"UV → right atrium",'hl',"start"],[446,246,"bypasses the liver",'sm',"start"],[470,360,"no DV",'sm',"start"],[470,375,"IHPVS often absent",'sm',"start"]],
  what:"The umbilical vein never makes its connection to the liver sinusoids. Instead it keeps, or finds, a direct route into the systemic veins: the right atrium, the IVC, an iliac vein, or rarely the left atrium.",
  pts:["The left portal vein–ductus venosus complex is missing. In the series, <b>no fetus had a ductus venosus or an intrahepatic portal system</b>.","Diagnosed earliest (mean 16 weeks), with the most associated anomalies (<b>56%</b>) and the lowest live-birth rate (<b>33%</b>).","The entire placental return drains directly to the heart, causing volume overload."]},
 {id:"II",ty:"Type II",name:"Ductus venosus–systemic shunt",step:3,
@@ -851,7 +855,7 @@ function paint(k,p,pulse){
   const e=els[k];
   e.style.opacity=p.op.toFixed(3);
   if(!isV(k)){
-    if(k==="liver"||k==="mesh"){const s=.4+.6*p.op;e.setAttribute("transform",`translate(300,150) scale(${s.toFixed(3)}) translate(-300,-150)`)}
+    if(k==="liver"){const s=.4+.6*p.op;e.setAttribute("transform",`translate(300,150) scale(${s.toFixed(3)}) translate(-300,-150)`)}
     return;
   }
   const v=vessels[k],g=Math.max(p.glow,pulse||0);
@@ -970,8 +974,9 @@ const LABELS=[
   [[490,314,"sinusoids",'hl',"start"],()=>is("umbRliv","new")],
   [[237,338,"R vitelline",'sm'],()=>is("vitRlo","on")&&!vis("ivcHep")],
   [[363,338,"L vitelline",'sm'],()=>is("vitLlo","on")],
-  [[300,216,"Liver"],()=>vis("liver")&&!vis("dv")],
-  [[300,262,"Hepatic sinusoids",'hl'],()=>vis("mesh")&&!vis("dv")&&!vis("ivcHep")],
+  [[8,210,"Liver",'',"start",[44,206,196,212]],()=>vis("liver")&&!vis("dv")&&!vis("hvR")],
+  [[472,256,"Hepatic",'hl',"start",[470,252,386,258]],()=>vis("mesh")&&!vis("dv")&&!vis("ivcHep")],
+  [[472,274,"sinusoids",'hl',"start"],()=>vis("mesh")&&!vis("dv")&&!vis("ivcHep")],
   [[340,362,"cranial",'sm',"start"],()=>is("anCran","new","on")],
   [[340,382,"(ventral)",'sm',"start"],()=>is("anCran","new","on")],
   [[340,446,"dorsal",'sm',"start"],()=>is("dorsalAn","new","on")],
@@ -992,7 +997,7 @@ const LABELS=[
   [[154,330,"azygos",'sm',"start"],()=>vis("azy")],
   [[520,520,"hemiazygos",'sm',"start",[518,518,455,500]],()=>vis("hemi")],
   [[470,128,"oblique vein of LA",'sm',"start"],()=>is("cardLcom","gone")],
-  [[236,240,"hepatic IVC",'sm',"end"],()=>vis("ivcHep")&&vis("ivcSup")&&!vis("flow:fetal")&&!vis("flow:post")&&!is("dv","lig")],
+  [[8,272,"hepatic IVC",'sm',"start",[74,268,250,270]],()=>vis("ivcHep")&&vis("ivcSup")&&!vis("flow:fetal")&&!vis("flow:post")&&!is("dv","lig")],
   [[234,410,"suprarenal IVC",'sm',"end"],()=>vis("ivcSup")&&!vis("xPRUV")&&!vis("flow:fetal")&&!vis("flow:post")&&!is("dv","lig")],
   [[232,592,"infrarenal",'sm',"end"],()=>vis("ivcInf")&&!vis("xPRUV")&&!vis("flow:fetal")&&!vis("flow:post")&&!is("dv","lig")],
   [[232,607,"IVC",'sm',"end"],()=>vis("ivcInf")&&!vis("xPRUV")&&!vis("flow:fetal")&&!vis("flow:post")&&!is("dv","lig")],
@@ -1003,10 +1008,10 @@ const LABELS=[
   [[520,600,"L gonadal",'sm',"start",[518,598,404,588]],()=>vis("lGon")],
   [[520,398,"L suprarenal",'sm',"start",[518,396,406,412]],()=>vis("lSupra")],
   [[8,206,"hepatic veins",'sm',"start",[70,206,214,212]],()=>vis("hvR")],
-  [[354,264,"portal sinus",'sm',"start"],()=>vis("portalSinus")&&!vis("xIHPSS")],
+  [[480,296,"portal sinus",'sm',"start",[478,292,352,280]],()=>vis("portalSinus")&&!vis("xIHPSS")],
   [[452,684,"Portal vein",'hl',"start",[450,680,340,560]],()=>vis("portal")&&!vis("xPDPV")],
   [[452,702,"winds behind duodenum",'sm',"start"],()=>is("portal","new")],
-  [[226,300,"to liver",'sm',"end"],()=>vis("flow:fetalLiver")],
+  [[8,236,"to liver",'sm',"start",[54,232,230,270]],()=>vis("flow:fetalLiver")],
 ];
 /* each shunt's own labels show while its abnormal vessel is drawn */
 const XKEY={PRUV:"xPRUV",I:"xUSS",II:"xDVSS",IIIa:"xIHPSS",IIIb:"xEHPSS",PDPV:"xPDPV"};
